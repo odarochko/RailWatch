@@ -370,6 +370,21 @@ wheels = [
 ]
 
 [[package]]
+name = "pysolid"
+version = "0.3.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3f/36/2f9557ccd73c2db82cd53c4a1ea5c8e6477026f8bd2a11dccade1fb4debc/pysolid-0.3.4.tar.gz", hash = "sha256:01376cd3bd1fa1fa70919466ec25ae8159c5b1d5d02017462df51a5e114b1b8c", size = 1508976, upload-time = "2026-01-23T12:21:03.037Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ac/a5/36c3207691f75af1a703e3a4df69e85556becbc35ddd5bd4964bdbb90ca3/pysolid-0.3.4-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:e4ba9989df524552562bc024e0038e3331c9656a6da5248d51ed4d9a8ac6998a", size = 852366, upload-time = "2026-01-23T12:20:29.426Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/c4/45974c41bc8d28671cb428889c38146e6fa96a77442c63b957c21bdd373f/pysolid-0.3.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5c0e2f81314f13e33954489d5cada0a90f47a2856d838b6d0464df52af89bc4a", size = 1092746, upload-time = "2026-01-23T12:20:30.662Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/7d/fe74aa9df06c5458aa2fe1e5897080abff151f4809058d80e86eeaafb537/pysolid-0.3.4-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:582f79e0c5fe6d406380454c0f85894fba930a15000c3b89ade765cd49df2672", size = 1490634, upload-time = "2026-01-23T12:20:31.828Z" },
+]
+
+[[package]]
 name = "python-dateutil"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -401,6 +416,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pillow" },
     { name = "pyproj" },
+    { name = "pysolid" },
     { name = "rasterio" },
     { name = "requests" },
     { name = "scipy" },
@@ -415,6 +431,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.3,<3" },
     { name = "pillow", specifier = ">=11,<14" },
     { name = "pyproj", specifier = ">=3.7,<4" },
+    { name = "pysolid", specifier = ">=0.3.4,<0.4" },
     { name = "rasterio", specifier = "==1.4.4" },
     { name = "requests", specifier = ">=2.32,<3" },
     { name = "scipy", specifier = ">=1.16,<2" },
