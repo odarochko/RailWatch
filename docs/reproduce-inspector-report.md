@@ -13,6 +13,26 @@ By default the case root is `ml/`. To reuse an existing measurement cache, set
 scripts and the dependency lock are in this checkout. Keep raw archives, working
 rasters and Earthdata credentials outside version control.
 
+## Use the local report checkpoint
+
+The Cassini working copy can hold a separate, Git-ignored case checkpoint under
+`ml/data/` and `ml/outputs/`. It contains the report's saved Şekeroba measurements,
+map inputs, and selected archived audit results. Its local checksum inventory
+is at `ml/data/workspace-checkpoint.json`.
+
+With the checkpoint installed and no case-root or output overrides set, run
+these from `ml/`:
+
+```sh
+.venv/bin/python export_inspector_report.py --out output/sekeroba-web.zip
+.venv/bin/python -m railwatch.replay configs/replay/sekeroba.json \
+  --root . --out outputs/historical_replay/sekeroba
+```
+
+Use the original research workspace as the data root for fresh Larissa and
+regional coverage reruns. Full radar reprocessing uses separately installed
+software and the raw scenes and processing caches listed below.
+
 ## Regenerate the six figures and browser data
 
 If you already have the four measurement tables, skip directly to the exporter.

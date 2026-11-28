@@ -19,6 +19,10 @@ case_root="$(realpath ../../RailWatch)"
   --out outputs/historical_replay/sekeroba
 ```
 
+With Cassini's local report checkpoint installed, the Şekeroba command can use
+`--root .` from `ml/` and omit `--tables`. Its saved corrected and per-pair
+measurements are already under `outputs/sekeroba_pilot/`.
+
 The Larissa configuration uses its saved route profile and pinned LiCSAR
 phase and coherence rasters. It recreates the three earlier temporal selection
 variants. The catalog-screened variant uses the latest three comparably long
