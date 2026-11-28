@@ -55,14 +55,14 @@
           <figcaption>
             <span class="eyebrow">Şekeroba corridor · 6 February 2023 · Sentinel-1 Track 21</span>
             <ul class="key">
-              <li><span class="swatch is-outside"></span>Outside the historical band</li>
-              <li><span class="swatch is-within"></span>Within it</li>
-              <li><span class="swatch is-gap"></span>No measurement</li>
+              <li><span class="swatch is-outside"></span>Unusual: outside the normal range</li>
+              <li><span class="swatch is-within"></span>Normal</li>
+              <li><span class="swatch is-gap"></span>No satellite reading</li>
               <li><span class="swatch is-segment"></span>Proposed inspection</li>
             </ul>
           </figcaption>
           <div id="hero-strip" class="strip-host"></div>
-          <p class="strip-note">Each column is 100 m of railway. Where two of three measurements leave their historical band at three consecutive positions or more, the stretch becomes an inspection segment.</p>
+          <p class="strip-note">Each column is 100 m of railway and each row is one satellite measurement. Where two of the three are unusual at three positions in a row or more, the stretch becomes an inspection segment.</p>
         </figure>
       </div>
     </section>
@@ -185,11 +185,12 @@
                 <h3>Selection rule</h3>
                 <p>At least two of three measurements exceed their local historical bands at three consecutive 100 m positions or more. The three measurements are Track 21 range, azimuth and VH brightness. They can share sources of error. Mapped boundaries extend 50 m past the first and last selected positions.</p>
               </div>
+              <p class="small band-note">The band is the normal range for one position: what the same measurement showed there in eight to ten satellite pairs before the earthquake.</p>
               <ul class="key">
-                <li><span class="swatch is-outside"></span>Outside band</li>
-                <li><span class="swatch is-within"></span>Within band</li>
-                <li><span class="swatch is-gap"></span>No measurement</li>
-                <li><span class="swatch is-short"></span>Two of three, run too short</li>
+                <li><span class="swatch is-outside"></span>Unusual: outside the normal range</li>
+                <li><span class="swatch is-within"></span>Normal</li>
+                <li><span class="swatch is-gap"></span>No satellite reading</li>
+                <li><span class="swatch is-short"></span>Unusual, but fewer than 3 positions in a row</li>
               </ul>
               <div id="rule-strip" class="strip-host"></div>
             </div>
@@ -199,8 +200,8 @@
                 <h3>Satellite evidence</h3>
                 <ul class="key">
                   <li><span class="swatch is-event"></span>Earthquake pair</li>
-                  <li><span class="swatch is-band"></span>Historical screening band</li>
-                  <li><span class="swatch is-flag"></span>Outside the band</li>
+                  <li><span class="swatch is-band"></span>Normal range from earlier pairs, the band</li>
+                  <li><span class="swatch is-flag"></span>Unusual: outside the band</li>
                 </ul>
               </div>
               <p class="small">Pre-earthquake pairs define local 1.5 × IQR screening bands. The bands have no fixed confidence level.</p>

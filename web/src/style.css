@@ -175,7 +175,8 @@ button.segment-card:hover { border-color: var(--signal); }
 .segment-evidence { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font: 400 0.76rem/1.4 var(--mono); color: var(--muted); }
 .rule, .evidence { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
 .rule-text p { margin-top: 8px; color: #cfdedb; font-size: 0.98rem; }
-.rule .key { margin-block: 14px 12px; }
+.rule .band-note { margin-top: 10px; }
+.rule .key { margin-block: 12px 12px; }
 .strip-host, .chart-plot { min-width: 0; overflow: hidden; }
 .evidence-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 6px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 16px 18px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
