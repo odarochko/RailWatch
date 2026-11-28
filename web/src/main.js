@@ -8,7 +8,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 import { loadInspectorReport } from './inspector-data.js';
-import { initBaseline, initImplementation } from './implementation.js';
+import { initBaseline, initHeroMap, initImplementation } from './implementation.js';
 import { initInspector } from './inspector.js';
 import { initRegionalMap } from './regional-map.js';
 
@@ -20,6 +20,7 @@ async function start() {
   document.documentElement.classList.add('has-js');
   const report = await loadInspectorReport();
   const corridor = initInspector(report);
+  initHeroMap(report, corridor);
   initImplementation(report, corridor);
   initBaseline(report, corridor);
   await initRegionalMap(report, catalogUrl);

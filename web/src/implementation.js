@@ -108,11 +108,43 @@ function corridorFrame(report, lengthM) {
   };
 }
 
+const path = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+
+/**
+ * The hero picture: the corridor on its Sentinel-2 image with the proposed
+ * segments drawn on the track, which is what an operator would receive.
+ */
+export function initHeroMap(report, { lengthM }) {
+  const host = document.querySelector('#hero-map');
+  if (!host) return;
+  const frame = corridorFrame(report, lengthM);
+  const width = lengthM + 700;
+  const height = width / 1.32;
+  const root = svgEl('svg', {
+    viewBox: `${-width / 2} ${-height / 2} ${width} ${height}`, role: 'img',
+    'aria-label': 'Satellite image of the railway corridor with three stretches marked for inspection.',
+  });
+  root.append(svgEl('image', { ...frame.image, x: 0, y: 0, preserveAspectRatio: 'none' }));
+  root.append(svgEl('path', { class: 'corridor-casing', d: path(frame.line) }));
+  root.append(svgEl('path', { class: 'corridor-line', d: path(frame.line) }));
+  const chips = report.segments.features.map(({ properties: segment }, index) => {
+    const steps = [];
+    for (let at = segment.start_m; at <= segment.end_m; at += 25) steps.push(frame.at(at));
+    root.append(svgEl('path', { class: 'corridor-segment', d: path(steps) }));
+    const [x, y] = frame.at((segment.start_m + segment.end_m) / 2);
+    const chip = el('span', `corridor-chip${index % 2 ? ' is-below' : ''}`);
+    chip.append(el('b', '', segment.id), el('span', '', `km ${formatKm(segment.start_m)}–${formatKm(segment.end_m)}`));
+    chip.style.left = `${((x + width / 2) / width) * 100}%`;
+    chip.style.top = `${((y + height / 2) / height) * 100}%`;
+    return chip;
+  });
+  host.replaceChildren(root, ...chips);
+}
+
 function mountSampling({ controls, stats, graphic }, { report, lengthM }) {
   const frame = corridorFrame(report, lengthM);
   const width = lengthM + 900;
   const height = width / 2.6;
-  const path = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
 
   const wrap = el('div', 'corridor');
   const root = svgEl('svg', {
