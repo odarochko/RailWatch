@@ -732,7 +732,8 @@ div.place-card.is-monitor.is-active { border-color: var(--mint); background: var
 /* Overview as a pitch page: a small title, the shared example viewer, methodology in tabs */
 :root { --water: #6db7e8; }
 .top { padding-block: clamp(30px, 4.5vw, 58px) clamp(22px, 3vw, 36px); background: radial-gradient(ellipse 70% 130% at 88% -40%, #14464f 0%, transparent 72%), var(--bg); }
-.top h1 { max-width: 30ch; margin-block: 12px; font-size: clamp(2rem, 3.7vw, 3.2rem); line-height: 1.02; }
+.top h1 { margin-block: 12px; font-size: clamp(2rem, 3.7vw, 3.2rem); line-height: 1.02; }
+@media (min-width: 900px) { .top h1 { white-space: nowrap; } }
 .top h1 em { font-style: normal; color: var(--mint); }
 .top-sub { max-width: 46rem; font-size: 1.12rem; color: #cfdedb; text-wrap: pretty; }
 .brief .how { margin-bottom: 0; }
