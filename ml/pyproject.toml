@@ -3,7 +3,10 @@ name = "railwatch"
 version = "0.1.0"
 description = "Railway inspection prioritization after earthquakes"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "numpy==2.4.6",
+    "rasterio==1.4.4",
+]
 
 [tool.uv]
 package = false
