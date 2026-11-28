@@ -1,52 +1,59 @@
 import L from 'leaflet';
-import { el } from './charts.js';
-import { baseTiles, calmMap, labelTiles, quietScrollZoom, whenNear } from './map-kit.js';
+import { createStore, el } from './charts.js';
+import { baseTiles, calmMap, labelTiles, quietScrollZoom, satelliteTiles } from './map-kit.js';
+import { createSelection, drawView, loadCaseView, mainCharts, ruleControl, scoreChart, scoreKey, turkiyeView } from './viewer.js';
 
 const MONITOR = 'https://tey-33.github.io/railwatch/';
+const KIND = { quake: 'Earthquake', flood: 'Flood' };
 
 /**
- * Earthquakes RailWatch has been run on. Each has a page on this site and a
- * pin on the map.
+ * The real events RailWatch has been run on. Each has a page on this site.
+ * `load` returns the example's view for the shared viewer.
  */
 const EXAMPLES = [
   {
-    id: 'tr-sekeroba',
-    country: 'Türkiye',
-    when: '6 February 2023 · Interactive briefing',
-    event: 'Şekeroba corridor. Pazarcık Mw 7.8 and Elbistan Mw 7.5 earthquakes.',
-    latLng: [37.2705, 36.7833],
-    facts: ['4.4 km screened', '3 stretches proposed'],
-    verdict: ['is-hit', 'Field check · found'],
-    outcome: 'The documented track damage lies inside segment B.',
-    href: './turkiye.html',
-    thumb: 'thumb-tr',
-    alt: 'Satellite view of the Türkiye corridor with stretches A, B and C marked on the railway',
+    id: 'tr', kind: 'quake', chip: 'Türkiye', title: 'Türkiye', when: '6 February 2023', where: 'near Türkoğlu',
+    story: 'Two earthquakes in one day, magnitude 7.8 and 7.5. The satellites saw the ground shift under this line by up to tens of centimetres.',
+    facts: [['4.4 km', 'of line checked'], ['3 stretches', 'to inspect first, 1.4 km'], ['Found', 'bent track was photographed inside stretch B', 'is-hit']],
+    latLng: [37.2705, 36.7833], side: 'left', href: './turkiye.html', thumb: 'thumb-tr',
+    alt: 'Satellite view of the line in Türkiye with stretches A, B and C marked',
+    load: async ({ corridor }) => {
+      const { report, context } = await corridor;
+      const crossing = await report.loadFieldComparison().then((field) => field.features[0]).catch(() => null);
+      return turkiyeView(report, context, crossing);
+    },
   },
   {
-    id: 'hr-sisak',
-    country: 'Croatia',
-    when: '29 December 2020 · Interactive briefing',
-    event: 'Sisak railway. Petrinja Mw 6.4 earthquake.',
-    latLng: [45.4835, 16.379],
-    facts: ['13.7 km screened', '1 stretch proposed'],
-    verdict: ['is-miss', 'Field check · missed'],
-    outcome: 'The documented bridge damage, 1\u00a0km away, was not flagged.',
-    href: './croatia.html',
-    thumb: 'thumb-hr',
-    alt: 'Satellite view of Sisak with the railway in white and stretch A in orange',
+    id: 'hr', kind: 'quake', chip: 'Croatia', title: 'Croatia', when: '29 December 2020', where: 'Sisak',
+    story: 'A magnitude 6.4 earthquake near Petrinja. The line through Sisak crosses the river Kupa on a bridge that was damaged.',
+    facts: [['13.7 km', 'of line checked'], ['4 stretches', 'to look at first, 2.0 km'], ['Found', 'the damaged bridge is inside stretch A', 'is-hit']],
+    latLng: [45.4835, 16.379], side: 'right', href: './croatia.html', thumb: 'thumb-hr',
+    alt: 'Satellite view of the railway crossing the river Kupa at Sisak, with stretch A in orange',
+    load: () => loadCaseView('petrinja', { route: 'screened-track.geojson', marks: [{ track: '1', atM: 6690, latLng: [45.473697, 16.380594], label: 'Damaged bridge' }] }),
   },
   {
-    id: 'gr-larissa',
-    country: 'Greece',
-    when: '3 March 2021 · Screening report',
-    event: 'Larissa railway. Thessaly earthquake sequence.',
-    latLng: [39.6216, 22.4108],
-    facts: ['5.6 km screened', '1 reach to review'],
-    verdict: ['is-study', 'Field check · no record'],
-    outcome: 'One 100\u00a0m reach flagged for a second look at imagery, none for a site visit.',
-    href: './greece.html',
-    thumb: 'thumb-gr',
-    alt: 'Satellite view of Larissa with the railway in white and reach A in orange',
+    id: 'gr', kind: 'quake', chip: 'Greece · earthquake', title: 'Greece', when: '3 March 2021', where: 'Larissa, Thessaly',
+    story: 'A series of earthquakes in Thessaly. The ground moved most to the west of the railway, and the line itself stayed quiet.',
+    facts: [['5.6 km', 'of line checked'], ['1 stretch', 'to look at, 500 m'], ['No record', 'nothing was documented on the ground to compare with', 'is-open']],
+    latLng: [39.6216, 22.4108], side: 'right', shift: -15, href: './greece.html', thumb: 'thumb-gr',
+    alt: 'Satellite view of the railway through Larissa with stretch A in orange',
+    load: () => loadCaseView('thessaly', { route: 'screened-rail.geojson' }),
+  },
+  {
+    id: 'daniel', kind: 'flood', chip: 'Greece · flood', title: 'Greece', when: 'September 2023', where: 'Thessaly plain, Storm Daniel',
+    story: 'Storm Daniel put the Thessaly plain under water. Almost everything the radar sees had changed, so RailWatch looks for stretches that changed more than their neighbours.',
+    facts: [['66.5 km', 'of track checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Not confirmed', 'washed-out track is reported near Domokos, without exact places', 'is-open']],
+    latLng: [39.2815, 22.2539], side: 'left', shift: 15, href: './storm-daniel.html', thumb: 'thumb-daniel',
+    alt: 'Satellite view of the railway across the fields of the Thessaly plain, with stretch A in orange',
+    load: () => loadCaseView('daniel', { anchors: 'evidence/anchors.csv' }),
+  },
+  {
+    id: 'de', kind: 'flood', chip: 'Germany', title: 'Germany', when: '14–15 July 2021', where: 'Ahr valley',
+    story: 'A flash flood tore through the narrow Ahr valley and destroyed long parts of the railway that follows the river.',
+    facts: [['18.6 km', 'of line checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Partly confirmed', 'one stretch lies in the area mapped as flooded from the air', 'is-part']],
+    latLng: [50.534, 7.08], side: 'right', href: './ahr-valley.html', thumb: 'thumb-de',
+    alt: 'Satellite view of the railway in the Ahr valley with stretch A in orange',
+    load: () => loadCaseView('ahr', { route: 'corridor.geojson' }),
   },
 ];
 
@@ -87,29 +94,6 @@ async function loadMonitored() {
   }
 }
 
-function exampleCard(place) {
-  const card = el('a', 'place-card is-example');
-  card.href = place.href;
-  card.dataset.place = place.id;
-  const thumb = el('img', 'place-thumb');
-  Object.assign(thumb, {
-    src: new URL(`${import.meta.env.BASE_URL}gallery/${place.thumb}.webp`, document.baseURI).href,
-    alt: place.alt, width: 640, height: 360, loading: 'lazy',
-  });
-  card.append(
-    thumb,
-    el('span', 'place-when', place.when),
-    el('strong', 'place-title', place.country),
-    el('span', 'place-event', place.event),
-  );
-  const facts = el('span', 'place-facts');
-  place.facts.forEach((fact) => facts.append(el('span', '', fact)));
-  const outcome = el('span', 'place-outcome');
-  outcome.append(el('b', `place-verdict ${place.verdict[0]}`, place.verdict[1]), place.outcome);
-  card.append(facts, outcome, el('span', 'place-go', 'Open the example →'));
-  return card;
-}
-
 function monitorRow(site) {
   const row = el('div', 'place-card is-monitor');
   row.dataset.place = site.id;
@@ -119,44 +103,174 @@ function monitorRow(site) {
   return row;
 }
 
-export async function initPlaces(section = document.querySelector('#examples')) {
-  if (!section) return;
-  const monitorHost = section.querySelector('#place-monitor');
-  section.querySelector('#example-list').replaceChildren(...EXAMPLES.map(exampleCard));
-
+/** The list of railways watched between disasters, refreshed from the monitor when it answers. */
+export async function initMonitorList(host = document.querySelector('#place-monitor')) {
+  if (!host) return;
   const { sites, live } = await loadMonitored();
-  monitorHost.replaceChildren(...sites.map(monitorRow));
-  section.querySelector('#place-monitor-note').textContent = live
-    ? 'The list is refreshed from the RailWatch monitor on each visit.'
-    : 'The list could not be refreshed just now. These are the railways watched on 28 November 2026.';
+  host.replaceChildren(...sites.map(monitorRow));
+  const note = document.querySelector('#place-monitor-note');
+  if (note) {
+    note.textContent = live
+      ? 'The list is refreshed from the RailWatch monitor on each visit.'
+      : 'The list could not be refreshed just now. These are the railways watched on 28 November 2026.';
+  }
+}
 
-  const cards = new Map([...section.querySelectorAll('[data-place]')].map((card) => [card.dataset.place, card]));
-  const lift = (id, on) => cards.get(id)?.classList.toggle('is-active', on);
+/**
+ * The examples as one viewer. A pin or a chip picks an example. The map flies
+ * to its railway, and the panel shows the same facts, chart and selection
+ * rule for every one of them.
+ */
+export function initExamples({ corridor }, section = document.querySelector('#examples')) {
+  if (!section) return;
+  const chips = section.querySelector('#example-tabs');
+  const panel = section.querySelector('#example-panel');
+  const host = section.querySelector('#places-map');
+  const chosen = createStore(EXAMPLES[0].id);
+  const loaded = new Map();
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  whenNear(section, () => {
-    const map = L.map(section.querySelector('#places-map'), { ...calmMap, zoomSnap: 0.25, minZoom: 3, maxZoom: 9 });
-    quietScrollZoom(map);
-    baseTiles().addTo(map);
-    labelTiles(map, 420).addTo(map);
-    map.attributionControl.setPrefix(false);
+  /** One loaded example: its view and the stores its chart, map and slider share. */
+  const open = (example) => {
+    if (!loaded.has(example.id)) {
+      loaded.set(example.id, example.load({ corridor }).then((view) => ({ view, selection: createSelection(view), hover: createStore(null) })));
+    }
+    return loaded.get(example.id);
+  };
 
-    const points = [];
-    const pin = (latLng, id, className, label, href) => {
-      points.push(latLng);
-      const marker = L.marker(latLng, {
-        icon: L.divIcon({ className: `place-pin ${className}`, html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 13] }),
-        title: label, alt: label,
-      }).addTo(map);
-      marker.bindTooltip(label, { direction: 'top', offset: [0, -12], className: 'place-tooltip' });
-      marker.on('mouseover', () => lift(id, true));
-      marker.on('mouseout', () => lift(id, false));
-      if (href) marker.on('click', () => window.location.assign(href));
-      const card = cards.get(id);
-      card?.addEventListener('mouseenter', () => marker.getElement()?.classList.add('is-active'));
-      card?.addEventListener('mouseleave', () => marker.getElement()?.classList.remove('is-active'));
-    };
-    sites.forEach((site) => pin([site.center[1], site.center[0]], site.id, 'is-monitor', site.name, null));
-    EXAMPLES.forEach((place) => pin(place.latLng, place.id, 'is-briefing', `${place.country} · example`, place.href));
-    map.fitBounds(L.latLngBounds(points).pad(0.22));
-  });
+  // ---- map
+  const map = L.map(host, { ...calmMap, zoomSnap: 0.25, minZoom: 3, maxZoom: 17 });
+  quietScrollZoom(map);
+  map.attributionControl.setPrefix(false);
+  const base = baseTiles().addTo(map);
+  const labels = labelTiles(map, 420).addTo(map);
+  const satellite = satelliteTiles();
+  const pins = new Map();
+  const overview = L.latLngBounds(EXAMPLES.map((example) => example.latLng));
+  const fitOverview = (animate = false) => map.flyToBounds(overview, { paddingTopLeft: [70, 46], paddingBottomRight: [70, 46], animate: animate && !calm, duration: 1.1 });
+  for (const example of EXAMPLES) {
+    const label = el('span', 'pin-label');
+    if (example.shift) label.style.setProperty('--dy', `${example.shift}px`);
+    label.append(el('strong', '', example.chip), el('small', '', `${KIND[example.kind]} · ${example.when.split(' ').at(-1)}`));
+    const html = el('span', 'pin-body');
+    html.append(el('span', 'pin-dot'), label);
+    const marker = L.marker(example.latLng, {
+      icon: L.divIcon({ className: `place-pin is-${example.kind} label-${example.side}`, html, iconSize: [26, 26], iconAnchor: [13, 13] }),
+      title: `${example.chip}: show this example`, alt: example.chip, riseOnHover: true,
+    }).addTo(map);
+    marker.on('click', () => choose(example.id, true));
+    marker.on('keypress', (event) => { if (event.originalEvent.key === 'Enter') choose(example.id, true); });
+    pins.set(example.id, marker);
+  }
+  fitOverview();
+  // The panel beside the map sets its height, so the overview is fitted again whenever that changes.
+  new ResizeObserver(() => { map.invalidateSize(); if (!section.classList.contains('is-detail')) fitOverview(); }).observe(host);
+
+  const back = el('button', 'map-back', '← All four countries');
+  back.type = 'button';
+  back.hidden = true;
+  host.parentElement.append(back);
+
+  let drawn = null;
+  let drawing = 0;
+  const showOverview = () => {
+    drawing += 1;
+    drawn?.remove();
+    drawn = null;
+    section.classList.remove('is-detail');
+    if (map.hasLayer(satellite)) map.removeLayer(satellite);
+    base.addTo(map);
+    labels.addTo(map);
+    back.hidden = true;
+    fitOverview(true);
+  };
+  const showDetail = async (example) => {
+    const turn = (drawing += 1);
+    const { view, selection, hover } = await open(example);
+    if (turn !== drawing) return;
+    drawn?.remove();
+    section.classList.add('is-detail');
+    if (map.hasLayer(base)) map.removeLayer(base);
+    if (map.hasLayer(labels)) map.removeLayer(labels);
+    satellite.addTo(map);
+    drawn = drawView(map, view, { selection, hover });
+    back.hidden = false;
+    map.flyToBounds(drawn.bounds.pad(0.12), { animate: !calm, duration: 1.3 });
+  };
+  back.addEventListener('click', showOverview);
+
+  // ---- chips
+  const buttons = new Map(EXAMPLES.map((example) => {
+    const button = el('button', `chip is-${example.kind}`, example.chip);
+    button.type = 'button';
+    button.addEventListener('click', () => choose(example.id, true));
+    return [example.id, button];
+  }));
+  chips.replaceChildren(...buttons.values());
+  chips.setAttribute('role', 'group');
+  chips.setAttribute('aria-label', 'Examples');
+
+  // ---- panel
+  let cleanup = [];
+  const render = (example) => {
+    cleanup.forEach((stop) => stop());
+    cleanup = [];
+    const shot = el('img', 'example-shot');
+    Object.assign(shot, { src: new URL(`${import.meta.env.BASE_URL}gallery/${example.thumb}.webp`, document.baseURI).href, alt: example.alt, width: 640, height: 360 });
+    const eyebrow = el('p', 'eyebrow');
+    eyebrow.append(el('span', `kind is-${example.kind}`, KIND[example.kind]), ` ${example.when} · ${example.where}`);
+    const facts = el('dl', 'example-facts');
+    example.facts.forEach(([value, text, tone]) => {
+      const item = el('div', tone ?? '');
+      item.append(el('dd', '', value), el('dt', '', text));
+      facts.append(item);
+    });
+    const evidence = el('section', 'example-evidence');
+    const chartHost = el('div', 'example-chart');
+    const readout = el('p', 'example-readout small', 'Move across the bars to read one piece of the line.');
+    const ruleHost = el('div');
+    evidence.append(el('h4', '', 'Satellite evidence'), chartHost, readout, ruleHost);
+    const actions = el('p', 'example-actions');
+    const go = el('a', 'button', 'Open the full example →');
+    go.href = example.href;
+    const zoom = el('button', 'button is-quiet', 'Show the line on the map');
+    zoom.type = 'button';
+    zoom.addEventListener('click', () => { showDetail(example); host.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); });
+    actions.append(go, zoom);
+    const text = el('div', 'example-text');
+    text.append(eyebrow, el('h3', '', example.title), el('p', 'example-story', example.story));
+    const head = el('div', 'example-head');
+    head.append(text, shot);
+    panel.replaceChildren(head, facts, evidence, actions);
+
+    open(example).then(({ view, selection, hover }) => {
+      if (chosen.get() !== example.id) return;
+      const charts = mainCharts(view);
+      const first = selection.get().stretches[0];
+      const chart = charts.find((item) => item.pieces.some((piece) => piece.key === first?.key || first?.pieces?.has(piece.key))) ?? charts[0];
+      chartHost.replaceChildren(el('p', 'small', `${view.scale}.`), scoreKey(view));
+      cleanup.push(scoreChart(chartHost, chart, { view, selection, hover }));
+      if (view.charts.length > 1) chartHost.append(el('p', 'small', `${chart.name} of ${view.charts.length} is drawn here. The full example shows them all.`));
+      const idle = readout.textContent;
+      cleanup.push(hover.subscribe((item) => { readout.textContent = item?.tip ?? idle; }));
+      const control = ruleControl(view, selection);
+      cleanup.push(control.stop);
+      ruleHost.replaceChildren(control);
+    }).catch((error) => {
+      chartHost.replaceChildren(el('p', 'small', 'The measurements for this example could not be loaded just now.'));
+      console.warn(error.message);
+    });
+  };
+
+  function choose(id, zoom) {
+    chosen.set(id);
+    if (zoom) showDetail(EXAMPLES.find((example) => example.id === id));
+  }
+  const reflect = (id) => {
+    buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
+    pins.forEach((marker, key) => marker.getElement()?.classList.toggle('is-selected', key === id));
+    render(EXAMPLES.find((example) => example.id === id));
+  };
+  chosen.subscribe(reflect);
+  reflect(chosen.get());
 }

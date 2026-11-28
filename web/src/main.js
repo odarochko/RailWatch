@@ -1,29 +1,30 @@
 import './base.js';
 import { loadInspectorReport } from './inspector-data.js';
-import { initBaseline, initHeroMap, initImplementation } from './implementation.js';
+import { initBaseline, initImplementation } from './implementation.js';
 import { corridorContext, initCrossingFacts } from './inspector.js';
 import { initMonitorChart } from './monitor-chart.js';
-import { initPlaces } from './places.js';
+import { initExamples, initMonitorList } from './places.js';
+import { initSectionTabs } from './tabs.js';
 import { initTour } from './tour.js';
 
-// The Türkiye briefing used to live on this page. Old links still land on it.
+// Sections that have moved keep their old links.
 const MOVED = { '#footprint': './turkiye.html#footprint', '#inspection': './turkiye.html#inspection', '#field': './turkiye.html#field', '#places': '#examples' };
 const moved = MOVED[window.location.hash];
 if (moved) window.location.replace(moved);
 
 async function start() {
   document.documentElement.classList.add('has-js');
-  // The examples list stands on its own, so a slow monitor never holds the page back.
-  initPlaces().catch((error) => console.warn(error.message));
+  initSectionTabs();
+  // The Türkiye example feeds the viewer, the walkthrough and the step demonstrations.
+  const corridor = loadInspectorReport().then((report) => ({ report, context: corridorContext(report) }));
+  initExamples({ corridor });
+  initMonitorList().catch((error) => console.warn(error.message));
   initMonitorChart().catch((error) => console.warn(error.message));
-  // The overview borrows the Türkiye example for its picture and its demonstrations.
-  const report = await loadInspectorReport();
-  const corridor = corridorContext(report);
-  initHeroMap(report, corridor);
-  initTour(report, corridor).catch((error) => console.warn(error.message));
-  initImplementation(report, corridor);
-  initBaseline(report, corridor);
-  await initCrossingFacts(report, corridor);
+  const { report, context } = await corridor;
+  initTour(report, context).catch((error) => console.warn(error.message));
+  initImplementation(report, context);
+  initBaseline(report, context);
+  await initCrossingFacts(report, context);
 }
 
 // The page stays readable as a static report if its datasets fail to load.

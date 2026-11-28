@@ -282,7 +282,8 @@ export function initCroatia(report) {
   const stores = { cursor: createStore(null), pin: createStore(null), selected: createStore(null) };
   const shared = { segments: report.segments, lengthM: report.lengthM, ...stores };
 
-  heroMap(document.querySelector('#hero-map'), report);
+  const hero = document.querySelector('#hero-map');
+  if (hero) heroMap(hero, report);
   routeMap(document.querySelector('#route-map'), report, stores);
   segmentCards(document.querySelector('#segment-list'), report, stores.selected);
   const strip = ruleStrip(document.querySelector('#rule-strip'), {
