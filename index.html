@@ -10,10 +10,11 @@
   <meta property="og:description" content="Which track gets inspected first? A Copernicus Sentinel screen for railway companies, with worked examples from Türkiye, Croatia, New Zealand and Greece.">
   <meta property="og:type" content="website">
   <title>RailWatch | Railway inspection after earthquakes</title>
-  <script type="module" crossorigin src="./assets/main-BM6k-KHQ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/inspector-CZajqMQt.js">
-  <link rel="modulepreload" crossorigin href="./assets/implementation-Sha1QbM5.js">
-  <link rel="stylesheet" crossorigin href="./assets/inspector-CJL5rfsR.css">
+  <script type="module" crossorigin src="./assets/main-BuHowc1G.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/base-TvnJSAZk.js">
+  <link rel="modulepreload" crossorigin href="./assets/inspector-B_ouKar6.js">
+  <link rel="modulepreload" crossorigin href="./assets/implementation-Cms9LqUn.js">
+  <link rel="stylesheet" crossorigin href="./assets/base-DusxpqJJ.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,14 +24,15 @@
       <nav aria-label="Sections">
         <a href="#about">How it works</a>
         <a href="#examples">Examples</a>
-        <span class="nav-places" role="group" aria-label="Example briefings">
+        <span class="nav-places" role="group" aria-label="Examples">
           <a href="./turkiye.html">Türkiye</a>
           <a href="./croatia.html">Croatia</a>
+          <a href="./greece.html">Greece</a>
+          <a href="./new-zealand.html">New Zealand</a>
         </span>
         <a href="#method">Method</a>
         <a href="#experiments">Evidence</a>
         <a href="#roadmap">Limits</a>
-        <a class="nav-out" href="https://tey-33.github.io/railwatch/" rel="noopener">Live monitor <span aria-hidden="true">↗</span></a>
         <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -46,7 +48,7 @@
             <p class="lede">RailWatch is a decision-support tool for railway companies. After an earthquake it compares Copernicus Sentinel radar and optical images from before and after, finds where the ground moved under the track, and gives crews a short list of stretches to inspect first. It runs on public data, for any line the satellites cover.</p>
             <p class="hero-actions">
               <a class="button" href="#output">What you get <span aria-hidden="true">→</span></a>
-              <a class="button is-quiet" href="#examples">Examples from four countries</a>
+              <a class="button is-quiet" href="#walkthrough">See a real example</a>
               <a class="button is-quiet" href="#about">How it works</a>
             </p>
           </div>
@@ -72,6 +74,69 @@
             <p class="question">Can satellite measurements of ground movement tell inspectors where to look first?</p>
           </div>
         </div>
+
+        <figure class="hazards">
+          <figcaption>Five ways an earthquake damages a railway</figcaption>
+          <ul>
+            <li>
+              <svg class="ill" viewBox="0 0 200 110" role="img" aria-label="A track bent sideways where the ground shifted.">
+                <path class="ill-sleeper" d="M10 46 H66 C94 46 106 68 134 68 H190"/>
+                <path class="ill-rail" d="M10 41 H66 C96 41 108 63 134 63 H190 M10 51 H66 C92 51 104 73 134 73 H190"/>
+                <path class="ill-mint" d="M38 30 V14 M32 21 L38 13 L44 21"/>
+                <path class="ill-signal" d="M162 84 V100 M156 93 L162 101 L168 93"/>
+              </svg>
+              <h4>Ground displacement</h4>
+              <p>The ground shifts sideways or drops, and the track bends with it.</p>
+            </li>
+            <li>
+              <svg class="ill" viewBox="0 0 200 110" role="img" aria-label="An embankment in cross-section with one side slumping away under the track.">
+                <path class="ill-fill-mint" d="M28 96 L66 50 H134 L172 96z"/>
+                <path class="ill-dim" d="M6 96 H194 M28 96 L66 50 H120"/>
+                <path class="ill-fill-signal" d="M120 50 H134 L172 96 H150 C140 82 128 66 120 50z M150 96 C160 85 182 85 192 96z"/>
+                <path class="ill-signal" d="M120 50 C128 66 140 82 150 96"/>
+                <rect class="ill-tie" x="76" y="44" width="42" height="6" rx="1"/>
+                <rect class="ill-head" x="83" y="37" width="5" height="7"/><rect class="ill-head" x="106" y="37" width="5" height="7"/>
+                <path class="ill-signal" d="M152 56 L166 74 M166 63 V74 H155"/>
+              </svg>
+              <h4>Embankment failure</h4>
+              <p>The fill that carries the track slumps or spreads at its edge.</p>
+            </li>
+            <li>
+              <svg class="ill" viewBox="0 0 200 110" role="img" aria-label="A hillside sliding down onto a track at its foot.">
+                <path class="ill-fill-mint" d="M6 22 H56 L126 94 H6z"/>
+                <path class="ill-dim" d="M6 22 H56 L126 94 H194"/>
+                <rect class="ill-tie" x="134" y="88" width="42" height="6" rx="1"/>
+                <rect class="ill-head" x="141" y="81" width="5" height="7"/><rect class="ill-head" x="164" y="81" width="5" height="7"/>
+                <path class="ill-fill-signal" d="M64 30 L126 94 H170 C152 76 132 64 106 44z"/>
+                <path class="ill-signal" d="M64 30 C100 44 144 64 170 94"/>
+                <circle class="ill-dot-signal" cx="118" cy="68" r="4.5"/><circle class="ill-dot-signal" cx="142" cy="80" r="3.5"/>
+              </svg>
+              <h4>Landslides</h4>
+              <p>A slope gives way above the line and buries it, or below and takes it along.</p>
+            </li>
+            <li>
+              <svg class="ill" viewBox="0 0 200 110" role="img" aria-label="A track sagging into ground that has turned soft.">
+                <path class="ill-sleeper" d="M10 40 H58 C82 40 82 62 100 62 C118 62 118 40 142 40 H190"/>
+                <path class="ill-rail" d="M10 35 H58 C82 35 82 57 100 57 C118 57 118 35 142 35 H190 M10 45 H58 C82 45 82 67 100 67 C118 67 118 45 142 45 H190"/>
+                <path class="ill-signal" d="M52 88 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 M68 101 q8 -8 16 0 t16 0 t16 0 t16 0"/>
+                <path class="ill-signal" d="M100 8 V24 M94 17 L100 25 L106 17"/>
+              </svg>
+              <h4>Liquefaction</h4>
+              <p>Wet, loose soil turns soft during the shaking and the track sinks.</p>
+            </li>
+            <li>
+              <svg class="ill" viewBox="0 0 200 110" role="img" aria-label="A fault line cutting across a track and offsetting the two halves.">
+                <path class="ill-sleeper" d="M10 44 H92"/><path class="ill-rail" d="M10 39 H92 M10 49 H92"/>
+                <path class="ill-sleeper" d="M108 66 H190"/><path class="ill-rail" d="M108 61 H190 M108 71 H190"/>
+                <path class="ill-quake" d="M116 6 l-10 22 l8 8 l-14 26 l8 8 l-12 34"/>
+                <path class="ill-mint" d="M54 28 V12 M48 19 L54 11 L60 19"/>
+                <path class="ill-signal" d="M150 82 V98 M144 91 L150 99 L156 91"/>
+              </svg>
+              <h4>Fault rupture</h4>
+              <p>The fault breaks the surface and cuts straight across the line.</p>
+            </li>
+          </ul>
+        </figure>
 
         <div class="how">
           <h3 class="how-title">How it works, in three pictures</h3>
@@ -125,26 +190,39 @@
           </ol>
         </div>
 
-        <div class="io" id="output">
-          <div>
-            <h3>What it needs</h3>
-            <ul class="plain">
-              <li><strong>The line.</strong> Track geometry, taken from OpenStreetMap, sampled every 100&nbsp;m.</li>
-              <li><strong>The earthquake.</strong> A USGS ShakeMap shows which lines were shaken hard enough to screen.</li>
-              <li><strong>Satellite passes.</strong> Sentinel images from the weeks before, to learn what is normal at each spot, and the first passes after.</li>
-            </ul>
-            <p class="small">All three are public and free. Nothing is installed on the track, and no one has to reach it first.</p>
+        <figure class="flow" id="output">
+          <figcaption>What goes in, what comes out</figcaption>
+          <div class="flow-grid">
+            <section class="flow-col">
+              <h3>Public data in</h3>
+              <ul>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="9" width="8" height="8" rx="1.5"/><path d="M2 11h6v4H2zM20 11h6v4h-6zM14 17v3M8.5 25a7.5 7.5 0 0 1 11 0"/></svg><div><strong>Sentinel-1 radar</strong><span>Passes before and after. Sees through cloud and at night.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="8" width="22" height="15" rx="2.5"/><circle cx="14" cy="15.5" r="4.5"/><path d="M9 8l1.5-3h7L19 8"/></svg><div><strong>Sentinel-2 optical</strong><span>A second measurement, and the picture the inspector sees.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="2"/><circle cx="14" cy="14" r="6.5"/><circle cx="14" cy="14" r="11" stroke-dasharray="3 3"/></svg><div><strong>USGS ShakeMap</strong><span>Which lines were shaken hard enough to screen.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 2v24M19 2v24M6 6h16M6 12h16M6 18h16M6 24h16"/></svg><div><strong>OpenStreetMap track</strong><span>The line itself, sampled every 100&nbsp;m.</span></div></li>
+              </ul>
+            </section>
+            <section class="flow-col is-work">
+              <h3>RailWatch</h3>
+              <ol>
+                <li>Measure how the ground moved between the passes</li>
+                <li>Compare points 500&nbsp;m apart along the track</li>
+                <li>Check every 100&nbsp;m against its own history</li>
+                <li>Keep runs of three or more unusual positions</li>
+              </ol>
+            </section>
+            <section class="flow-col is-out">
+              <h3>What you get</h3>
+              <ul>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7h3M4 14h3M4 21h3M11 7h13M11 14h13M11 21h13"/></svg><div><strong>A short list of stretches</strong><span>Start and end in line kilometres, on a satellite image.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24h22M5 18l5-6 5 4 8-11"/></svg><div><strong>The evidence for each</strong><span>What was unusual and by how much.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="2" stroke-dasharray="3 3"/><path d="M10 14h8"/></svg><div><strong>Where the satellites could not see</strong><span>So a gap is not taken for a clear line.</span></div></li>
+                <li><svg class="flow-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="18" rx="2"/><path d="M3 11h22M3 17h22M11 5v18"/></svg><div><strong>Open tables</strong><span>CSV, JSON and GeoJSON for your own maps.</span></div></li>
+              </ul>
+            </section>
           </div>
-          <div>
-            <h3>What you get</h3>
-            <ul class="plain">
-              <li><strong>A short list of stretches.</strong> Start and end in line kilometres, drawn on a satellite image of the route.</li>
-              <li><strong>The evidence for each.</strong> Which measurements were unusual and by how much, against that spot’s own normal range.</li>
-              <li><strong>Where the satellites could not see.</strong> Positions without a usable reading are marked, so that a gap is not taken for a clear line.</li>
-              <li><strong>Open tables.</strong> The measurements and stretch coordinates as CSV, JSON and GeoJSON for your own maps.</li>
-            </ul>
-          </div>
-        </div>
+          <p class="small">Every input is public and free. Nothing is installed on the track, and no one has to reach it first.</p>
+        </figure>
 
         <p class="eyebrow who-head">Who it is for</p>
         <div class="brief-grid">
@@ -165,44 +243,117 @@
       </div>
     </section>
 
+    <section class="block" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">01 · A real example</p>
+          <h2 id="walkthrough-title">One earthquake, from shaking map to inspection list</h2>
+          <p>Türkiye, 6 February 2023. Two earthquakes of magnitude 7.8 and 7.5, and 4.4 km of railway near Türkoğlu. Everything below is the real data. Move across a plot to follow one spot on the line.</p>
+        </header>
+        <ol class="tour">
+          <li class="tour-step">
+            <div class="tour-copy"><span class="tour-n">1</span><h3>The shaking map says which lines to screen</h3><p>Within hours, seismologists publish how hard the ground shook. Railway inside the strongest outlines goes to the screen. This corridor sits in the middle of them.</p></div>
+            <figure class="ink-figure tour-figure">
+              <img src="./gallery/tour-map.webp" width="978" height="700" loading="lazy" alt="Map of estimated shaking outlines after the two earthquakes, with railways in grey and the screened corridor labelled.">
+              <figcaption><span class="tour-keys"><span><i class="k-solid"></i>Strongest shaking, MMI VIII</span><span><i class="k-dash"></i>MMI VII</span><span><i class="k-dot"></i>MMI VI</span><span><i class="k-rail"></i>Railway</span></span>USGS ShakeMap · © OpenStreetMap contributors</figcaption>
+            </figure>
+          </li>
+          <li class="tour-step">
+            <div class="tour-copy"><span class="tour-n">2</span><h3>The satellites measure every 100 m</h3><p>Three radar measurements are read at every spot on the line. The white line is the reading after the earthquake. The shaded band is what that same spot normally shows. Where the line leaves the band, something changed.</p></div>
+            <div class="tour-figure">
+              <ul class="key">
+                <li><span class="swatch is-event"></span>After the earthquake</li>
+                <li><span class="swatch is-band"></span>Normal range</li>
+                <li><span class="swatch is-flag"></span>Unusual</li>
+                <li><span class="swatch is-stretch"></span>Proposed stretch</li>
+              </ul>
+              <div id="tour-plots" class="chart-stack"><noscript><img src="./figures/offsets.png" width="1927" height="1096" alt="Radar offsets along the railway against their historical bands."></noscript></div>
+            </div>
+          </li>
+          <li class="tour-step">
+            <div class="tour-copy"><span class="tour-n">3</span><h3>Unusual readings in a row become stretches</h3><p>One odd reading is not enough. Two of the three measurements must be unusual at three positions in a row. That gave three stretches, A, B and C: 1.4 km to walk first, out of 4.4 km.</p></div>
+            <div class="tour-figure">
+              <ul class="key">
+                <li><span class="swatch is-outside"></span>Unusual</li>
+                <li><span class="swatch is-within"></span>Normal</li>
+                <li><span class="swatch is-gap"></span>No satellite reading</li>
+                <li><span class="swatch is-short"></span>Unusual, but too short a run</li>
+              </ul>
+              <div id="tour-strip" class="strip-host"></div>
+              <ul class="stretches">
+                <li><b>A</b><span>km 1.75–2.05</span><small>300 m</small></li>
+                <li><b>B</b><span>km 2.15–2.55</span><small>400 m</small></li>
+                <li><b>C</b><span>km 2.95–3.65</span><small>700 m</small></li>
+              </ul>
+              <div class="share">
+                <div class="share-bar"><span style="--v:31.8"></span></div>
+                <p class="share-ends"><strong>1.4 km to walk first</strong><span>4.4 km screened</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="tour-step">
+            <div class="tour-copy"><span class="tour-n">4</span><h3>The field team found damage inside one</h3><p>At km 2.20 a university field team photographed displaced track. The spot lies inside stretch B, where all three measurements were outside their normal range. What crews found at A and C is not recorded.</p></div>
+            <div class="tour-figure">
+              <figure class="shot">
+                <img src="./gallery/tour-stretches.webp" width="810" height="570" loading="lazy" alt="Satellite image of the railway with stretches A, B and C marked in orange and kilometre marks along the line.">
+              </figure>
+              <dl class="pairs is-three">
+                <div><dt>Range shift</dt><dd data-crossing-panel="Track 21 range"><strong>−29 cm</strong>band ±9.1 cm</dd></div>
+                <div><dt>Azimuth shift</dt><dd data-crossing-panel="Track 21 azimuth"><strong>+132 cm</strong>band ±99 cm</dd></div>
+                <div><dt>Brightness change</dt><dd data-crossing-panel="Track 21 VH"><strong>2.14 dB</strong>band 1.45–1.96 dB</dd></div>
+              </dl>
+            </div>
+          </li>
+        </ol>
+        <p class="tour-more"><a class="button" href="./turkiye.html">Open the full Türkiye example <span aria-hidden="true">→</span></a> <span class="small">The regional map, every chart, the field records and the data to download.</span></p>
+      </div>
+    </section>
+
     <section class="block is-places" id="examples" aria-labelledby="examples-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">01 · Examples</p>
+          <p class="eyebrow">02 · Examples</p>
           <h2 id="examples-title">Four earthquakes, four countries</h2>
-          <p>RailWatch is not tied to one railway. These are the real earthquakes it has been run on so far. Two are interactive briefings checked against damage recorded on the ground. Two are research reports that shaped the method.</p>
+          <p>RailWatch is not tied to one railway. These are the real earthquakes it has been run on so far. Each has its own page here, with the maps, the plots and what was found on the ground.</p>
         </header>
         <div class="example-grid" id="example-list">
-          <a class="place-card is-example" href="./turkiye.html"><span class="place-when">6 February 2023 · Interactive briefing</span><strong class="place-title">Türkiye</strong><span class="place-event">Şekeroba corridor. Pazarcık Mw 7.8 and Elbistan Mw 7.5 earthquakes.</span><span class="place-facts"><span>4.4 km screened</span><span>3 stretches proposed</span></span><span class="place-outcome"><b class="place-verdict is-hit">Field check · found</b>The documented track damage lies inside segment B.</span><span class="place-go">Open the briefing →</span></a>
-          <a class="place-card is-example" href="./croatia.html"><span class="place-when">29 December 2020 · Interactive briefing</span><strong class="place-title">Croatia</strong><span class="place-event">Sisak railway. Petrinja Mw 6.4 earthquake.</span><span class="place-facts"><span>13.7 km screened</span><span>1 stretch proposed</span></span><span class="place-outcome"><b class="place-verdict is-miss">Field check · missed</b>The documented bridge damage, 1&nbsp;km away, was not flagged.</span><span class="place-go">Open the briefing →</span></a>
-          <a class="place-card is-example is-study" href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/kaikoura-inspector.md" rel="noopener"><span class="place-when">14 November 2016 · Research report</span><strong class="place-title">New Zealand</strong><span class="place-event">Main North Line. Kaikōura Mw 7.8 earthquake.</span><span class="place-facts"><span>112.5 km of line</span><span>5 reaches, 7.18 km</span></span><span class="place-outcome"><b class="place-verdict is-study">What it showed</b>Radar phase was readable at 1 of 1,120 positions. Reaches beside the mapped fault rupture held all three documented damage sites.</span><span class="place-go">Read the report ↗</span></a>
-          <a class="place-card is-example is-study" href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/larissa_replay_and_validation_2026-11-27.md" rel="noopener"><span class="place-when">March 2021 · Research report</span><strong class="place-title">Greece</strong><span class="place-event">Larissa railway. Thessaly earthquake sequence.</span><span class="place-facts"><span>13 quiet periods replayed</span><span>Checked against GNSS</span></span><span class="place-outcome"><b class="place-verdict is-study">What it showed</b>Ordinary weeks flagged as much track as the earthquakes did. Every position now gets its own history.</span><span class="place-go">Read the report ↗</span></a>
+          <a class="place-card is-example" href="./turkiye.html"><img class="place-thumb" src="./gallery/thumb-tr.webp" width="640" height="360" loading="lazy" alt="Satellite view of the Türkiye corridor with stretches A, B and C marked on the railway"><span class="place-when">6 February 2023 · Interactive briefing</span><strong class="place-title">Türkiye</strong><span class="place-event">Şekeroba corridor. Pazarcık Mw 7.8 and Elbistan Mw 7.5 earthquakes.</span><span class="place-facts"><span>4.4 km screened</span><span>3 stretches proposed</span></span><span class="place-outcome"><b class="place-verdict is-hit">Field check · found</b>The documented track damage lies inside segment B.</span><span class="place-go">Open the example →</span></a>
+          <a class="place-card is-example" href="./croatia.html"><img class="place-thumb" src="./gallery/thumb-hr.webp" width="640" height="360" loading="lazy" alt="Satellite view of Sisak with the railway in white and stretch A in orange"><span class="place-when">29 December 2020 · Interactive briefing</span><strong class="place-title">Croatia</strong><span class="place-event">Sisak railway. Petrinja Mw 6.4 earthquake.</span><span class="place-facts"><span>13.7 km screened</span><span>1 stretch proposed</span></span><span class="place-outcome"><b class="place-verdict is-miss">Field check · missed</b>The documented bridge damage, 1&nbsp;km away, was not flagged.</span><span class="place-go">Open the example →</span></a>
+          <a class="place-card is-example" href="./greece.html"><img class="place-thumb" src="./gallery/thumb-gr.webp" width="640" height="360" loading="lazy" alt="Satellite view of Larissa with the railway in white and reach A in orange"><span class="place-when">3 March 2021 · Screening report</span><strong class="place-title">Greece</strong><span class="place-event">Larissa railway. Thessaly earthquake sequence.</span><span class="place-facts"><span>5.6 km screened</span><span>1 reach to review</span></span><span class="place-outcome"><b class="place-verdict is-study">Field check · no record</b>One 100&nbsp;m reach flagged for a second look at imagery, none for a site visit.</span><span class="place-go">Open the example →</span></a>
+          <a class="place-card is-example" href="./new-zealand.html"><img class="place-thumb" src="./gallery/thumb-nz.webp" width="640" height="360" loading="lazy" alt="Satellite view of the Kaikōura coast between the mountains and the sea"><span class="place-when">14 November 2016 · Case study</span><strong class="place-title">New Zealand</strong><span class="place-event">Main North Line. Kaikōura Mw 7.8 earthquake.</span><span class="place-facts"><span>112.5 km of line</span><span>5 reaches, 7.18 km</span></span><span class="place-outcome"><b class="place-verdict is-hit">Field check · found</b>All three documented damage sites lie inside the reaches, chosen from the mapped fault rupture.</span><span class="place-go">Open the example →</span></a>
         </div>
         <div class="places-layout">
           <div class="map-frame">
-            <div id="places-map" class="map is-places" role="region" aria-label="Map of the example briefings and the railways on the live monitor"></div>
+            <div id="places-map" class="map is-places" role="region" aria-label="Map of the examples and the railways watched between earthquakes"></div>
             <ul class="key map-key">
-              <li><span class="swatch pin-briefing"></span>Example briefing</li>
-              <li><span class="swatch pin-monitor"></span>Railway on the live monitor</li>
+              <li><span class="swatch pin-briefing"></span>Example on this site</li>
+              <li><span class="swatch pin-monitor"></span>Railway watched between earthquakes</li>
               <li class="key-note">New Zealand lies off this map</li>
             </ul>
           </div>
           <div class="places-side">
             <div>
               <h3>Between earthquakes</h3>
-              <p class="small">The same measurements run all year on the RailWatch live monitor. Each new Sentinel-1 pass is read along the line, and stretches that moved differently from their usual behaviour are pointed out.</p>
+              <p class="small">The same measurements keep running when nothing has happened. On these railways every new Sentinel-1 pass is read along the line, so that an earthquake finds the normal range already known.</p>
               <div class="place-list is-compact" id="place-monitor">
-                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=gr-thessaly-larissa" rel="noopener"><strong class="place-title">Larissa railways, Thessaly</strong><span class="place-event">Thessaly, Greece · 269 km</span><span class="place-go">↗</span></a>
-                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=de-eisenach-4478a" rel="noopener"><strong class="place-title">Thüringer Bahn</strong><span class="place-event">Eisenach, Germany · 60 km</span><span class="place-go">↗</span></a>
-                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=ua-kyiv-oblast-75384" rel="noopener"><strong class="place-title">Kyiv–Fastiv line near Boiarka</strong><span class="place-event">Kyiv Oblast, Ukraine · 60 km</span><span class="place-go">↗</span></a>
+                <div class="place-card is-monitor"><strong class="place-title">Larissa railways, Thessaly</strong><span class="place-event">Thessaly, Greece · 269 km</span></div>
+                <div class="place-card is-monitor"><strong class="place-title">Thüringer Bahn</strong><span class="place-event">Eisenach, Germany · 60 km</span></div>
+                <div class="place-card is-monitor"><strong class="place-title">Kyiv–Fastiv line near Boiarka</strong><span class="place-event">Kyiv Oblast, Ukraine · 60 km</span></div>
               </div>
               <p class="small" id="place-monitor-note"></p>
             </div>
-            <div class="panel your-line">
-              <h3>Your own line</h3>
-              <p class="small">The monitor is open. Add a railway there and it is read on each new Sentinel-1 pass.</p>
-              <p><a class="button is-quiet" href="https://tey-33.github.io/railwatch/" rel="noopener">Open the live monitor <span aria-hidden="true">↗</span></a></p>
-            </div>
+            <figure class="panel pass-chart" id="pass-chart">
+              <figcaption>
+                <h3>A quiet line, pass by pass</h3>
+                <p class="small">Athens–Thessaloniki main line, Greece. Each bar is one six-day pair of passes: the largest difference in ground motion between two points 500&nbsp;m apart.</p>
+              </figcaption>
+              <div class="pass-plot"></div>
+              <ul class="key">
+                <li><span class="swatch is-quiet"></span>Nothing flagged</li>
+                <li><span class="swatch is-outside"></span>Positions flagged: 1 cm or more, and above the three passes before</li>
+              </ul>
+              <p class="small" data-pass-note></p>
+            </figure>
           </div>
         </div>
       </div>
@@ -211,38 +362,10 @@
     <section class="block is-raised" id="method" aria-labelledby="method-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">02 · Method</p>
+          <p class="eyebrow">03 · Method</p>
           <h2 id="method-title">From satellite passes to an inspection list</h2>
           <p>Public Copernicus, USGS and OpenStreetMap data go in. A short list of segments comes out, with the measurements behind each one. The same steps run on any corridor.</p>
         </header>
-
-        <div class="inputs">
-          <article>
-            <p class="eyebrow">Radar</p>
-            <h3>Copernicus Sentinel-1</h3>
-            <p>Ground shift from pixel offsets in range and azimuth, change in radar brightness, and phase coherence as a quality check.</p>
-          </article>
-          <article>
-            <p class="eyebrow">Optical</p>
-            <h3>Copernicus Sentinel-2</h3>
-            <p>Horizontal motion from image tracking in the near-infrared band, and the pre-earthquake image the inspector sees.</p>
-          </article>
-          <article>
-            <p class="eyebrow">Seismic</p>
-            <h3>USGS ShakeMap</h3>
-            <p>Estimated shaking intensity for the earthquake, which sets the footprint to screen.</p>
-          </article>
-          <article>
-            <p class="eyebrow">Track and terrain</p>
-            <h3>OpenStreetMap, Copernicus DEM</h3>
-            <p>Historical railway geometry to sample along, and 30 m elevation for radar processing.</p>
-          </article>
-          <article class="is-output">
-            <p class="eyebrow">Output</p>
-            <h3>Inspection briefing</h3>
-            <p>Segments with limits in kilometres, the evidence for each, and the stretches the satellites could not measure.</p>
-          </article>
-        </div>
 
         <figure class="timeline">
           <figcaption>
@@ -295,7 +418,7 @@
     <section class="block" id="experiments" aria-labelledby="experiments-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">03 · Evidence</p>
+          <p class="eyebrow">04 · Evidence</p>
           <h2 id="experiments-title">What we tested before trusting it</h2>
           <p>The screen is the result of several experiments, including the ones that failed. Each links to its full report.</p>
         </header>
@@ -426,7 +549,7 @@
     <section class="block is-raised" id="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">04 · Limits and roadmap</p>
+          <p class="eyebrow">05 · Limits and roadmap</p>
           <h2 id="roadmap-title">What this does not show yet</h2>
           <p>A concept supported by established remote-sensing methods and documented damage. Its predictive value is still unproven.</p>
         </header>
@@ -465,7 +588,7 @@
               <li><strong>Post-disaster assessment.</strong> A first view of the whole line before crews can reach it.</li>
               <li><strong>Scarce inspection crews.</strong> A short list lets them start where the ground moved most.</li>
             </ul>
-            <p class="small">The worked cases are earthquakes, because public ground truth exists for them. Whether the same screen helps after flooding or strikes on a line is untested. Between disasters, the <a href="https://tey-33.github.io/railwatch/" rel="noopener">live monitor</a> reads each new Sentinel-1 pass along railways in Greece, Germany and Ukraine.</p>
+            <p class="small">The worked cases are earthquakes, because public ground truth exists for them. Whether the same screen helps after flooding or strikes on a line is untested. Between disasters, the same measurements are read on each new Sentinel-1 pass along <a href="#examples">railways in Greece, Germany and Ukraine</a>.</p>
           </div>
           <div>
             <p class="eyebrow">European space data in the pipeline</p>
@@ -484,7 +607,7 @@
     <section class="block" id="data" aria-labelledby="data-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">05 · Data and code</p>
+          <p class="eyebrow">06 · Data and code</p>
           <h2 id="data-title">Sources</h2>
         </header>
         <div class="sources">
@@ -525,11 +648,13 @@
               <li><a href="./data/sekeroba/evidence.json" download>Türkiye evidence, all twelve panels</a>, JSON</li>
               <li><a href="./turkiye.html#data">Türkiye tables and sources</a></li>
               <li><a href="./croatia.html#data">Croatia tables and sources</a></li>
+              <li><a href="./greece.html#data">Greece tables and sources</a></li>
+              <li><a href="https://tey-33.github.io/railwatch/" rel="noopener">RailWatch monitor</a>, source of the pass-by-pass readings</li>
             </ul>
           </div>
         </div>
         <p class="stack"><strong>Stack.</strong> Python 3.11 with NumPy, Rasterio, GeoPandas, Shapely and SciPy. ISCE2 for Sentinel-1 alignment and dense pixel offsets, pysolid for solid Earth tides. Two reusable modules, <code>railwatch.coverage</code> and <code>railwatch.replay</code>, run the coverage audit and the historical replay on any corridor from a JSON configuration. This page is plain JavaScript with Leaflet, built by Vite.</p>
-        <p class="small">Contains modified Copernicus Sentinel data 2023.</p>
+        <p class="small">Contains modified Copernicus Sentinel data 2016 to 2026. Satellite pictures of New Zealand: Sentinel-2 cloudless by EOX.</p>
       </div>
     </section>
   </main>
@@ -537,7 +662,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p><strong>Rail<span>Watch</span></strong> · Satellite screening for railway inspection after earthquakes · 12th CASSINI Hackathon</p>
-      <p><a href="./turkiye.html">Türkiye example</a> · <a href="./croatia.html">Croatia example</a> · <a href="#data">Data</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
+      <p><a href="./turkiye.html">Türkiye</a> · <a href="./croatia.html">Croatia</a> · <a href="./greece.html">Greece</a> · <a href="./new-zealand.html">New Zealand</a> · <a href="#data">Data</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
 </body>

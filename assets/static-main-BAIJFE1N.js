@@ -1,0 +1,1 @@
+import"./base-TvnJSAZk.js";document.documentElement.classList.add(`has-js`);
