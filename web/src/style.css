@@ -678,3 +678,7 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--panel); font: 500
   .example-grid { grid-template-columns: 1fr; }
   .key-note { margin-left: 0; }
 }
+.hero-stats.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .hero-stats.is-three { grid-template-columns: 1fr; }
+}
