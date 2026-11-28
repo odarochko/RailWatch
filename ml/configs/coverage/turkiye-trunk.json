@@ -1,0 +1,518 @@
+{
+  "railway": {
+    "kind": "archive",
+    "corridor": "outputs/corridor_phase_screen/turkiye/all_comparisons.csv",
+    "sites": "outputs/turkiye_2023_phase_screen/all_comparisons.csv"
+  },
+  "products": [
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.30",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.30",
+        "021D_05266_252525 20230129_20230210 ≥0.30",
+        "116A_05207_252525 20230204_20230216 ≥0.30",
+        "123D_05292_242525 20230205_20230217 ≥0.30",
+        "094D_05100_131313 20230203_20230227 ≥0.30"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.20",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.20",
+        "021D_05266_252525 20230129_20230210 ≥0.20",
+        "116A_05207_252525 20230204_20230216 ≥0.20",
+        "123D_05292_242525 20230205_20230217 ≥0.20",
+        "094D_05100_131313 20230203_20230227 ≥0.20"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.15",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.15",
+        "021D_05266_252525 20230129_20230210 ≥0.15",
+        "116A_05207_252525 20230204_20230216 ≥0.15",
+        "123D_05292_242525 20230205_20230217 ≥0.15",
+        "094D_05100_131313 20230203_20230227 ≥0.15"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.10",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.10",
+        "021D_05266_252525 20230129_20230210 ≥0.10",
+        "116A_05207_252525 20230204_20230216 ≥0.10",
+        "123D_05292_242525 20230205_20230217 ≥0.10",
+        "094D_05100_131313 20230203_20230227 ≥0.10"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.00",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.00",
+        "021D_05266_252525 20230129_20230210 ≥0.00",
+        "116A_05207_252525 20230204_20230216 ≥0.00",
+        "123D_05292_242525 20230205_20230217 ≥0.00",
+        "094D_05100_131313 20230203_20230227 ≥0.00"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "Guo Sentinel-1 descending",
+      "kind": "raster",
+      "group": "independent phase",
+      "path": "data/raw/alternative_deformation/turkiye/guo_descending.grd",
+      "crs": 4326,
+      "required_tags": {
+        "lon#units": "degrees_east",
+        "lat#units": "degrees_north"
+      }
+    },
+    {
+      "id": "GSI ALOS-2 p077",
+      "kind": "raster",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/turkiye/alosinsar_p077.tif",
+      "crs": 4326,
+      "quality": {
+        "path": "data/raw/alternative_deformation/turkiye/aloscoh_p077.tif",
+        "min": 0.3,
+        "max": 1
+      }
+    },
+    {
+      "id": "GSI ALOS-2 p184",
+      "kind": "raster",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/turkiye/alosinsar_p184.tif",
+      "crs": 4326,
+      "quality": {
+        "path": "data/raw/alternative_deformation/turkiye/aloscoh_p184.tif",
+        "min": 0.3,
+        "max": 1
+      }
+    },
+    {
+      "id": "GSI ALOS-2 either view",
+      "kind": "union",
+      "members": [
+        "GSI ALOS-2 p077",
+        "GSI ALOS-2 p184"
+      ],
+      "group": "alos phase"
+    },
+    {
+      "id": "GSI ALOS-2 split-band supplied field",
+      "kind": "raster",
+      "group": "numerical coverage only",
+      "path": "data/raw/alternative_deformation/turkiye/alosrsbi_p077.tif",
+      "crs": 4326
+    },
+    {
+      "id": "Sentinel-2 GIV optical",
+      "kind": "raster",
+      "group": "optical tracking",
+      "path": "data/raw/alternative_deformation/turkiye/giv_EW.tif",
+      "component": "data/raw/alternative_deformation/turkiye/giv_NS.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "Sentinel-2 COSI-Corr optical",
+      "kind": "raster",
+      "group": "optical tracking",
+      "path": "data/raw/alternative_deformation/turkiye/cosicorr_East.tif",
+      "component": "data/raw/alternative_deformation/turkiye/cosicorr_North.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "GSI ALOS-2 combined horizontal field",
+      "kind": "raster",
+      "group": "combined radar",
+      "path": "data/raw/alternative_deformation/turkiye/alos3d_EW.tif",
+      "crs": 4326,
+      "component": "data/raw/alternative_deformation/turkiye/alos3d_NS.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "Sentinel-1 Track 14 range offsets origin 0",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRg_ERA5_SET.geo.vrt",
+      "quality": {
+        "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRgStd.geo.vrt",
+        "min": 0
+      },
+      "origin": 0
+    },
+    {
+      "id": "Sentinel-1 Track 14 range offsets origin 0.5",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRg_ERA5_SET.geo.vrt",
+      "quality": {
+        "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRgStd.geo.vrt",
+        "min": 0
+      },
+      "origin": 0.5
+    }
+  ],
+  "baseline": "LiCSAR any view ≥0.30"
+}

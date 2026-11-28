@@ -1,0 +1,256 @@
+{
+  "railway": {
+    "kind": "footprint",
+    "crs": 32637,
+    "spacing_m": 100,
+    "baseline_m": 500,
+    "railway": "data/work/inspector_brief/region_rail.json",
+    "railway_format": "lines_json",
+    "footprint": "../RailWatch_Cassini/web/public/data/sekeroba/shaking.geojson"
+  },
+  "products": [
+    {
+      "id": "014A_05232_242525 20230128_20230209 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/014A_05232_242525/20230128_20230209.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "021D_05266_252525 20230129_20230210 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/021D_05266_252525/20230129_20230210.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "116A_05207_252525 20230204_20230216 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/116A_05207_252525/20230204_20230216.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "123D_05292_242525 20230205_20230217 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/ceda/123D_05292_242525/20230205_20230217.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "094D_05100_131313 20230203_20230227 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/turkiye_2023/094D_05100_131313/20230203_20230227.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.30",
+      "kind": "union",
+      "members": [
+        "014A_05232_242525 20230128_20230209 ≥0.30",
+        "021D_05266_252525 20230129_20230210 ≥0.30",
+        "116A_05207_252525 20230204_20230216 ≥0.30",
+        "123D_05292_242525 20230205_20230217 ≥0.30",
+        "094D_05100_131313 20230203_20230227 ≥0.30"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "Guo Sentinel-1 descending",
+      "kind": "raster",
+      "group": "independent phase",
+      "path": "data/raw/alternative_deformation/turkiye/guo_descending.grd",
+      "crs": 4326,
+      "required_tags": {
+        "lon#units": "degrees_east",
+        "lat#units": "degrees_north"
+      }
+    },
+    {
+      "id": "GSI ALOS-2 p077",
+      "kind": "raster",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/turkiye/alosinsar_p077.tif",
+      "crs": 4326,
+      "quality": {
+        "path": "data/raw/alternative_deformation/turkiye/aloscoh_p077.tif",
+        "min": 0.3,
+        "max": 1
+      }
+    },
+    {
+      "id": "GSI ALOS-2 p184",
+      "kind": "raster",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/turkiye/alosinsar_p184.tif",
+      "crs": 4326,
+      "quality": {
+        "path": "data/raw/alternative_deformation/turkiye/aloscoh_p184.tif",
+        "min": 0.3,
+        "max": 1
+      }
+    },
+    {
+      "id": "GSI ALOS-2 either view",
+      "kind": "union",
+      "members": [
+        "GSI ALOS-2 p077",
+        "GSI ALOS-2 p184"
+      ],
+      "group": "alos phase"
+    },
+    {
+      "id": "GSI ALOS-2 split-band supplied field",
+      "kind": "raster",
+      "group": "numerical coverage only",
+      "path": "data/raw/alternative_deformation/turkiye/alosrsbi_p077.tif",
+      "crs": 4326
+    },
+    {
+      "id": "Sentinel-2 GIV optical",
+      "kind": "raster",
+      "group": "optical tracking",
+      "path": "data/raw/alternative_deformation/turkiye/giv_EW.tif",
+      "component": "data/raw/alternative_deformation/turkiye/giv_NS.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "Sentinel-2 COSI-Corr optical",
+      "kind": "raster",
+      "group": "optical tracking",
+      "path": "data/raw/alternative_deformation/turkiye/cosicorr_East.tif",
+      "component": "data/raw/alternative_deformation/turkiye/cosicorr_North.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "GSI ALOS-2 combined horizontal field",
+      "kind": "raster",
+      "group": "combined radar",
+      "path": "data/raw/alternative_deformation/turkiye/alos3d_EW.tif",
+      "crs": 4326,
+      "component": "data/raw/alternative_deformation/turkiye/alos3d_NS.tif",
+      "exclude_joint_zero": true
+    },
+    {
+      "id": "Sentinel-1 Track 14 range",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRg_ERA5_SET.geo.vrt",
+      "quality": {
+        "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_RG/RG/offRgStd.geo.vrt",
+        "min": 0,
+        "max": 0.5
+      },
+      "origin": 0
+    },
+    {
+      "id": "Sentinel-1 Track 21 range",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "data/raw/sekeroba_pilot/published_radar/S1_D021_20230129_20230210_OFF_RG/RG/offRg_ERA5_SET.geo.vrt",
+      "quality": {
+        "path": "data/raw/sekeroba_pilot/published_radar/S1_D021_20230129_20230210_OFF_RG/RG/offRgStd.geo.vrt",
+        "min": 0,
+        "max": 0.5
+      },
+      "origin": 0
+    },
+    {
+      "id": "Sentinel-1 range, either track",
+      "kind": "union",
+      "members": [
+        "Sentinel-1 Track 14 range",
+        "Sentinel-1 Track 21 range"
+      ],
+      "group": "radar tracking"
+    },
+    {
+      "id": "Sentinel-1 Track 14 azimuth",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_AZ/AZ/offAz.geo.vrt",
+      "quality": {
+        "path": "../BogSignal/data/work/railwatch-step2/offsets/S1_A014_20230128_20230209_OFF_AZ/AZ/offAzStd.geo.vrt",
+        "min": 0,
+        "max": 3
+      },
+      "origin": 0
+    },
+    {
+      "id": "Sentinel-1 Track 21 azimuth",
+      "kind": "isce",
+      "group": "radar tracking",
+      "path": "data/raw/sekeroba_pilot/published_radar/S1_D021_20230129_20230210_OFF_AZ/AZ/offAz.geo.vrt",
+      "quality": {
+        "path": "data/raw/sekeroba_pilot/published_radar/S1_D021_20230129_20230210_OFF_AZ/AZ/offAzStd.geo.vrt",
+        "min": 0,
+        "max": 3
+      },
+      "origin": 0
+    },
+    {
+      "id": "Sentinel-1 azimuth, either track",
+      "kind": "union",
+      "members": [
+        "Sentinel-1 Track 14 azimuth",
+        "Sentinel-1 Track 21 azimuth"
+      ],
+      "group": "radar tracking"
+    },
+    {
+      "id": "Sentinel-2 optical, either product",
+      "kind": "union",
+      "members": [
+        "Sentinel-2 GIV optical",
+        "Sentinel-2 COSI-Corr optical"
+      ],
+      "group": "optical tracking"
+    },
+    {
+      "id": "Either range track or optical product",
+      "kind": "union",
+      "members": [
+        "Sentinel-1 range, either track",
+        "Sentinel-2 optical, either product"
+      ],
+      "group": "tracking coverage"
+    }
+  ],
+  "baseline": "LiCSAR any view ≥0.30"
+}

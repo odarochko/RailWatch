@@ -1,0 +1,358 @@
+{
+  "railway": {
+    "kind": "archive",
+    "corridor": "outputs/corridor_phase_screen/kaikoura/all_comparisons.csv",
+    "sites": "outputs/kaikoura_2016_phase_screen/all_comparisons.csv"
+  },
+  "products": [
+    {
+      "id": "052A_13183_181613 20161103_20161127 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161115 ≥0.30",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.30",
+      "kind": "union",
+      "members": [
+        "052A_13183_181613 20161103_20161127 ≥0.30",
+        "052A_13183_181613 20161103_20161115 ≥0.30"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161127 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161115 ≥0.20",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.20",
+      "kind": "union",
+      "members": [
+        "052A_13183_181613 20161103_20161127 ≥0.20",
+        "052A_13183_181613 20161103_20161115 ≥0.20"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161127 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161115 ≥0.15",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.15,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.15",
+      "kind": "union",
+      "members": [
+        "052A_13183_181613 20161103_20161127 ≥0.15",
+        "052A_13183_181613 20161103_20161115 ≥0.15"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161127 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161115 ≥0.10",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.1,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.10",
+      "kind": "union",
+      "members": [
+        "052A_13183_181613 20161103_20161127 ≥0.10",
+        "052A_13183_181613 20161103_20161115 ≥0.10"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161127 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161127.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "052A_13183_181613 20161103_20161115 ≥0.00",
+      "kind": "raster",
+      "group": "archive view",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0,
+        "scale": 0.00392156862745098,
+        "dtype": "uint8",
+        "exclude_zero": true
+      }
+    },
+    {
+      "id": "LiCSAR any view ≥0.00",
+      "kind": "union",
+      "members": [
+        "052A_13183_181613 20161103_20161127 ≥0.00",
+        "052A_13183_181613 20161103_20161115 ≥0.00"
+      ],
+      "group": "archive threshold"
+    },
+    {
+      "id": "UCSD Sentinel-1 same dates ≤50m",
+      "kind": "points",
+      "group": "independent phase",
+      "path": "data/raw/alternative_deformation/kaikoura/S1A_NEW_ZEALAND.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 50
+    },
+    {
+      "id": "UCSD Sentinel-1 same dates ≤100m",
+      "kind": "points",
+      "group": "independent phase",
+      "path": "data/raw/alternative_deformation/kaikoura/S1A_NEW_ZEALAND.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 100
+    },
+    {
+      "id": "UCSD Sentinel-1 same dates ≤200m",
+      "kind": "points",
+      "group": "independent phase",
+      "path": "data/raw/alternative_deformation/kaikoura/S1A_NEW_ZEALAND.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 200
+    },
+    {
+      "id": "UCSD ALOS-2 descending ≤50m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T194.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 50
+    },
+    {
+      "id": "UCSD ALOS-2 descending ≤100m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T194.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 100
+    },
+    {
+      "id": "UCSD ALOS-2 descending ≤200m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T194.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 200
+    },
+    {
+      "id": "UCSD ALOS-2 ascending ≤50m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T102.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 50
+    },
+    {
+      "id": "UCSD ALOS-2 ascending ≤100m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T102.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 100
+    },
+    {
+      "id": "UCSD ALOS-2 ascending ≤200m",
+      "kind": "points",
+      "group": "alos phase",
+      "path": "data/raw/alternative_deformation/kaikoura/ALOS2_T102.lltnde",
+      "distance_crs": 2193,
+      "radius_m": 200
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.30 within 50m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 50,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.30 within 100m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 100,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.30 within 200m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 200,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.3,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.20 within 50m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 50,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.20 within 100m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 100,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "LiCSAR Kaikoura short ≥0.20 within 200m",
+      "kind": "nearest_raster",
+      "group": "archive endpoint radius",
+      "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.unw.tif",
+      "distance_crs": 2193,
+      "radius_m": 200,
+      "exclude_zero": true,
+      "quality": {
+        "path": "data/raw/kaikoura_2016/052A_13183_181613/20161103_20161115.geo.cc.tif",
+        "min": 0.2,
+        "scale": 0.00392156862745098
+      }
+    },
+    {
+      "id": "Aerial photogrammetry horizontal field",
+      "kind": "raster",
+      "group": "photogrammetry",
+      "path": "data/raw/alternative_deformation/kaikoura/photo_east.tif",
+      "component": "data/raw/alternative_deformation/kaikoura/photo_north.tif"
+    }
+  ],
+  "baseline": "LiCSAR any view ≥0.30"
+}

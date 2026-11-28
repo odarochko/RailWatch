@@ -1,7 +1,6 @@
 """Sample Track 14 and Track 21 range and azimuth offsets on the same railway."""
 import os
 from pathlib import Path
-import warnings
 import xml.etree.ElementTree as ET
 
 import matplotlib.pyplot as plt
@@ -11,7 +10,7 @@ import rasterio
 from pyproj import Transformer
 
 from fetch_sekeroba_slc import ROOT, RAW
-from rasterio.errors import NotGeoreferencedWarning
+from railwatch.coverage import sample_isce_vrt
 from sekeroba_image_tracking import CRS, OUT, railway
 
 WORK = ROOT / "data/work/sekeroba_radar_controls"
@@ -19,23 +18,6 @@ EVENTS = {14: "2023-01-28_2023-02-09", 21: "2023-01-29_2023-02-10"}
 SWATHS = {14: 3, 21: 2}
 CENTERS = np.arange(-2200,2201,100)
 LIMITS = {"range": (0.5, 5, 3), "azimuth": (3.0, 3, 3)}
-
-
-def sample_isce_vrt(path, xy, grid_origin):
-    attrs = dict(line.split(None, 1) for line in path.with_suffix(".rsc").read_text().splitlines() if line.strip())
-    col = np.rint((xy[:, 0] - float(attrs["X_FIRST"])) / float(attrs["X_STEP"]) - grid_origin).astype(int)
-    row = np.rint((xy[:, 1] - float(attrs["Y_FIRST"])) / float(attrs["Y_STEP"]) - grid_origin).astype(int)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", NotGeoreferencedWarning)
-        with rasterio.open(path) as src:
-            if src.shape != (int(attrs["LENGTH"]), int(attrs["WIDTH"])) or attrs["UNIT"] != "m":
-                raise ValueError(f"Unexpected ISCE grid metadata for {path}")
-            raster = src.read(1)
-    inside = (col >= 0) & (col < raster.shape[1]) & (row >= 0) & (row < raster.shape[0])
-    result = np.full(len(xy), np.nan)
-    result[inside] = raster[row[inside], col[inside]]
-    result[result == float(attrs.get("NO_DATA_VALUE", "-10000"))] = np.nan
-    return result
 
 
 def prepared_track(track):
