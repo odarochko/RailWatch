@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RailWatch | Petrinja railway inspection briefing</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../report-tabs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to report</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">Rail<span>Watch</span></a>
+      <nav aria-label="Report sections"><a href="#region">Region</a><a href="#route">Route</a><a href="#inspection">Inspection</a><a href="#evidence">Evidence</a><a href="field/index.html">Field comparison</a></nav>
+    </div>
+    <div class="report-switcher"><nav class="shell" aria-label="Earthquake reports"><a href="../index.html">Türkiye</a><a href="./index.html" aria-current="page">Croatia</a></nav></div>
+  </header>
+  <main id="main"><section class="hero"><div class="shell hero-inner">
+  <p class="date">29 December 2020 · Croatia</p>
+  <h1>Railway inspection<br>after the Petrinja earthquake</h1>
+  <p class="lede">Satellite screening across the mapped railway in the MMI 7.5 and above shaking zone.</p>
+  <dl class="hero-stats"><div><dt>Railway screened</dt><dd>13.7 km</dd></div><div><dt>Sampled positions</dt><dd>138</dd></div><div><dt>Proposed checks</dt><dd>1</dd></div></dl>
+</div></section>
+<div class="shell report">
+  <section id="region" class="block">
+    <div class="section-heading"><h2>Earthquake shaking and railways</h2><p>Petrinja earthquake · Mw 6.4</p></div>
+    <div class="split">
+      <figure class="map"><a href="regional-preview.png"><img src="regional-preview.png" alt="Regional map showing railway lines and USGS shaking contours around Sisak"></a>
+        <figcaption>USGS ShakeMap contours · © OpenStreetMap contributors</figcaption></figure>
+      <aside class="map-copy"><h3>Screening boundary</h3><p>Teal shows the railway screened at MMI 7.5 and above. The solid contour marks MMI 7.5, and the dashed contour marks MMI 7. Grey lines show the surrounding railway network.</p></aside>
+    </div>
+  </section>
+  <section id="route" class="block">
+    <div class="section-heading"><h2>Proposed inspection segment</h2><p>Satellite view of the selected reach in Sisak</p></div>
+    <div class="split">
+      <figure class="map satellite"><a href="inspection-satellite.png"><img loading="lazy" src="inspection-satellite.png" alt="Satellite image with the railway in white and the proposed inspection segment A in orange"></a>
+        <figcaption>Esri World Imagery, acquisition date unspecified · Railway © OpenStreetMap contributors</figcaption></figure>
+      <aside class="map-copy"><h3>Read the route map</h3>
+        <ul class="map-key"><li><span class="swatch priority"></span>Proposed check A</li><li><span class="swatch assessed"></span>Assessed railway</li></ul>
+        <p>The orange line connects the first and last flagged positions. The check covers the track and its supporting ground.</p>
+      </aside>
+    </div>
+  </section>
+  <section id="inspection" class="block">
+    <div class="section-heading"><h2>Why this segment</h2><p>Two metrics warrant the proposed check. Both measure the difference in ground motion between points 500 m apart.</p></div>
+    <div class="callout"><h3>Metrics that triggered the check</h3>
+      <ul><li><strong>Track 146 phase displacement difference.</strong> 0.60–0.76 cm across the four positions. The local upper bands were 0.07–0.10 cm.</li>
+      <li><strong>Track 124 phase displacement difference.</strong> 0.66–0.93 cm across the same four positions. The local upper bands were 0.18–0.25 cm.</li></ul>
+      <h3>Selection rule</h3><p>Flag a reach when both views exceed their local historical phase bands and each shows at least 0.5 cm of differential motion at three or more consecutive 100 m positions. Both metrics passed at all four positions. Coherence qualified the phase measurements for use. Radar tracking, brightness and optical results provided context and did not enter the selection rule. Adjacent 500 m comparisons overlap.</p></div>
+    <div class="segments"><article><span class="segment-id">A</span><h3>km 7.71–8.01</h3><p>300 m between the first and last flagged positions</p><small>Four consecutive positions · 0.60–0.93 cm over 500 m · 9–10 usable controls per view and position</small></article></div>
+    <p class="field-note"><strong>Suggested check.</strong> Review track alignment, level and supporting ground through the reach. The satellite measurements indicate differential ground motion near the railway. Field inspection determines whether the track was affected.</p>
+  </section>
+  <section id="evidence" class="block">
+    <div class="section-heading"><h2>Satellite evidence</h2><p>Orange bands show local pre-earthquake variation where at least eight controls were usable. The shaded vertical strip marks segment A.</p></div>
+    <ul class="chart-key map-key"><li><span class="swatch event"></span>Earthquake pair</li><li><span class="swatch band"></span>Historical Tukey band</li><li><span class="swatch proposed"></span>Proposed inspection segment</li></ul>
+    <article class="evidence-card"><div class="card-heading"><h3>Phase displacement and coherence</h3><p class="small">Sentinel‑1 Tracks 146 and 124</p></div>
+      <p>Phase measures the difference in line-of-sight motion between two points 500 m apart. A phase estimate requires coherence of 0.30 or higher at both endpoints. Coherence describes how consistently the radar signals match. The phase exceedances in both views drive the proposed check.</p>
+      <a href="phase.png"><img loading="lazy" src="phase.png" alt="Two radar views of phase displacement and coherence compared with historical bands"></a></article>
+    <article class="evidence-card"><div class="card-heading"><h3>Radar image tracking</h3><p class="small">Correlation cutoff 0.60 · round-trip limit 3.5 m</p></div>
+      <p>Projected VV imagery measures the difference between two map-plane image shifts. The 480 m window recovered 87 of 138 positions on Track 146 and 98 on Track 124. At 0.70 it recovered 49 and 68. The plots show the higher-coverage 0.60 run and its recalculated bands. Native range and azimuth tracking remains pending.</p>
+      <a href="tracking.png"><img loading="lazy" src="tracking.png" alt="Two radar tracks and two window sizes using the 0.60 correlation cutoff"></a></article>
+    <article class="evidence-card"><h3>Radar brightness change</h3><p>VV and VH show changes in radar return around the railway. The brightness measurements provide context for surface changes near the track.</p>
+      <a href="brightness.png"><img loading="lazy" src="brightness.png" alt="VV and VH radar brightness changes in both views"></a></article>
+    <article class="evidence-card"><h3>Optical image tracking</h3><p>The Sentinel‑2 event pair yielded no usable comparisons after the clear-pixel and matching checks.</p></article>
+    <article class="evidence-card"><h3>Shaking and terrain</h3><p>Modeled shaking and local terrain slope provide context along the screened railway.</p>
+      <a href="terrain.png"><img loading="lazy" src="terrain.png" alt="Modeled shaking and median terrain slope along the screened railway"></a></article>
+    <p class="small"><a href="summary.csv">Event estimates and historical bands</a> · <a href="measurements.csv">Per-pair measurements</a> · <a href="candidate-reaches.csv">Segment coordinates</a> · <a href="screened-track.geojson">Screened railway geometry</a></p>
+  </section>
+  <section class="block"><a href="field/index.html">Continue to field comparison →</a></section>
+</div>
+</main>
+</body>
+</html>
