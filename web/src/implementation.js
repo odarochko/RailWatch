@@ -355,8 +355,7 @@ const STEPS = [
     id: 'sampling',
     scene: 'Şekeroba corridor · OpenStreetMap centreline · Sentinel-2, 25 January 2023',
     title: 'Compare the ground 500 m apart',
-    text: 'The railway centreline is sampled every 100 m. At each position we subtract the measurement 250 m behind from the one 250 m ahead. A shift shared by the whole area cancels out, and a break between the two ends remains. Uniform movement rarely harms a track. Differential movement does.',
-    note: 'Neighbouring comparisons overlap, so adjacent positions are not independent readings.',
+    text: 'Every 100 m along the line we compare the ground 250 m behind with the ground 250 m ahead. Movement shared by the whole area cancels out. A break between the two ends remains.',
     link: ['./turkiye.html#inspection', 'See the 45 positions in the Türkiye briefing'],
     mount: mountSampling,
   },
@@ -364,8 +363,7 @@ const STEPS = [
     id: 'tracking',
     scene: TRACK_21,
     title: 'Match image patches before and after',
-    text: 'Offset tracking finds how far each patch of an image moved between two passes by correlating a small window, 128 × 64 pixels for the radar. It still works where radar phase has lost coherence. Range is the shift along the radar’s line of sight and azimuth the shift along the flight path. Sentinel-2 images are tracked the same way for horizontal motion.',
-    note: 'A match needs a clean correlation peak. Radar readings are kept only below a fit error of 0.5 m in range and 3 m in azimuth.',
+    text: 'Software follows small patches of the picture from one pass to the next and measures how far each one moved. It still works after strong shaking, when the finest radar method fails.',
     link: [`${REPORTS}research/sekeroba_reproducibility_pilot_2026-11-27.md`, 'Read the Şekeroba pilot'],
     mount: mountTracking,
   },
@@ -373,8 +371,7 @@ const STEPS = [
     id: 'brightness',
     scene: RTC_21,
     title: 'Measure how the radar return changed',
-    text: 'For every pixel we take the ratio of radar brightness after and before the earthquake, in decibels, and keep its absolute value. The reading for a position is the median over its 500 m railway section. On this corridor the cross-polarised VH channel changed far more than VV.',
-    note: 'Brightness also responds to vegetation, moisture and farm work, so it never selects a segment alone.',
+    text: 'We compare how bright the radar picture is before and after the earthquake, over each 500 m of line.',
     link: [`${REPORTS}reproduce-inspector-report.md`, 'Reproduce the measurement tables'],
     mount: mountBrightness,
   },
@@ -382,8 +379,7 @@ const STEPS = [
     id: 'coherence',
     scene: TRACK_21,
     title: 'Check where radar phase can be trusted',
-    text: 'Coherence runs from 0 to 1 and says how consistent the radar phase stayed between two passes. Conventional interferometry needs it at both ends of a comparison. Move the cutoff to see how little of the corridor stays measurable across the earthquake, and how much would in an ordinary pair.',
-    note: 'This is why RailWatch relies on offsets and brightness after strong shaking and shows coherence as measurement quality.',
+    text: 'The finest radar reading needs a steady signal between two passes. Move the cutoff to see how little of the line keeps one across the earthquake.',
     link: [`${REPORTS}research/earthquake_rail_phase_coverage_2026-11-27.md`, 'Phase coverage at documented damage sites'],
     mount: mountCoherence,
   },
@@ -391,8 +387,7 @@ const STEPS = [
     id: 'bands',
     scene: 'Track 21 VH brightness · ten control pairs before the earthquake',
     title: 'Let each position set its own normal',
-    text: 'Ten earlier pairs are processed exactly like the earthquake pair. At each position the band runs from Q1 − 1.5 × IQR to Q3 + 1.5 × IQR of those readings. A cutting, a bridge or a field of crops each gets the range it has earned. Widen or narrow the fence to see how many positions the earthquake pair leaves outside.',
-    note: 'The band describes past variation. It has no fixed confidence level, and some control pairs share acquisition dates.',
+    text: 'Ten earlier pairs of pictures are processed the same way, and each spot gets its own normal range from them. Widen or narrow it to see what the earthquake pair leaves outside.',
     link: [`${REPORTS}research/historical-replay.md`, 'Historical replay of the rule'],
     mount: mountBands,
   },
@@ -400,8 +395,7 @@ const STEPS = [
     id: 'rule',
     scene: 'Sentinel-1 Track 21 · range, azimuth and VH brightness',
     title: 'Turn three measurements into inspection segments',
-    text: 'No single measurement is trusted alone. A position is selected when enough of the three leave their bands, and a segment is kept when enough neighbouring positions agree. Change both settings to see the proposal grow or shrink.',
-    note: 'The briefing uses two of three at three positions. Replayed on nine quiet pairs, that setting produced one segment.',
+    text: 'A spot is selected when enough of the three measurements leave their normal range, and a stretch is kept when enough neighbouring spots agree. Change both settings to see the list grow or shrink.',
     link: ['./turkiye.html#field', 'Compare with the documented crossing'],
     mount: mountRule,
   },
@@ -433,7 +427,7 @@ export function initImplementation(report, { panels, drivers, labels, lengthM })
     const more = el('p', 'impl-link');
     more.append(link);
     const copy = el('div', 'impl-copy');
-    copy.append(scene, el('h3', '', step.title), el('p', 'impl-text', step.text), el('p', 'small', step.note), more);
+    copy.append(scene, el('h3', '', step.title), el('p', 'impl-text', step.text), more);
     const side = el('div', 'impl-side');
     side.append(graphic, controls, stats);
     panel.replaceChildren(copy, side);

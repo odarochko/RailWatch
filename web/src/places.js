@@ -13,7 +13,7 @@ const KIND = { quake: 'Earthquake', flood: 'Flood' };
 const EXAMPLES = [
   {
     id: 'tr', kind: 'quake', chip: 'Türkiye', title: 'Türkiye', when: '6 February 2023', where: 'near Türkoğlu',
-    story: 'Two earthquakes in one day, magnitude 7.8 and 7.5. The satellites saw the ground shift under this line by up to tens of centimetres.',
+    story: 'Two earthquakes in one day, magnitude 7.8 and 7.5.',
     facts: [['4.4 km', 'of line checked'], ['3 stretches', 'to inspect first, 1.4 km'], ['Found', 'bent track was photographed inside stretch B', 'is-hit']],
     latLng: [37.2705, 36.7833], side: 'left', href: './turkiye.html', thumb: 'thumb-tr',
     alt: 'Satellite view of the line in Türkiye with stretches A, B and C marked',
@@ -25,7 +25,7 @@ const EXAMPLES = [
   },
   {
     id: 'hr', kind: 'quake', chip: 'Croatia', title: 'Croatia', when: '29 December 2020', where: 'Sisak',
-    story: 'A magnitude 6.4 earthquake near Petrinja. The line through Sisak crosses the river Kupa on a bridge that was damaged.',
+    story: 'A magnitude 6.4 earthquake damaged the railway bridge over the Kupa.',
     facts: [['13.7 km', 'of line checked'], ['4 stretches', 'to look at first, 2.0 km'], ['Found', 'the damaged bridge is inside stretch A', 'is-hit']],
     latLng: [45.4835, 16.379], side: 'right', href: './croatia.html', thumb: 'thumb-hr',
     alt: 'Satellite view of the railway crossing the river Kupa at Sisak, with stretch A in orange',
@@ -33,7 +33,7 @@ const EXAMPLES = [
   },
   {
     id: 'gr', kind: 'quake', chip: 'Greece · earthquake', title: 'Greece', when: '3 March 2021', where: 'Larissa, Thessaly',
-    story: 'A series of earthquakes in Thessaly. The ground moved most to the west of the railway, and the line itself stayed quiet.',
+    story: 'The ground moved most to the west of the railway. The line itself stayed quiet.',
     facts: [['5.6 km', 'of line checked'], ['1 stretch', 'to look at, 500 m'], ['No record', 'nothing was documented on the ground to compare with', 'is-open']],
     latLng: [39.6216, 22.4108], side: 'right', shift: -15, href: './greece.html', thumb: 'thumb-gr',
     alt: 'Satellite view of the railway through Larissa with stretch A in orange',
@@ -41,7 +41,7 @@ const EXAMPLES = [
   },
   {
     id: 'daniel', kind: 'flood', chip: 'Greece · flood', title: 'Greece', when: 'September 2023', where: 'Thessaly plain, Storm Daniel',
-    story: 'Storm Daniel put the Thessaly plain under water. Almost everything the radar sees had changed, so RailWatch looks for stretches that changed more than their neighbours.',
+    story: 'Storm Daniel put the Thessaly plain under water.',
     facts: [['66.5 km', 'of track checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Not confirmed', 'washed-out track is reported near Domokos, without exact places', 'is-open']],
     latLng: [39.2815, 22.2539], side: 'left', shift: 15, href: './storm-daniel.html', thumb: 'thumb-daniel',
     alt: 'Satellite view of the railway across the fields of the Thessaly plain, with stretch A in orange',
@@ -49,7 +49,7 @@ const EXAMPLES = [
   },
   {
     id: 'de', kind: 'flood', chip: 'Germany', title: 'Germany', when: '14–15 July 2021', where: 'Ahr valley',
-    story: 'A flash flood tore through the narrow Ahr valley and destroyed long parts of the railway that follows the river.',
+    story: 'A flash flood destroyed long parts of the railway along the river Ahr.',
     facts: [['18.6 km', 'of line checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Partly confirmed', 'one stretch lies in the area mapped as flooded from the air', 'is-part']],
     latLng: [50.534, 7.08], side: 'right', href: './ahr-valley.html', thumb: 'thumb-de',
     alt: 'Satellite view of the railway in the Ahr valley with stretch A in orange',
@@ -174,10 +174,16 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
 
   let drawn = null;
   let drawing = 0;
+  // The example whose line the map shows, or null on the overview. The panel's map button follows it.
+  let shown = null;
+  let toggle = null;
+  const labelToggle = () => { if (toggle) toggle.textContent = shown === chosen.get() ? '← All four countries' : 'Show the line on the map'; };
   const showOverview = () => {
     drawing += 1;
     drawn?.remove();
     drawn = null;
+    shown = null;
+    labelToggle();
     section.classList.remove('is-detail');
     if (map.hasLayer(satellite)) map.removeLayer(satellite);
     base.addTo(map);
@@ -195,6 +201,8 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
     if (map.hasLayer(labels)) map.removeLayer(labels);
     satellite.addTo(map);
     drawn = drawView(map, view, { selection, hover });
+    shown = example.id;
+    labelToggle();
     back.hidden = false;
     map.flyToBounds(drawn.bounds.pad(0.12), { animate: !calm, duration: 1.3 });
   };
@@ -228,15 +236,21 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
     });
     const evidence = el('section', 'example-evidence');
     const chartHost = el('div', 'example-chart');
-    const readout = el('p', 'example-readout small', 'Move across the bars to read one piece of the line.');
+    const readout = el('p', 'example-readout small', 'Point at a bar to read it.');
     const ruleHost = el('div');
     evidence.append(el('h4', '', 'Satellite evidence'), chartHost, readout, ruleHost);
     const actions = el('p', 'example-actions');
     const go = el('a', 'button', 'Open the full example →');
     go.href = example.href;
-    const zoom = el('button', 'button is-quiet', 'Show the line on the map');
+    // One button, both ways: to this example's line on the satellite picture, and back to the map of all of them.
+    const zoom = el('button', 'button is-quiet');
     zoom.type = 'button';
-    zoom.addEventListener('click', () => { showDetail(example); host.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); });
+    zoom.addEventListener('click', () => {
+      if (shown === example.id) showOverview(); else showDetail(example);
+      host.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    });
+    toggle = zoom;
+    labelToggle();
     actions.append(go, zoom);
     const text = el('div', 'example-text');
     text.append(eyebrow, el('h3', '', example.title), el('p', 'example-story', example.story));

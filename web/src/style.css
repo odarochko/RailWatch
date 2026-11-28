@@ -261,7 +261,7 @@ nav .nav-out { color: var(--mint); }
 .stops strong { color: var(--strong); }
 
 /* Sections */
-.block { padding-block: clamp(52px, 7vw, 100px); border-bottom: 1px solid var(--line-soft); }
+.block { padding-block: clamp(44px, 6vw, 84px); border-bottom: 1px solid var(--line-soft); }
 .block.is-raised { background: var(--bg-raised); }
 .section-head { max-width: 50rem; margin-bottom: clamp(24px, 3vw, 40px); }
 .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-block: 10px 14px; }
@@ -348,9 +348,10 @@ button.segment-card:hover { border-color: var(--signal); }
 .evidence-intro .evidence-dates { font: 400 0.82rem/1.5 var(--mono); color: var(--muted); }
 .chart-stack { display: grid; gap: 14px; margin-top: 18px; }
 .chart { padding-top: 12px; border-top: 1px solid var(--line-soft); }
-.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-bottom: 4px; }
+/* The title and the readout each keep a line of their own, so a readout that changes under the pointer never moves the page. */
+.chart-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-bottom: 4px; }
 .chart-title { font-size: 0.98rem; }
-.chart-readout { font: 400 0.82rem/1.5 var(--mono); color: var(--muted); }
+.chart-readout { min-height: 1.5em; font: 400 0.82rem/1.5 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chart-readout strong { color: var(--strong); font-weight: 500; }
 .chart-readout strong.is-outside { box-shadow: inset 0 -2px var(--signal); }
 .numbers { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
@@ -753,7 +754,7 @@ div.place-card.is-monitor.is-active { border-color: var(--mint); background: var
 .flow-col + .flow-col::before { content: "→"; position: absolute; left: -31px; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--bg-raised); border: 1px solid var(--line-strong); color: var(--mint); font-size: 0.9rem; }
 .flow-col h3, .flow-col h4 { margin-bottom: 14px; font: 600 1.25rem/1.2 var(--display); letter-spacing: -0.01em; }
 .flow-col ul, .flow-col ol { display: grid; gap: 14px; }
-.flow-col ul li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+.flow-col ul li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; }
 .flow-icon { width: 28px; height: 28px; fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .flow-col strong { display: block; }
 .flow-col li span { display: block; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
@@ -852,17 +853,14 @@ div.place-card.is-monitor.is-active { border-color: var(--mint); background: var
 }
 
 /* Overview as a pitch page: a small title, the shared example viewer, methodology in tabs */
-.top { padding-block: clamp(30px, 4.5vw, 58px) clamp(22px, 3vw, 36px); background: radial-gradient(ellipse 70% 130% at 88% -40%, var(--glow) 0%, transparent 72%), var(--bg); }
+.top { padding-block: clamp(36px, 5.5vw, 76px) clamp(26px, 3.4vw, 44px); background: radial-gradient(ellipse 70% 130% at 88% -40%, var(--glow) 0%, transparent 72%), var(--bg); }
 .top h1 { margin-block: 12px; font-size: clamp(1.8rem, 5.4vw, 2.3rem); line-height: 1.12; }
 /* On one line the title is 26.6 em wide, so its size follows the width of the page. */
 @media (min-width: 900px) { .top h1 { white-space: nowrap; font-size: min(2.7rem, calc((100vw - 48px) / 26.8)); } }
 .top h1 em { font-style: normal; color: var(--title-em); }
-.top-sub { max-width: 46rem; font-size: 1.12rem; color: var(--fg-soft); text-wrap: pretty; }
+.top-sub { font-size: clamp(1.08rem, 1.5vw, 1.26rem); color: var(--fg-soft); text-wrap: pretty; }
 .brief .how { margin-bottom: 0; }
 h2.how-title { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.12; }
-.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; margin-top: 22px; font-size: 0.98rem; color: var(--fg-soft); }
-.perks li { padding-left: 14px; border-left: 2px solid var(--mint); }
-.perks strong { display: block; color: var(--strong); }
 .section-head.is-compact { margin-bottom: clamp(14px, 2vw, 22px); }
 .section-head.is-compact h2 { margin-block: 0 10px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .section-head.is-panel { margin-bottom: clamp(18px, 2.4vw, 28px); }
@@ -914,8 +912,8 @@ h5 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .example-facts .is-part dd, .example-facts .is-open dd { color: var(--signal-ink); }
 .example-evidence { display: grid; gap: 8px; min-width: 0; }
 .example-evidence h4 { font: 600 1.2rem/1.2 var(--display); letter-spacing: -0.01em; }
-.example-chart { display: grid; gap: 8px; min-height: 190px; min-width: 0; }
-.example-readout { min-height: 1.5em; font-family: var(--mono); font-size: 0.84rem; color: var(--fg); }
+.example-chart { display: grid; align-content: start; gap: 8px; min-height: 250px; min-width: 0; }
+.example-readout { min-height: 1.5em; font-family: var(--mono); font-size: 0.84rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .example-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .example-actions .button { min-height: 42px; }
 
@@ -970,7 +968,7 @@ details.measures[open] > summary { margin-bottom: 14px; }
 .case-map-col { position: sticky; top: 76px; display: grid; gap: 12px; }
 .map.is-case { height: clamp(360px, 62vh, 600px); }
 .case-score { display: grid; gap: 10px; min-width: 0; }
-.case-readout { min-height: 1.5em; font: 400 0.84rem/1.5 var(--mono); color: var(--fg); }
+.case-readout { min-height: 1.5em; font: 400 0.84rem/1.5 var(--mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .case-stretches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .segment-card.is-stretch { cursor: pointer; color: var(--fg); font: inherit; }
 .segment-card.is-stretch:hover { border-color: var(--mint); }
@@ -986,7 +984,7 @@ details.measures[open] > summary { margin-bottom: 14px; }
   .case-map-col { position: static; }
 }
 @media (max-width: 640px) {
-  .perks, .case-stretches, .hero-stats.is-three { grid-template-columns: 1fr; }
+  .case-stretches, .hero-stats.is-three { grid-template-columns: 1fr; }
   .picker { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
   .picker .chip { flex: none; }
   .example-head { grid-template-columns: 1fr; }
@@ -1023,4 +1021,42 @@ details.measures[open] > summary { margin-bottom: 14px; }
   nav { gap: 4px 14px; }
   nav a { font-size: 0.88rem; }
   .nav-places a { padding-inline: 9px; font-size: 0.86rem; }
+}
+
+/* The pitch: a title, one line under it, and the product in one drawing */
+.track { display: block; width: 100%; height: 92px; margin-top: clamp(20px, 3vw, 34px); overflow: hidden; }
+.track-flag rect { fill: var(--signal); }
+.track-flag text { font: 700 15px var(--data); fill: var(--signal-ink); text-anchor: middle; }
+.track-note path { fill: none; stroke: var(--signal-ink); stroke-width: 1.5; }
+.track-note text { font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; fill: var(--signal-ink); text-anchor: middle; }
+.beam-edge { stop-color: rgb(var(--mint-rgb)); stop-opacity: 0; }
+.beam-core { stop-color: rgb(var(--mint-rgb)); stop-opacity: 0.34; }
+.track-beam { opacity: 0; }
+/* A satellite pass sweeps the line once, and the stretches to check appear behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  .track-beam { animation: track-sweep 2.8s linear 0.5s both; }
+  .track-flag, .track-note { animation: track-show 0.45s ease-out both; animation-delay: calc(0.5s + 2.8s * var(--at)); }
+}
+@keyframes track-sweep { 0% { transform: translateX(0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateX(1380px); opacity: 0; } }
+@keyframes track-show { from { opacity: 0; } to { opacity: 1; } }
+.top-perks { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: 16px; font-weight: 500; color: var(--fg-soft); }
+.top-perks li { display: inline-flex; align-items: baseline; gap: 8px; }
+.top-perks li::before { content: "✓"; color: var(--mint); font-weight: 700; }
+
+/* Reference material folds away until someone asks for it. */
+.block.is-slim { padding-block: clamp(26px, 3.6vw, 44px); }
+.fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
+.fold > summary span { color: var(--muted); }
+.fold > summary::after { content: "+"; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 50%; font: 400 1.5rem/1 var(--body); color: var(--fg); }
+.fold > summary:hover::after { border-color: var(--mint); color: var(--mint); }
+.fold[open] > summary::after { content: "−"; }
+.fold[open] > summary { margin-bottom: clamp(18px, 2.4vw, 28px); }
+.fold + .small { margin-top: 16px; }
+
+/* Text that changes under the pointer or the slider keeps its room, so nothing below it jumps. */
+.rule-reset[hidden] { display: block !important; visibility: hidden; }
+@media (max-width: 640px) {
+  .chart-readout, .example-readout, .case-readout { min-height: 3em; white-space: normal; }
 }
