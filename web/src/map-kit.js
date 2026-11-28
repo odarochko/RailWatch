@@ -11,6 +11,14 @@ export function baseTiles() {
   });
 }
 
+/** Copernicus Sentinel-2 cloudless mosaic, served by EOX. Needs no key. */
+export function satelliteTiles() {
+  return L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg', {
+    maxNativeZoom: 15, maxZoom: 17, className: 'satellite-tiles',
+    attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless 2023</a> by EOX, contains modified Copernicus Sentinel data 2023',
+  });
+}
+
 /** Place names and boundaries, drawn in `pane` above the data they label. */
 export function labelTiles(map, zIndex) {
   const pane = map.createPane('labels');

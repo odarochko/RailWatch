@@ -42,7 +42,11 @@ export function createStore(initial = null) {
   };
 }
 
-export const formatKm = (metres) => (metres / 1000).toFixed(2);
+// Some corridors publish chainage a few metres off the 100 m grid the charts
+// use. The offset is added only when a distance is written out.
+let chainageOffsetM = 0;
+export function setChainageOffset(metres) { chainageOffsetM = metres; }
+export const formatKm = (metres) => (Math.round((metres + chainageOffsetM) / 10) / 100).toFixed(2);
 
 function centimetres(metres) {
   const cm = Math.abs(metres * 100);
@@ -58,6 +62,8 @@ export function formatValue(panel, value) {
     }
     case 'brightness': return `${value.toFixed(2)} dB`;
     case 'coherence': return value.toFixed(2);
+    case 'phase': return `${value.toFixed(2)} cm`;
+    case 'plain': return `${value.toFixed(panel.digits ?? 2)}${panel.unit ? ` ${panel.unit}` : ''}`;
     default: return `${value.toFixed(2)} m`;
   }
 }
@@ -68,6 +74,7 @@ export function formatBand(panel, point) {
     case 'offset': return `±${centimetres(point.upper)} cm`;
     case 'brightness': return `${point.lower.toFixed(2)}–${point.upper.toFixed(2)} dB`;
     case 'coherence': return `${point.lower.toFixed(2)}–${point.upper.toFixed(2)}`;
+    case 'phase': return `up to ${point.upper.toFixed(2)} cm`;
     default: return `${point.lower.toFixed(2)}–${point.upper.toFixed(2)} m`;
   }
 }
@@ -108,9 +115,22 @@ export function domainFor(panel) {
     return { min: -reach, max: reach, scale, unit: 'cm' };
   }
   if (panel.metric === 'coherence') return { min: 0, max: 1, scale, unit: '' };
-  if (panel.metric === 'optical') return { min: 0, max: high * 1.08, scale, unit: 'm' };
+  if (panel.metric === 'optical' || panel.metric === 'tracking') return { min: 0, max: high * 1.08, scale, unit: 'm' };
+  if (panel.metric === 'phase') return { min: 0, max: high * 1.08, scale, unit: 'cm' };
+  if (panel.metric === 'plain') {
+    const room = (high - low || 1) * 0.12;
+    return { min: panel.floor ?? low - room, max: high + room, scale, unit: panel.unit ?? '' };
+  }
   const pad = (high - low) * 0.08;
   return { min: low - pad, max: high + pad, scale, unit: 'dB' };
+}
+
+/** Kilometre labels along the shared axis, thinned on long corridors. */
+function kmTicks(lengthM) {
+  const step = lengthM > 8000 ? 2 : 1;
+  const ticks = [];
+  for (let km = 0; km * 1000 <= lengthM; km += step) ticks.push(km);
+  return ticks;
 }
 
 /** Split a series into runs of consecutive non-null values. */
@@ -153,7 +173,8 @@ function trackInteraction(target, { scale, lengthM, cursor, pin }) {
  * an area, and positions outside the band as dots.
  */
 export function panelChart(host, panel, {
-  segments, lengthM, cursor, pin, selected, height = 128, domain: fixedDomain, cutoff = null, summary: fixedSummary,
+  segments, lengthM, cursor, pin, selected, height = 128, domain: fixedDomain, cutoff = null, cutoffLabel = null,
+  summary: fixedSummary,
 }) {
   host.classList.add('chart');
   const head = el('div', 'chart-head');
@@ -166,7 +187,10 @@ export function panelChart(host, panel, {
   const points = panel.points;
   const measured = points.filter((p) => p.event !== null);
   const outside = points.filter((p) => p.flagged).length;
-  const summary = fixedSummary ?? (`${outside} of ${measured.length} measured positions outside band`
+  const banded = points.some((p) => p.lower !== null && p.upper !== null);
+  const summary = fixedSummary ?? ((banded
+    ? `${outside} of ${measured.length} measured positions outside band`
+    : `${measured.length} of ${points.length} positions`)
     + (measured.length < points.length ? ` · ${points.length - measured.length} gaps` : ''));
   const domain = fixedDomain ?? domainFor(panel);
   const top = 8;
@@ -179,7 +203,7 @@ export function panelChart(host, panel, {
 
   const root = svgEl('svg', {
     class: 'chart-svg', height, role: 'img', tabindex: 0,
-    'aria-label': `${panel.title}. Earthquake pair against the historical band along the railway. ${summary}. Arrow keys step through positions.`,
+    'aria-label': `${panel.title}. ${banded ? 'Earthquake pair against the historical band along the railway' : 'Values along the railway'}. ${summary}. Arrow keys step through positions.`,
   });
   plot.append(root);
 
@@ -237,10 +261,10 @@ export function panelChart(host, panel, {
       const cy = y(cutoff);
       root.append(svgEl('line', { class: 'chart-cutoff', x1: MARGIN.left, x2: width - MARGIN.right, y1: cy, y2: cy }));
       root.append(svgEl('text', { class: 'chart-cutoff-label', x: width - MARGIN.right, y: cy - 5, 'text-anchor': 'end' },
-        `cutoff ${cutoff.toFixed(2)}`));
+        cutoffLabel ?? `cutoff ${cutoff.toFixed(2)}`));
     }
 
-    for (let kmTick = 0; kmTick * 1000 <= lengthM; kmTick += 1) {
+    for (const kmTick of kmTicks(lengthM)) {
       root.append(svgEl('text', {
         class: 'chart-tick', x: scale(kmTick * 1000), y: height - 5, 'text-anchor': 'middle',
       }, kmTick === 0 ? 'km 0' : `${kmTick}`));
@@ -263,8 +287,9 @@ export function panelChart(host, panel, {
       return;
     }
     const value = el('strong', point.flagged ? 'is-outside' : '', formatValue(panel, point.event));
-    const state = point.event === null ? '' : point.flagged ? ' · outside' : ' · within';
-    readout.append(`km ${formatKm(at)} · `, value, ` · band ${formatBand(panel, point)}${state}`);
+    const hasBand = point.lower !== null && point.upper !== null;
+    const state = point.event === null || !hasBand ? '' : point.flagged ? ' · outside' : ' · within';
+    readout.append(`km ${formatKm(at)} · `, value, banded ? ` · band ${formatBand(panel, point)}${state}` : '');
     if (!cursorLine) return;
     cursorLine.setAttribute('x1', scale(at));
     cursorLine.setAttribute('x2', scale(at));
@@ -344,7 +369,7 @@ export function segmentsFromRows(rows, lengthM) {
  */
 export function ruleStrip(host, {
   drivers, labels, segments: givenSegments, lengthM, cursor, pin, selected, crossing = null, interactive = true,
-  rule = { votes: 2, run: 3 },
+  rule = { votes: 2, run: 3 }, startLabel = 'South', crossingLabel = 'Documented damage', ruleLabel = null,
 }) {
   host.classList.add('strip');
   const rows = screenPositions(drivers, rule);
@@ -368,23 +393,25 @@ export function ruleStrip(host, {
 
   function draw() {
     scale = xScale(width, lengthM);
-    const cellW = Math.max(3, scale.step - 2);
+    // Long corridors leave only a few pixels per position: keep the cells apart.
+    const cellW = scale.step > 5 ? Math.max(3, scale.step - 2) : Math.max(1.2, scale.step - 0.6);
     root.setAttribute('width', width);
     root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    root.classList.toggle('is-dense', scale.step <= 5);
     root.replaceChildren();
 
     drivers.forEach((panel, r) => {
       const rowY = top + r * (cell + gap);
       root.append(svgEl('text', { class: 'strip-label', x: MARGIN.left - 10, y: rowY + cell - 4, 'text-anchor': 'end' }, labels[r]));
       for (const point of panel.points) {
-        const state = point.event === null ? 'is-gap' : point.flagged ? 'is-outside' : 'is-within';
+        const state = point.event === null ? 'is-gap' : point.flagged ? 'is-outside' : point.minor ? 'is-minor' : 'is-within';
         root.append(svgEl('rect', {
-          class: `strip-cell ${state}`, x: scale(point.chainage_m) - cellW / 2, y: rowY, width: cellW, height: cell, rx: 2,
+          class: `strip-cell ${state}`, x: scale(point.chainage_m) - cellW / 2, y: rowY, width: cellW, height: cell, rx: cellW > 4 ? 2 : 1,
         }));
       }
     });
 
-    root.append(svgEl('text', { class: 'strip-label is-rule', x: MARGIN.left - 10, y: ruleTop + cell - 4, 'text-anchor': 'end' }, `${rule.votes} of ${drivers.length}`));
+    root.append(svgEl('text', { class: 'strip-label is-rule', x: MARGIN.left - 10, y: ruleTop + cell - 4, 'text-anchor': 'end' }, ruleLabel ?? `${rule.votes} of ${drivers.length}`));
     for (const row of rows) {
       if (row.hits < rule.votes) {
         root.append(svgEl('circle', { class: 'strip-idle', cx: scale(row.chainage_m), cy: ruleTop + cell / 2, r: 1.2 }));
@@ -392,7 +419,7 @@ export function ruleStrip(host, {
       }
       root.append(svgEl('rect', {
         class: `strip-cell ${row.selected ? 'is-selected' : 'is-short'}`,
-        x: scale(row.chainage_m) - cellW / 2, y: ruleTop, width: cellW, height: cell, rx: 2,
+        x: scale(row.chainage_m) - cellW / 2, y: ruleTop, width: cellW, height: cell, rx: cellW > 4 ? 2 : 1,
       }));
     }
 
@@ -400,10 +427,12 @@ export function ruleStrip(host, {
     const last = scale(lengthM);
     root.append(svgEl('line', { class: 'strip-rail', x1: first, x2: last, y1: railY - 3, y2: railY - 3 }));
     root.append(svgEl('line', { class: 'strip-rail', x1: first, x2: last, y1: railY + 3, y2: railY + 3 }));
-    for (const row of rows) {
+    const sleeperEvery = scale.step > 5 ? 1 : 2;
+    rows.forEach((row, i) => {
+      if (i % sleeperEvery) return;
       const sx = scale(row.chainage_m);
       root.append(svgEl('line', { class: 'strip-sleeper', x1: sx, x2: sx, y1: railY - 6, y2: railY + 6 }));
-    }
+    });
     for (const segment of segments) {
       const { id, start_m: start, end_m: end } = segment.properties;
       const group = svgEl('g', { class: 'strip-segment', 'data-segment': id });
@@ -411,22 +440,22 @@ export function ruleStrip(host, {
       group.append(svgEl('text', { x: (scale(start) + scale(end)) / 2, y: railY - 12, 'text-anchor': 'middle' }, id));
       root.append(group);
     }
-    for (let kmTick = 0; kmTick * 1000 <= lengthM; kmTick += 1) {
+    for (const kmTick of kmTicks(lengthM)) {
       root.append(svgEl('text', {
         class: 'chart-tick', x: scale(kmTick * 1000), y: railY + 22, 'text-anchor': 'middle',
       }, kmTick === 0 ? 'km 0' : `${kmTick}`));
     }
-    root.append(svgEl('text', { class: 'strip-end', x: MARGIN.left - 10, y: railY + 4, 'text-anchor': 'end' }, 'South'));
+    root.append(svgEl('text', { class: 'strip-end', x: MARGIN.left - 10, y: railY + 4, 'text-anchor': 'end' }, startLabel));
 
     if (crossing !== null) {
       const cx = scale(crossing);
       root.append(svgEl('path', { class: 'strip-crossing', d: `M${cx} ${railY - 9} l7 9 -7 9 -7 -9z` }));
       root.append(svgEl('text', { class: 'strip-crossing-label', x: cx, y: railY + 40, 'text-anchor': 'middle' },
-        `Documented damage · km ${formatKm(crossing)}`));
+        `${crossingLabel} · km ${formatKm(crossing)}`));
     }
 
     cursorBox = svgEl('rect', {
-      class: 'strip-cursor', y: top - 3, width: cellW + 4, height: railY + 9 - top, rx: 3, visibility: 'hidden',
+      class: 'strip-cursor', y: top - 3, width: Math.max(7, cellW + 4), height: railY + 9 - top, rx: 3, visibility: 'hidden',
     });
     root.append(cursorBox);
     paintCursor(cursor.get());

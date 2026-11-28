@@ -18,13 +18,15 @@
       <a class="brand" href="#top" aria-label="RailWatch, back to top">Rail<span>Watch</span></a>
       <nav aria-label="Sections">
         <a href="#about">About</a>
-        <a href="#footprint">Footprint</a>
-        <a href="#inspection">Inspection</a>
-        <a href="#field">Field check</a>
+        <a href="#places">Places</a>
+        <span class="nav-places" role="group" aria-label="Briefings">
+          <a href="#footprint">Türkiye</a>
+          <a href="./croatia.html">Croatia</a>
+        </span>
         <a href="#method">Method</a>
         <a href="#experiments">Evidence</a>
         <a href="#roadmap">Roadmap</a>
-        <a href="#data">Data</a>
+        <a class="nav-out" href="https://tey-33.github.io/railwatch/" rel="noopener">Live monitor <span aria-hidden="true">↗</span></a>
         <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -39,7 +41,8 @@
             <h1>After an earthquake, which track gets <em>inspected first?</em></h1>
             <p class="lede">RailWatch is a decision-support tool for railway operators. It uses Copernicus Sentinel radar and optical imagery to show where the ground moved under the track, so that crews inspect those stretches first.</p>
             <p class="hero-actions">
-              <a class="button" href="#inspection">See the inspection briefing <span aria-hidden="true">→</span></a>
+              <a class="button" href="#inspection">See the Türkiye briefing <span aria-hidden="true">→</span></a>
+              <a class="button is-quiet" href="./croatia.html">Croatia briefing</a>
               <a class="button is-quiet" href="#about">How it works</a>
             </p>
           </div>
@@ -143,10 +146,49 @@
       </div>
     </section>
 
+    <section class="block is-places" id="places" aria-labelledby="places-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">01 · Places</p>
+          <h2 id="places-title">Where RailWatch has run</h2>
+          <p>Two earthquake briefings you can open on this site, and the railways the RailWatch live monitor reads on every new Sentinel-1 pass.</p>
+        </header>
+        <div class="places-layout">
+          <div class="map-frame">
+            <div id="places-map" class="map is-places" role="region" aria-label="Map of the places where RailWatch has run"></div>
+            <ul class="key map-key">
+              <li><span class="swatch pin-briefing"></span>Earthquake briefing</li>
+              <li><span class="swatch pin-monitor"></span>Railway on the live monitor</li>
+            </ul>
+          </div>
+          <div class="places-side">
+            <div>
+              <h3>Earthquake briefings</h3>
+              <p class="small">After a disaster: which stretches to inspect first, with the evidence and the field check.</p>
+              <div class="place-list" id="place-briefings">
+                <a class="place-card is-briefing" href="#footprint"><span class="place-when">Türkiye · 6 February 2023</span><strong class="place-title">Şekeroba corridor</strong><span class="place-event">Pazarcık Mw 7.8 and Elbistan Mw 7.5</span><span class="place-facts"><span>4.4 km screened</span><span>3 stretches proposed</span></span><span class="place-outcome is-hit">The documented track damage lies inside segment B.</span><span class="place-go">Open the briefing →</span></a>
+                <a class="place-card is-briefing" href="./croatia.html"><span class="place-when">Croatia · 29 December 2020</span><strong class="place-title">Sisak railway</strong><span class="place-event">Petrinja Mw 6.4</span><span class="place-facts"><span>13.7 km screened</span><span>1 stretch proposed</span></span><span class="place-outcome is-miss">The documented bridge damage, 1&nbsp;km away, was not flagged.</span><span class="place-go">Open the briefing →</span></a>
+              </div>
+            </div>
+            <div>
+              <h3>Live monitor</h3>
+              <p class="small">Between disasters: each new Sentinel-1 pass is read along the line, and stretches that moved differently from their usual behaviour are pointed out.</p>
+              <div class="place-list is-compact" id="place-monitor">
+                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=gr-thessaly-larissa" rel="noopener"><strong class="place-title">Larissa railways, Thessaly</strong><span class="place-event">Thessaly, Greece · 269 km</span><span class="place-go">↗</span></a>
+                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=de-eisenach-4478a" rel="noopener"><strong class="place-title">Thüringer Bahn</strong><span class="place-event">Eisenach, Germany · 60 km</span><span class="place-go">↗</span></a>
+                <a class="place-card is-monitor" href="https://tey-33.github.io/railwatch/#site=ua-kyiv-oblast-75384" rel="noopener"><strong class="place-title">Kyiv–Fastiv line near Boiarka</strong><span class="place-event">Kyiv Oblast, Ukraine · 60 km</span><span class="place-go">↗</span></a>
+              </div>
+              <p class="small" id="place-monitor-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="footprint" aria-labelledby="footprint-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">01 · Footprint</p>
+          <p class="eyebrow">02 · Türkiye 2023 · Footprint</p>
           <h2 id="footprint-title">The shaken network</h2>
           <p>Southern Türkiye and northern Syria after the Pazarcık M7.8 and Elbistan M7.5 earthquakes of 6 February 2023. Railways, estimated shaking and what field teams later recorded on the ground.</p>
         </header>
@@ -199,7 +241,7 @@
     <section class="block is-raised" id="inspection" aria-labelledby="inspection-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">02 · Inspection briefing</p>
+          <p class="eyebrow">03 · Türkiye 2023 · Inspection briefing</p>
           <h2 id="inspection-title">Şekeroba corridor, 4.4 km</h2>
           <p>A worked example on the line north of Türkoğlu. Distance along the railway increases from the south end. Move across any chart to follow one position on the map.</p>
         </header>
@@ -296,7 +338,7 @@
     <section class="block" id="field" aria-labelledby="field-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">03 · Field check</p>
+          <p class="eyebrow">04 · Türkiye 2023 · Field check</p>
           <h2 id="field-title">The documented Şekeroba crossing</h2>
           <p>Field comparison · km 2.20 · 37.27050° N, 36.78334° E</p>
         </header>
@@ -329,7 +371,7 @@
     <section class="block is-raised" id="method" aria-labelledby="method-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">04 · Method</p>
+          <p class="eyebrow">05 · Method</p>
           <h2 id="method-title">From satellite passes to an inspection list</h2>
           <p>Public Copernicus, USGS and OpenStreetMap data go in. A short list of segments comes out, with the measurements behind each one.</p>
         </header>
@@ -413,7 +455,7 @@
     <section class="block" id="experiments" aria-labelledby="experiments-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">05 · Evidence</p>
+          <p class="eyebrow">06 · Evidence</p>
           <h2 id="experiments-title">What we tested before trusting it</h2>
           <p>The screen is the result of several experiments, including the ones that failed. Each links to its full report.</p>
         </header>
@@ -546,6 +588,12 @@
               <p>The worked example. A 4.4 km corridor screened with five kinds of measurement, a 260.7 km trunk line and the 13,160-position footprint audited for coverage.</p>
               <p class="finding-links"><a href="#inspection">Inspection briefing</a></p>
             </article>
+            <article class="is-briefing">
+              <p class="eyebrow">Croatia · 29 December 2020 · EU</p>
+              <h4>Petrinja, Mw 6.4</h4>
+              <p>The second briefing, and the first miss. 13.7 km at Sisak screened with phase from two radar views. One 300 m stretch proposed. The bridge damage the operator documented lies 1 km away, where the radar had no reading.</p>
+              <p class="finding-links"><a href="./croatia.html">Croatia briefing</a></p>
+            </article>
             <article>
               <p class="eyebrow">New Zealand · 14 November 2016</p>
               <h4>Kaikōura, Mw 7.8</h4>
@@ -558,12 +606,6 @@
               <p>Where the screen learned its limits. Thirteen quiet windows replayed against the earthquake pairs, and radar compared with GNSS stations to a median difference of 1.5 cm.</p>
               <p class="finding-links"><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/larissa_replay_and_validation_2026-11-27.md" rel="noopener">Larissa replay</a></p>
             </article>
-            <article>
-              <p class="eyebrow">Croatia · 29 December 2020 · EU</p>
-              <h4>Petrinja, Mw 6.4</h4>
-              <p>The next candidate. Field records collected for Sisak station and the Zagreb–Sisak line, with Copernicus emergency mapping available for the event.</p>
-              <p class="finding-links"><a href="./data/catalog/railwatch_damage_catalog.csv" download>Field catalog</a></p>
-            </article>
           </div>
         </div>
       </div>
@@ -572,7 +614,7 @@
     <section class="block is-raised" id="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">06 · Limits and roadmap</p>
+          <p class="eyebrow">07 · Limits and roadmap</p>
           <h2 id="roadmap-title">What this does not show yet</h2>
           <p>A concept supported by established remote-sensing methods and documented damage. Its predictive value is still unproven.</p>
         </header>
@@ -581,7 +623,8 @@
             <h3>Limits</h3>
             <ul class="plain">
               <li><strong>Retrospective.</strong> The example was assembled after the event, and the Track 21 matching settings were chosen while diagnosing coverage gaps.</li>
-              <li><strong>Thin ground truth.</strong> One documented site lies in the worked corridor. Field outcomes for the other proposed reaches, and for neighbouring clear track, are unknown.</li>
+              <li><strong>Thin ground truth.</strong> Two documented sites so far. The Türkiye crossing fell inside a proposed segment. The Croatian bridge did not, because the radar had no reading there. Field outcomes for the other proposed stretches, and for neighbouring clear track, are unknown.</li>
+              <li><strong>No reading is not no damage.</strong> Where coherence is lost or image matching fails, the screen says nothing. Those positions need their own inspection.</li>
               <li><strong>Bands are not confidence levels.</strong> They describe eight to ten earlier pairs. The replay gives one observed frequency from nine pairs, which is not a calibrated false alarm rate.</li>
               <li><strong>Ground, not rails.</strong> Offsets describe the image pattern in a window around each point. Small or local track defects are below what the radar resolves.</li>
               <li><strong>Days, not minutes.</strong> The satellites pass after the earthquake, and not every pass yields a usable measurement.</li>
@@ -592,7 +635,8 @@
             <ol class="steps">
               <li><h4>Fix the recipe</h4><p>Freeze the processing settings and the rule before looking at another corridor.</p></li>
               <li><h4>Test against the seismic baseline</h4><p>Rank segments both ways and compare precision and recall within an inspection budget, on track with documented damage and documented clear stretches.</p></li>
-              <li><h4>Add an EU corridor</h4><p>Petrinja 2020, Thessaly 2021 and the Central Apennines 2016 all have Sentinel-1 coverage. Railway ground truth for them still has to be verified.</p></li>
+              <li><h4>Add more EU corridors</h4><p>Petrinja 2020 is now a briefing. Thessaly 2021 and the Central Apennines 2016 also have Sentinel-1 coverage. Railway ground truth for them still has to be verified.</p></li>
+              <li><h4>Report what could not be read</h4><p>List positions without a usable reading next to the proposed stretches, bridges first, so that a gap is never taken for a clear line.</p></li>
               <li><h4>Run it as passes arrive</h4><p>Start from a ShakeMap, fetch the Sentinel pairs and publish a briefing for each new pass.</p></li>
               <li><h4>Work with an operator</h4><p>Match segments to line chainage and to the operator’s own inspection and clearance procedures.</p></li>
             </ol>
@@ -609,7 +653,7 @@
               <li><strong>Post-disaster assessment.</strong> A first view of the whole line before crews can reach it.</li>
               <li><strong>Scarce inspection crews.</strong> A short list lets them start where the ground moved most.</li>
             </ul>
-            <p class="small">The worked cases are earthquakes, because public ground truth exists for them. Whether the same screen helps after flooding or strikes on a line is untested.</p>
+            <p class="small">The worked cases are earthquakes, because public ground truth exists for them. Whether the same screen helps after flooding or strikes on a line is untested. Between disasters, the <a href="https://tey-33.github.io/railwatch/" rel="noopener">live monitor</a> reads each new Sentinel-1 pass along railways in Greece, Germany and Ukraine.</p>
           </div>
           <div>
             <p class="eyebrow">European space data in the pipeline</p>
@@ -628,7 +672,7 @@
     <section class="block" id="data" aria-labelledby="data-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">07 · Data and code</p>
+          <p class="eyebrow">08 · Data and code</p>
           <h2 id="data-title">Sources</h2>
         </header>
         <div class="sources">
@@ -666,7 +710,8 @@
               <li><a href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">RailWatch on GitHub</a></li>
               <li><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/reproduce-inspector-report.md" rel="noopener">Reproduce the inspection briefing</a></li>
               <li><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/README.md" rel="noopener">Research reports</a></li>
-              <li><a href="./data/sekeroba/evidence.json" download>Evidence for all twelve panels</a>, JSON</li>
+              <li><a href="./data/sekeroba/evidence.json" download>Türkiye evidence, all twelve panels</a>, JSON</li>
+              <li><a href="./croatia.html#data">Croatia tables and sources</a></li>
             </ul>
           </div>
         </div>
@@ -679,7 +724,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p><strong>Rail<span>Watch</span></strong> · Retrospective inspection example · 12th CASSINI Hackathon</p>
-      <p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
+      <p><a href="./croatia.html">Croatia briefing</a> · <a href="#data">Data</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
   <script type="module" src="./src/main.js"></script>

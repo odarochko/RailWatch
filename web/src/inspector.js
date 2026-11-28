@@ -158,7 +158,7 @@ function positionReadout(host, { drivers, rows, segments, cursor }) {
   });
 }
 
-function dataTable(host, panels) {
+export function dataTable(host, panels) {
   const table = el('table', 'data-table');
   const head = el('tr');
   head.append(el('th', '', 'km'));
@@ -175,7 +175,7 @@ function dataTable(host, panels) {
       const point = panel.points[i];
       const td = el('td', point.flagged ? 'is-outside' : '');
       td.append(el('strong', '', point.event === null ? '—' : formatValue(panel, point.event)));
-      td.append(el('span', '', point.event === null ? '' : ` ${formatBand(panel, point)}`));
+      td.append(el('span', '', point.event === null || point.lower === null ? '' : ` ${formatBand(panel, point)}`));
       tr.append(td);
     }
     body.append(tr);
@@ -184,7 +184,7 @@ function dataTable(host, panels) {
   host.replaceChildren(table);
 }
 
-function evidenceTabs(host, panelsByTitle, shared) {
+export function evidenceTabs(host, panelsByTitle, shared, tabs = TABS) {
   const tablist = host.querySelector('[role="tablist"]');
   const body = host.querySelector('.evidence-body');
   const tableHost = host.querySelector('.evidence-table');
@@ -199,7 +199,7 @@ function evidenceTabs(host, panelsByTitle, shared) {
     dispose = panels.map((panel) => {
       const chart = el('div');
       stack.append(chart);
-      return panelChart(chart, panel, shared);
+      return panelChart(chart, panel, { ...shared, ...(tab.chart?.(panel) ?? {}) });
     });
     body.replaceChildren(intro, stack);
     body.setAttribute('aria-labelledby', `tab-${tab.id}`);
@@ -211,7 +211,7 @@ function evidenceTabs(host, panelsByTitle, shared) {
     });
   }
 
-  TABS.forEach((tab, index) => {
+  tabs.forEach((tab, index) => {
     const button = el('button', '', tab.label);
     button.type = 'button';
     button.id = `tab-${tab.id}`;
@@ -221,13 +221,13 @@ function evidenceTabs(host, panelsByTitle, shared) {
     button.addEventListener('keydown', (event) => {
       const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!move) return;
-      const next = TABS[(index + move + TABS.length) % TABS.length];
+      const next = tabs[(index + move + tabs.length) % tabs.length];
       show(next);
       tablist.querySelector(`#tab-${next.id}`).focus();
     });
     tablist.append(button);
   });
-  show(TABS[0]);
+  show(tabs[0]);
 }
 
 function fieldComparison(report, { drivers, panels, lengthM, segments }) {

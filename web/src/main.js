@@ -10,6 +10,7 @@ import './style.css';
 import { loadInspectorReport } from './inspector-data.js';
 import { initBaseline, initHeroMap, initImplementation } from './implementation.js';
 import { initInspector } from './inspector.js';
+import { initPlaces } from './places.js';
 import { initRegionalMap } from './regional-map.js';
 
 const catalogUrl = new URL(
@@ -18,6 +19,8 @@ const catalogUrl = new URL(
 
 async function start() {
   document.documentElement.classList.add('has-js');
+  // The places list stands on its own, so a slow monitor never holds the briefing back.
+  initPlaces().catch((error) => console.warn(error.message));
   const report = await loadInspectorReport();
   const corridor = initInspector(report);
   initHeroMap(report, corridor);

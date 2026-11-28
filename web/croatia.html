@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RailWatch inspection briefing for the railway at Sisak after the Petrinja earthquake of 29 December 2020: one stretch proposed, and one documented bridge the radar could not read.">
+  <meta name="theme-color" content="#071a1f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071a1f'/%3E%3Cpath d='M4 13h24M4 19h24' stroke='%239fd3bd' stroke-width='2'/%3E%3Cpath d='M8 10v12M16 10v12M24 10v12' stroke='%234a7780' stroke-width='2'/%3E%3Crect x='12' y='11' width='10' height='10' rx='2' fill='%23f0764c'/%3E%3C/svg%3E">
+  <meta property="og:title" content="RailWatch | Croatia: railway inspection after the Petrinja earthquake">
+  <meta property="og:description" content="13.7 km of railway at Sisak screened with Copernicus Sentinel-1 after the 29 December 2020 earthquake.">
+  <meta property="og:type" content="website">
+  <title>RailWatch | Croatia, Petrinja earthquake 2020</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="RailWatch, overview">Rail<span>Watch</span></a>
+      <nav aria-label="Sections">
+        <a href="./index.html">Overview</a>
+        <span class="nav-places" role="group" aria-label="Briefings">
+          <a href="./index.html#footprint">Türkiye</a>
+          <a href="./croatia.html" aria-current="page">Croatia</a>
+        </span>
+        <a href="#region">Region</a>
+        <a href="#inspection">Inspection</a>
+        <a href="#field">Field check</a>
+        <a href="#data">Data</a>
+        <a class="nav-out" href="https://tey-33.github.io/railwatch/" rel="noopener">Live monitor <span aria-hidden="true">↗</span></a>
+        <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Croatia · 29 December 2020 · Petrinja earthquake, Mw 6.4</p>
+            <h1>13.7 km of railway at Sisak, <em>one stretch to inspect first</em></h1>
+            <p class="lede">The screen proposed one 300 m stretch north of the Kupa river. The damage the operator later documented, at the Kupa railway bridge 1&nbsp;km to the south, was not flagged: the radar signal there was too inconsistent to measure.</p>
+            <p class="hero-actions">
+              <a class="button" href="#inspection">See the inspection briefing <span aria-hidden="true">→</span></a>
+              <a class="button is-quiet" href="#field">Why the bridge was missed</a>
+            </p>
+          </div>
+          <figure class="hero-map">
+            <div class="map-frame is-hero">
+              <div id="hero-map" class="map is-hero" role="img" aria-label="Satellite picture of Sisak with the screened railway in white, proposed segment A in orange and the Kupa railway bridge marked"></div>
+              <noscript><img src="./petrinja/inspection-satellite.png" alt="Satellite image with the railway in white and the proposed inspection segment A in orange"></noscript>
+            </div>
+            <figcaption>The screened railway through Sisak, the proposed stretch A and the bridge where damage was documented. Sentinel-2 cloudless image.</figcaption>
+          </figure>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Railway screened, where modelled shaking reached MMI 7.5 or more</dt><dd>13.7 km</dd></div>
+          <div><dt>Positions sampled, one every 100 m</dt><dd>138</dd></div>
+          <div><dt>Proposed for a first inspection, one stretch between km 7.71 and 8.01</dt><dd>300 m</dd></div>
+          <div><dt>From the proposed stretch to the documented bridge damage, which the screen missed</dt><dd>1.0 km</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="region" aria-labelledby="region-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">01 · Region</p>
+          <h2 id="region-title">The shaken railway</h2>
+          <p>The Petrinja earthquake struck central Croatia on 29 December 2020. The railway through Sisak crosses the zone of strongest modelled shaking.</p>
+        </header>
+        <div class="region-layout">
+          <figure class="ink-figure">
+            <a href="./petrinja/regional-preview.png"><img src="./petrinja/regional-preview.png" width="1240" height="1085" loading="lazy" alt="Regional map with the screened railway through Sisak inside the MMI 7.5 shaking contour, the epicentre to the south-west and the surrounding railway network"></a>
+            <figcaption>USGS ShakeMap contours · railways © OpenStreetMap contributors</figcaption>
+          </figure>
+          <div class="region-copy">
+            <div class="panel">
+              <h3>Reading the map</h3>
+              <ul class="key is-stacked">
+                <li><span class="swatch screened"></span>Railway screened, MMI 7.5 and above</li>
+                <li><span class="swatch other-rail"></span>Other mapped railway</li>
+                <li><span class="swatch contour-solid"></span>MMI 7.5 contour</li>
+                <li><span class="swatch contour-dashed"></span>MMI 7 contour</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>What is different from Türkiye</h3>
+              <p class="small">In Türkiye the ground along the line moved by tens of centimetres and the screen read pixel offsets. Here the differences that could be read stayed under 1 cm, so the screen reads interferometric phase from two Sentinel-1 views. Phase resolves millimetres, but only where the radar signal stays consistent between passes.</p>
+            </div>
+            <p class="stops"><strong>Same limits.</strong> The briefing proposes where to look first. It does not certify the rest of the line as safe, and a position without a radar reading is not a clear position.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block is-raised" id="inspection" aria-labelledby="inspection-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">02 · Inspection briefing</p>
+          <h2 id="inspection-title">Sisak railway, 13.7 km</h2>
+          <p>Distance along the railway increases from the south-east end towards Zagreb. Move across any chart to follow one position on the map.</p>
+        </header>
+        <ol class="result">
+          <li><strong>13.7 km</strong><span>of railway screened, one position every 100 m</span></li>
+          <li><strong>300 m</strong><span>proposed for a first inspection, in one segment</span></li>
+          <li><strong>km 6.71</strong><span>documented bridge damage, outside the segment and without a radar reading</span></li>
+        </ol>
+        <details class="glossary">
+          <summary>New to satellite radar? The terms on this page in plain words</summary>
+          <dl>
+            <div><dt>Sentinel-1</dt><dd>A European radar satellite. It sees through cloud and at night and returns to the same ground on a fixed schedule.</dd></div>
+            <div><dt>Phase displacement</dt><dd>Ground motion towards or away from the satellite, read from the radar wave itself. Precise to millimetres.</dd></div>
+            <div><dt>Coherence</dt><dd>How alike the radar signal is between two passes, from 0 to 1. Below 0.30 the phase cannot be read. Water and dense vegetation score low.</dd></div>
+            <div><dt>Band</dt><dd>The normal range for one position, from eight to ten satellite pairs before the earthquake.</dd></div>
+            <div><dt>Track 146, Track 124</dt><dd>Two Sentinel-1 orbits that give two separate radar views of Sisak.</dd></div>
+            <div><dt>Image tracking</dt><dd>Finding how far a patch of the radar image moved between two passes. Coarser than phase, but it works without coherence.</dd></div>
+            <div><dt>MMI</dt><dd>Modified Mercalli Intensity, a scale of how hard the ground shook. VII is very strong, VIII is severe.</dd></div>
+            <div><dt>km on this page</dt><dd>Distance along the screened railway from its south-east end.</dd></div>
+          </dl>
+        </details>
+        <div class="inspector">
+          <div class="inspector-map">
+            <div class="map-frame">
+              <div id="route-map" class="map is-route" role="region" aria-label="Satellite map of the screened railway with proposed inspection segment A and the Kupa railway bridge"></div>
+              <noscript><img src="./petrinja/inspection-satellite.png" alt="Satellite image with the railway in white and the proposed inspection segment A in orange"></noscript>
+              <ul class="key map-key">
+                <li><span class="swatch is-segment"></span>Proposed inspection A</li>
+                <li><span class="swatch assessed"></span>Screened railway</li>
+                <li><span class="swatch is-crossing"></span>Documented bridge damage</li>
+              </ul>
+            </div>
+            <div class="panel readout" id="position-readout" aria-live="polite">
+              <p class="idle">Move across a chart, the strip or the route to read one position. Click to hold it there.</p>
+            </div>
+          </div>
+
+          <div class="inspector-evidence">
+            <h3>Proposed inspection segment</h3>
+            <div class="segments is-single" id="segment-list">
+              <div class="segment-card"><span class="segment-id">A</span><span class="segment-range">km 7.71–8.01</span><span class="segment-extent">300 m between the first and last of 4 consecutive positions</span><span class="segment-evidence">Track 146 0.60–0.76 cm · Track 124 0.66–0.93 cm · 9–10 controls</span></div>
+            </div>
+
+            <div class="rule">
+              <div class="rule-text">
+                <h3>Selection rule</h3>
+                <p>Flag a stretch when both radar views exceed their local historical phase bands, and each shows at least 0.5 cm of differential motion, at three consecutive 100 m positions or more. Coherence decides whether a phase reading exists. Image tracking, brightness and optical results gave context and did not enter the rule.</p>
+              </div>
+              <p class="small band-note">The band is the normal range for one position: what the same measurement showed there in eight to ten satellite pairs before the earthquake. Each reading compares two points 500 m apart, so neighbouring readings overlap.</p>
+              <ul class="key">
+                <li><span class="swatch is-outside"></span>Unusual and at least 0.5 cm</li>
+                <li><span class="swatch is-minor"></span>Unusual, under 0.5 cm</li>
+                <li><span class="swatch is-within"></span>Normal</li>
+                <li><span class="swatch is-plain"></span>No phase reading</li>
+                <li><span class="swatch is-short"></span>Both views qualify, but fewer than 3 positions in a row</li>
+              </ul>
+              <div id="rule-strip" class="strip-host"></div>
+            </div>
+
+            <div class="evidence" id="evidence">
+              <div class="evidence-top">
+                <h3>Satellite evidence</h3>
+                <ul class="key">
+                  <li><span class="swatch is-event"></span>Earthquake pair</li>
+                  <li><span class="swatch is-band"></span>Normal range from earlier pairs, the band</li>
+                  <li><span class="swatch is-flag"></span>Unusual: outside the band</li>
+                </ul>
+              </div>
+              <p class="small">Pre-earthquake pairs define local Tukey bands where at least eight controls were usable. The bands have no fixed confidence level.</p>
+              <div class="tabs" role="tablist" aria-label="Evidence type"></div>
+              <div class="evidence-body" id="evidence-body" role="tabpanel" tabindex="0">
+                <noscript>
+                  <img src="./petrinja/phase.png" alt="Two radar views of phase displacement and coherence compared with historical bands">
+                  <img src="./petrinja/tracking.png" alt="Two radar tracks and two window sizes using the 0.60 correlation cutoff">
+                  <img src="./petrinja/brightness.png" alt="VV and VH radar brightness changes in both views">
+                  <img src="./petrinja/terrain.png" alt="Modelled shaking and median terrain slope along the screened railway">
+                </noscript>
+              </div>
+              <details class="numbers">
+                <summary>Show the numbers for this view</summary>
+                <div class="evidence-table" tabindex="0"></div>
+              </details>
+              <p class="small">Sentinel-2 optical tracking was also run. The event pair gave no usable comparisons after the clear-pixel and matching checks.</p>
+            </div>
+
+            <p class="field-note"><strong>Suggested check.</strong> Review track alignment, level and supporting ground through the stretch. The satellite measurements indicate differential ground motion near the railway. Field inspection determines whether the track was affected.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="field" aria-labelledby="field-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">03 · Field check</p>
+          <h2 id="field-title">The Kupa railway bridge</h2>
+          <p>Documented damage at the Sisak abutment, about km 6.71 on the screened railway.</p>
+        </header>
+        <div class="field-layout">
+          <div class="field-copy">
+            <div class="verdict is-miss">
+              <h3>Would we inspect it? No. The screen missed it.</h3>
+              <p>Segment A lies 1.0 to 1.3 km north of the bridge. At the bridge, coherence was too low for a phase reading in either view, so the rule had nothing to test there.</p>
+            </div>
+            <div id="field-strip" class="strip-host"></div>
+            <table id="field-table">
+              <caption>At the bridge, km 6.71</caption>
+              <thead><tr><th scope="col">Radar view</th><th scope="col">Coherence, needs 0.30</th><th scope="col">Phase reading</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Track 146</th><td>0.15</td><td>No reading</td></tr>
+                <tr><th scope="row">Track 124</th><td>0.05</td><td>No reading</td></tr>
+              </tbody>
+            </table>
+            <h3 class="field-sub">What the operator recorded</h3>
+            <p>HŽ Infrastruktura documented earthquake damage and emergency repairs to the fixed bearing and bearing blocks at the Sisak abutment. That record alone warrants a structure inspection.</p>
+            <p>Segment A has no verified damage outcome. The operator reported that the Zagreb–Sisak line was undamaged, but the published statement gives no inspected-clear chainages, so the screen cannot be scored position by position.</p>
+            <p class="field-links"><a href="https://www.hzinfra.hr/wp-content/uploads/2021/12/REBALANS-PLANA-POSLOVANJA-2021..pdf" rel="noopener">Operator repair record <span aria-hidden="true">↗</span></a> · <a href="https://www.savacommission.org/UserDocsImages/05_documents_publications/navigation/eng/Album%20of%20bridges_eng_cro_2021.pdf" rel="noopener">Bridge photo and profile <span aria-hidden="true">↗</span></a> · <a href="https://www.hzinfra.hr/ministar-butkovic-obisao-potresom-pogodeni-kolodvor-sisak/" rel="noopener">Operator statement on the Zagreb–Sisak line <span aria-hidden="true">↗</span></a></p>
+            <p class="stops"><strong>What we take from it.</strong> No reading is not the same as no damage. Along this railway <span data-unread>part of the line</span> had no phase reading in either view. A briefing has to list those positions, bridges above all, as needing their own inspection.</p>
+          </div>
+          <div class="map-frame is-sticky">
+            <div id="field-map" class="map is-field" role="region" aria-label="Satellite map of the Kupa railway bridge and proposed segment A to its north"></div>
+            <noscript><img src="./petrinja/sisak-field-map.png" alt="Satellite location of the Kupa railway bridge and its approaches in Sisak"></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block is-raised" id="data" aria-labelledby="data-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow">04 · Data</p>
+          <h2 id="data-title">Tables and sources</h2>
+        </header>
+        <div class="sources is-three">
+          <div>
+            <h3>Download</h3>
+            <ul class="plain">
+              <li><a href="./petrinja/summary.csv" download>Event estimates and historical bands</a>, CSV</li>
+              <li><a href="./petrinja/measurements.csv" download>Per-pair measurements</a>, CSV</li>
+              <li><a href="./petrinja/candidate-reaches.csv" download>Segment coordinates</a>, CSV</li>
+              <li><a href="./petrinja/screened-track.geojson" download>Screened railway geometry</a>, GeoJSON</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Satellite and context</h3>
+            <ul class="plain">
+              <li>Copernicus Sentinel-1, Tracks 146 and 124</li>
+              <li>Copernicus Sentinel-2, optical tracking and the map image</li>
+              <li>USGS ShakeMap for the Petrinja earthquake</li>
+              <li>Railway geometry <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>More</h3>
+            <ul class="plain">
+              <li><a href="./petrinja/index.html">This briefing as a static report</a></li>
+              <li><a href="./index.html#method">How the screen is built</a></li>
+              <li><a href="./index.html#footprint">Türkiye briefing</a></li>
+              <li><a href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">RailWatch on GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="small">Contains modified Copernicus Sentinel data 2020, 2021 and 2023.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Rail<span>Watch</span></strong> · Retrospective inspection example · 12th CASSINI Hackathon</p>
+      <p><a href="./index.html">Overview</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
+    </div>
+  </footer>
+  <script type="module" src="./src/croatia-main.js"></script>
+</body>
+</html>
