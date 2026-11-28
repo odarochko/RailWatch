@@ -193,14 +193,14 @@ export const createSelection = (view) => createStore(view.select(view.rule.value
 const stretchOf = (selection, key) => selection.stretches.find((stretch) => stretch.key === key || stretch.pieces?.has(key));
 
 /** The score along one track: a bar per piece of line, orange where it is on the list. */
-export function scoreChart(host, chart, { view, selection, hover, maxLengthM = chart.lengthM, height = 136 }) {
+export function scoreChart(host, chart, { view, selection, hover, maxLengthM = chart.lengthM, height = 164 }) {
   const figure = el('figure', 'score');
   if (chart.name) figure.append(el('figcaption', 'score-name', `${chart.name} · ${(chart.lengthM / 1000).toFixed(1)} km`));
   const plot = el('div', 'chart-plot');
   figure.append(plot);
   host.append(figure);
 
-  const margin = { left: 38, right: 12, top: 22, bottom: 24 };
+  const margin = { left: 46, right: 12, top: 26, bottom: 28 };
   let lastWidth = 0;
   const light = (item) => {
     const stretch = item ? stretchOf(selection.get(), item.key) : null;
@@ -223,12 +223,12 @@ export function scoreChart(host, chart, { view, selection, hover, maxLengthM = c
     });
     for (const [value, label] of view.ticks) {
       svg.append(svgEl('line', { class: value ? 'chart-grid' : 'chart-zero', x1: margin.left, x2: end, y1: y(value), y2: y(value) }));
-      svg.append(svgEl('text', { class: 'chart-tick', x: margin.left - 6, y: y(value) + 3, 'text-anchor': 'end' }, label));
+      svg.append(svgEl('text', { class: 'chart-tick', x: margin.left - 8, y: y(value) + 4.5, 'text-anchor': 'end' }, label));
     }
     const lengthKm = chart.lengthM / 1000;
-    const step = [0.5, 1, 2, 5, 10].find((size) => (lengthKm / size) * 46 <= end - margin.left) ?? 10;
+    const step = [0.5, 1, 2, 5, 10].find((size) => (lengthKm / size) * 52 <= end - margin.left) ?? 10;
     for (let at = 0; at <= lengthKm + 1e-6; at += step) {
-      svg.append(svgEl('text', { class: 'chart-tick', x: x(at * 1000), y: height - 6, 'text-anchor': 'middle' }, `${at % 1 ? at.toFixed(1) : at}${at === 0 ? ' km' : ''}`));
+      svg.append(svgEl('text', { class: 'chart-tick', x: x(at * 1000), y: height - 7, 'text-anchor': 'middle' }, `${at % 1 ? at.toFixed(1) : at}${at === 0 ? ' km' : ''}`));
     }
     for (const piece of chart.pieces) {
       const span = x(piece.endM) - x(piece.startM);
@@ -240,16 +240,16 @@ export function scoreChart(host, chart, { view, selection, hover, maxLengthM = c
       rect.append(svgEl('title', {}, piece.tip));
       svg.append(rect);
       const letter = letters.get(piece.key);
-      if (letter && (barWidth >= 7 || state === 'listed')) svg.append(svgEl('text', { class: 'score-letter', x: x(piece.startM) + span / 2, y: Math.min(top, y(threshold)) - 5, 'text-anchor': 'middle' }, letter));
+      if (letter && (barWidth >= 7 || state === 'listed')) svg.append(svgEl('text', { class: 'score-letter', x: x(piece.startM) + span / 2, y: Math.min(top, y(threshold)) - 6, 'text-anchor': 'middle' }, letter));
       if (piece.water) svg.append(svgEl('rect', { class: 'score-water', x: x(piece.startM) + span / 2 - 3, y: y(0) + 2, width: 6, height: 5, rx: 1 }));
     }
     svg.append(svgEl('line', { class: 'chart-cutoff', x1: margin.left, x2: end, y1: y(threshold), y2: y(threshold) }));
     for (const point of chart.marks) {
       const at = x(point.atM);
-      svg.append(svgEl('line', { class: 'score-mark', x1: at, x2: at, y1: margin.top - 8, y2: y(0) }));
-      svg.append(svgEl('path', { class: 'score-mark-head', d: `M${at - 5} ${margin.top - 15}h10l-5 7z` }));
+      svg.append(svgEl('line', { class: 'score-mark', x1: at, x2: at, y1: margin.top - 10, y2: y(0) }));
+      svg.append(svgEl('path', { class: 'score-mark-head', d: `M${at - 5} ${margin.top - 17}h10l-5 7z` }));
       const left = at > width * 0.7;
-      svg.append(svgEl('text', { class: 'score-mark-label', x: at + (left ? -9 : 9), y: margin.top - 8, 'text-anchor': left ? 'end' : 'start' }, point.label));
+      svg.append(svgEl('text', { class: 'score-mark-label', x: at + (left ? -9 : 9), y: margin.top - 10, 'text-anchor': left ? 'end' : 'start' }, point.label));
     }
     // One wide, invisible target per bar, so narrow bars are easy to point at.
     for (const piece of chart.pieces) {

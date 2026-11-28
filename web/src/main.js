@@ -5,7 +5,7 @@ import { corridorContext, initCrossingFacts } from './inspector.js';
 import { initMonitorChart } from './monitor-chart.js';
 import { initExamples, initMonitorList } from './places.js';
 import { initSectionTabs } from './tabs.js';
-import { initTour } from './tour.js';
+import { initTour, PLAIN_ROWS } from './tour.js';
 
 // Sections that have moved keep their old links.
 const MOVED = { '#footprint': './turkiye.html#footprint', '#inspection': './turkiye.html#inspection', '#field': './turkiye.html#field', '#places': '#examples' };
@@ -16,7 +16,7 @@ async function start() {
   document.documentElement.classList.add('has-js');
   initSectionTabs();
   // The Türkiye example feeds the viewer, the walkthrough and the step demonstrations.
-  const corridor = loadInspectorReport().then((report) => ({ report, context: corridorContext(report) }));
+  const corridor = loadInspectorReport().then((report) => ({ report, context: { ...corridorContext(report), ...PLAIN_ROWS } }));
   initExamples({ corridor });
   initMonitorList().catch((error) => console.warn(error.message));
   initMonitorChart().catch((error) => console.warn(error.message));

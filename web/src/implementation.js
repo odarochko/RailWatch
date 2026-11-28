@@ -318,7 +318,7 @@ function mountBands({ controls, stats, graphic }, { panels, shared }) {
   return () => dispose();
 }
 
-function mountRule({ controls, stats, graphic }, { drivers, labels, lengthM, crossing }) {
+function mountRule({ controls, stats, graphic }, { drivers, labels, left, lengthM, crossing }) {
   const votes = slider({ min: 1, max: drivers.length, step: 1, value: PUBLISHED_RULE.votes });
   const run = slider({ min: 1, max: 6, step: 1, value: PUBLISHED_RULE.run });
   const host = el('div', 'strip-host');
@@ -326,7 +326,7 @@ function mountRule({ controls, stats, graphic }, { drivers, labels, lengthM, cro
   const update = (at) => {
     const rule = { votes: Number(votes.value), run: Number(run.value) };
     strip?.destroy();
-    strip = ruleStrip(host, { drivers, labels, lengthM, rule, crossing: at, interactive: false, ...quiet() });
+    strip = ruleStrip(host, { drivers, labels, left, lengthM, rule, crossing: at, interactive: false, ...quiet() });
     const length = strip.segments.reduce((sum, s) => sum + s.properties.length_m, 0);
     const caught = at === null ? null : strip.rows.find((row) => row.chainage_m === at)?.selected;
     setStats(stats, [
@@ -401,13 +401,13 @@ const STEPS = [
   },
 ];
 
-export function initImplementation(report, { panels, drivers, labels, lengthM }) {
+export function initImplementation(report, { panels, drivers, labels, left, lengthM }) {
   const tablist = document.querySelector('#pipeline');
   const panel = document.querySelector('#step-panel');
   if (!tablist || !panel) return;
   let crossing = null;
   const context = {
-    report, panels, drivers, labels, lengthM,
+    report, panels, drivers, labels, left, lengthM,
     shared: { segments: report.segments.features, lengthM },
     // The field layer is fetched only when a step asks for it.
     crossing: () => (crossing ??= report.loadFieldComparison().then((f) => f.features[0].properties.chainage_m)),
@@ -482,7 +482,7 @@ function shakingClass(shaking, point) {
  * What shaking alone says about the corridor, beside what the screen proposes.
  * Both rows share the chart x-axis.
  */
-export function initBaseline(report, { drivers, lengthM }) {
+export function initBaseline(report, { drivers, left, lengthM }) {
   const host = document.querySelector('#baseline-strip');
   if (!host) return;
   const rows = screenPositions(drivers, PUBLISHED_RULE);
@@ -497,20 +497,20 @@ export function initBaseline(report, { drivers, lengthM }) {
   fill('selected', `${selected} of ${rows.length}`);
 
   const cell = 16;
-  const height = 78;
+  const height = 84;
   const root = svgEl('svg', {
     class: 'strip-svg', height, role: 'img',
     'aria-label': `Mapped shaking is ${MMI[usual]} at ${usualCount} of ${classes.length} positions. The screen selects ${selected}.`,
   });
   host.replaceChildren(root);
   const draw = (width) => {
-    const scale = xScale(width, lengthM);
+    const scale = xScale(width, lengthM, left);
     const cellW = Math.max(3, scale.step - 2);
     root.setAttribute('width', width);
     root.setAttribute('viewBox', `0 0 ${width} ${height}`);
     root.replaceChildren();
     const row = (label, y, classOf) => {
-      root.append(svgEl('text', { class: 'strip-label', x: 52, y: y + cell - 4, 'text-anchor': 'end' }, label));
+      root.append(svgEl('text', { class: 'strip-label', x: (left ?? 62) - 10, y: y + cell - 3.5, 'text-anchor': 'end' }, label));
       rows.forEach((position, i) => {
         root.append(svgEl('rect', {
           class: `strip-cell ${classOf(i)}`, x: scale(position.chainage_m) - cellW / 2, y, width: cellW, height: cell, rx: 2,
@@ -518,9 +518,9 @@ export function initBaseline(report, { drivers, lengthM }) {
       });
     };
     row('Shaking', 4, (i) => `is-mmi${classes[i]}`);
-    row('Screen', 30, (i) => (rows[i].selected ? 'is-outside' : 'is-plain'));
+    row('RailWatch', 30, (i) => (rows[i].selected ? 'is-outside' : 'is-plain'));
     for (let km = 0; km * 1000 <= lengthM; km += 1) {
-      root.append(svgEl('text', { class: 'chart-tick', x: scale(km * 1000), y: height - 8, 'text-anchor': 'middle' }, km ? `${km}` : 'km 0'));
+      root.append(svgEl('text', { class: 'chart-tick', x: scale(km * 1000), y: height - 9, 'text-anchor': 'middle' }, km ? `${km}` : 'km 0'));
     }
   };
   new ResizeObserver(([entry]) => draw(Math.round(entry.contentRect.width))).observe(host);

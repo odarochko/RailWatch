@@ -16,8 +16,8 @@ function fromCatalog(catalog, line) {
 
 function draw(host, passes) {
   const top = Math.max(2, Math.ceil(Math.max(...passes.map((pass) => pass.maxDiff))));
-  const height = 176;
-  const margin = { left: 34, right: 8, top: 10, bottom: 24 };
+  const height = 190;
+  const margin = { left: 40, right: 8, top: 12, bottom: 28 };
   const root = svgEl('svg', {
     class: 'pass-svg', height, role: 'img',
     'aria-label': `Largest 500 metre difference in each of ${passes.length} Sentinel-1 passes. `
@@ -33,9 +33,9 @@ function draw(host, passes) {
     const y = (value) => margin.top + (1 - value / top) * (height - margin.top - margin.bottom);
     for (let tick = 0; tick <= top; tick += top > 4 ? 2 : 1) {
       root.append(svgEl('line', { class: 'chart-grid', x1: margin.left, x2: width - margin.right, y1: y(tick), y2: y(tick) }));
-      root.append(svgEl('text', { class: 'chart-tick', x: margin.left - 6, y: y(tick) + 3, 'text-anchor': 'end' }, `${tick}`));
+      root.append(svgEl('text', { class: 'chart-tick', x: margin.left - 8, y: y(tick) + 4.5, 'text-anchor': 'end' }, `${tick}`));
     }
-    root.append(svgEl('text', { class: 'chart-unit', x: 0, y: margin.top + 3 }, 'cm'));
+    root.append(svgEl('text', { class: 'chart-unit', x: 0, y: margin.top + 4.5 }, 'cm'));
     const step = inner / passes.length;
     const bar = Math.max(4, Math.min(26, step - 4));
     let month = null;
@@ -52,7 +52,7 @@ function draw(host, passes) {
       const name = end.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
       if (name !== month) {
         month = name;
-        root.append(svgEl('text', { class: 'chart-tick', x, y: height - 7 }, name));
+        root.append(svgEl('text', { class: 'chart-tick', x, y: height - 8 }, name));
       }
     });
     root.append(svgEl('line', { class: 'chart-cutoff', x1: margin.left, x2: width - margin.right, y1: y(THRESHOLD_CM), y2: y(THRESHOLD_CM) }));

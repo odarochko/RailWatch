@@ -79,12 +79,15 @@ export function formatBand(panel, point) {
   }
 }
 
-/** Shared x-scale. Half a step of air at both ends keeps end cells whole. */
-export function xScale(width, lengthM) {
-  const inner = Math.max(40, width - MARGIN.left - MARGIN.right);
+/**
+ * Shared x-scale. Half a step of air at both ends keeps end cells whole.
+ * `left` is the room kept for row names, wider where they are written out.
+ */
+export function xScale(width, lengthM, left = MARGIN.left) {
+  const inner = Math.max(40, width - left - MARGIN.right);
   const span = lengthM + STEP_M;
-  const scale = (metres) => MARGIN.left + ((metres + STEP_M / 2) / span) * inner;
-  scale.invert = (px) => ((px - MARGIN.left) / inner) * span - STEP_M / 2;
+  const scale = (metres) => left + ((metres + STEP_M / 2) / span) * inner;
+  scale.invert = (px) => ((px - left) / inner) * span - STEP_M / 2;
   scale.step = (STEP_M / span) * inner;
   return scale;
 }
@@ -173,7 +176,7 @@ function trackInteraction(target, { scale, lengthM, cursor, pin }) {
  * an area, and positions outside the band as dots.
  */
 export function panelChart(host, panel, {
-  segments, lengthM, cursor, pin, selected, height = 128, domain: fixedDomain, cutoff = null, cutoffLabel = null,
+  segments, lengthM, cursor, pin, selected, height = 142, domain: fixedDomain, cutoff = null, cutoffLabel = null,
   summary: fixedSummary,
 }) {
   host.classList.add('chart');
@@ -193,8 +196,9 @@ export function panelChart(host, panel, {
     : `${measured.length} of ${points.length} positions`)
     + (measured.length < points.length ? ` · ${points.length - measured.length} gaps` : ''));
   const domain = fixedDomain ?? domainFor(panel);
-  const top = 8;
-  const bottom = 20;
+  // Stretch letters and the unit keep a line of their own above the plot, clear of the data.
+  const top = 22;
+  const bottom = 24;
   let width = 0;
   let scale = xScale(600, lengthM);
   let cursorLine = null;
@@ -222,7 +226,7 @@ export function panelChart(host, panel, {
         x: scale(start), y: top, width: scale(end) - scale(start), height: innerBottom - top,
       }));
       root.append(svgEl('text', {
-        class: 'chart-segment-label', x: (scale(start) + scale(end)) / 2, y: top + 11, 'text-anchor': 'middle',
+        class: 'chart-segment-label', x: (scale(start) + scale(end)) / 2, y: top - 7, 'text-anchor': 'middle',
       }, id));
     }
 
@@ -233,10 +237,10 @@ export function panelChart(host, panel, {
         class: tick === 0 && panel.metric === 'offset' ? 'chart-zero' : 'chart-grid',
         x1: MARGIN.left, x2: width - MARGIN.right, y1: ty, y2: ty,
       }));
-      root.append(svgEl('text', { class: 'chart-tick', x: MARGIN.left - 8, y: ty + 3.5, 'text-anchor': 'end' },
+      root.append(svgEl('text', { class: 'chart-tick', x: MARGIN.left - 8, y: ty + 4.5, 'text-anchor': 'end' },
         `${Number(tick.toFixed(2))}`));
     }
-    root.append(svgEl('text', { class: 'chart-unit', x: 0, y: top + 8 }, domain.unit));
+    root.append(svgEl('text', { class: 'chart-unit', x: 0, y: top - 7 }, domain.unit));
 
     for (const run of runs(points, (p) => p.lower !== null && p.upper !== null)) {
       const upper = run.map((p) => `${scale(p.chainage_m).toFixed(1)},${y(p.upper).toFixed(1)}`);
@@ -369,7 +373,7 @@ export function segmentsFromRows(rows, lengthM) {
  */
 export function ruleStrip(host, {
   drivers, labels, segments: givenSegments, lengthM, cursor, pin, selected, crossing = null, interactive = true,
-  rule = { votes: 2, run: 3 }, startLabel = 'South', crossingLabel = 'Documented damage', ruleLabel = null,
+  rule = { votes: 2, run: 3 }, startLabel = 'South', crossingLabel = 'Documented damage', ruleLabel = null, left = MARGIN.left,
 }) {
   host.classList.add('strip');
   const rows = screenPositions(drivers, rule);
@@ -378,10 +382,10 @@ export function ruleStrip(host, {
   const gap = 5;
   const top = 6;
   const ruleTop = top + drivers.length * (cell + gap) + 6;
-  const railY = ruleTop + cell + 30;
-  const height = railY + (crossing === null ? 28 : 46);
+  const railY = ruleTop + cell + 32;
+  const height = railY + (crossing === null ? 32 : 52);
   let width = 0;
-  let scale = xScale(600, lengthM);
+  let scale = xScale(600, lengthM, left);
   let cursorBox = null;
 
   const root = svgEl('svg', {
@@ -392,7 +396,7 @@ export function ruleStrip(host, {
   host.replaceChildren(root);
 
   function draw() {
-    scale = xScale(width, lengthM);
+    scale = xScale(width, lengthM, left);
     // Long corridors leave only a few pixels per position: keep the cells apart.
     const cellW = scale.step > 5 ? Math.max(3, scale.step - 2) : Math.max(1.2, scale.step - 0.6);
     root.setAttribute('width', width);
@@ -402,7 +406,7 @@ export function ruleStrip(host, {
 
     drivers.forEach((panel, r) => {
       const rowY = top + r * (cell + gap);
-      root.append(svgEl('text', { class: 'strip-label', x: MARGIN.left - 10, y: rowY + cell - 4, 'text-anchor': 'end' }, labels[r]));
+      root.append(svgEl('text', { class: 'strip-label', x: left - 10, y: rowY + cell - 3, 'text-anchor': 'end' }, labels[r]));
       for (const point of panel.points) {
         const state = point.event === null ? 'is-gap' : point.flagged ? 'is-outside' : point.minor ? 'is-minor' : 'is-within';
         root.append(svgEl('rect', {
@@ -411,7 +415,7 @@ export function ruleStrip(host, {
       }
     });
 
-    root.append(svgEl('text', { class: 'strip-label is-rule', x: MARGIN.left - 10, y: ruleTop + cell - 4, 'text-anchor': 'end' }, ruleLabel ?? `${rule.votes} of ${drivers.length}`));
+    root.append(svgEl('text', { class: 'strip-label is-rule', x: left - 10, y: ruleTop + cell - 3, 'text-anchor': 'end' }, ruleLabel ?? `${rule.votes} of ${drivers.length}`));
     for (const row of rows) {
       if (row.hits < rule.votes) {
         root.append(svgEl('circle', { class: 'strip-idle', cx: scale(row.chainage_m), cy: ruleTop + cell / 2, r: 1.2 }));
@@ -437,20 +441,20 @@ export function ruleStrip(host, {
       const { id, start_m: start, end_m: end } = segment.properties;
       const group = svgEl('g', { class: 'strip-segment', 'data-segment': id });
       group.append(svgEl('rect', { x: scale(start), y: railY - 6, width: scale(end) - scale(start), height: 12, rx: 3 }));
-      group.append(svgEl('text', { x: (scale(start) + scale(end)) / 2, y: railY - 12, 'text-anchor': 'middle' }, id));
+      group.append(svgEl('text', { x: (scale(start) + scale(end)) / 2, y: railY - 13, 'text-anchor': 'middle' }, id));
       root.append(group);
     }
     for (const kmTick of kmTicks(lengthM)) {
       root.append(svgEl('text', {
-        class: 'chart-tick', x: scale(kmTick * 1000), y: railY + 22, 'text-anchor': 'middle',
+        class: 'chart-tick', x: scale(kmTick * 1000), y: railY + 25, 'text-anchor': 'middle',
       }, kmTick === 0 ? 'km 0' : `${kmTick}`));
     }
-    root.append(svgEl('text', { class: 'strip-end', x: MARGIN.left - 10, y: railY + 4, 'text-anchor': 'end' }, startLabel));
+    root.append(svgEl('text', { class: 'strip-end', x: left - 10, y: railY + 4.5, 'text-anchor': 'end' }, startLabel));
 
     if (crossing !== null) {
       const cx = scale(crossing);
       root.append(svgEl('path', { class: 'strip-crossing', d: `M${cx} ${railY - 9} l7 9 -7 9 -7 -9z` }));
-      root.append(svgEl('text', { class: 'strip-crossing-label', x: cx, y: railY + 40, 'text-anchor': 'middle' },
+      root.append(svgEl('text', { class: 'strip-crossing-label', x: cx, y: railY + 45, 'text-anchor': 'middle' },
         `${crossingLabel} · km ${formatKm(crossing)}`));
     }
 
