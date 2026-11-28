@@ -7,6 +7,7 @@ The project explores whether Copernicus Sentinel-1 observations can help railway
 ## Project layout
 
 - `ml/` holds the Python environment and will house geospatial processing and analysis.
+- `ml/catalog/` builds the field damage catalog shown on the site. `python build_catalog.py OUT_DIR` reproduces the published CSV and GeoJSON.
 - `web/` holds the project site and interactive inspection briefing published on GitHub Pages.
 - `docs/` is reserved for project notes and research.
 
