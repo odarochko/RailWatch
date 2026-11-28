@@ -30,12 +30,14 @@ nvm use
 npm ci
 ```
 
-Run `npm run dev` to preview the site and `npm run build` to build it into `web/dist/`. The site has three pages:
+Run `npm run dev` to preview the site and `npm run build` to build it into `web/dist/`. The site has five pages:
 
-- `web/index.html` is the overview. It presents RailWatch as a tool for railway companies after any earthquake: the pitch, a three-picture explanation for readers new to radar, what the tool needs and returns, the examples by country with a map, an interactive demonstration of each processing step, and a summary of the research reports.
+- `web/index.html` is the overview. It presents RailWatch as a tool for railway companies after any earthquake: the pitch, pictograms of how earthquakes damage track, a three-picture explanation for readers new to radar, a diagram of what goes in and comes out, one real earthquake walked through with its plots, the examples by country with a map, an interactive demonstration of each processing step, and a summary of the research reports.
 - `web/turkiye.html` is the Türkiye 2023 example: a regional map of shaking, railways and field records, the Şekeroba inspection briefing with charts linked to the route map, and the field check.
 - `web/croatia.html` is the Croatia 2020 example, the interactive briefing for the Petrinja earthquake at Sisak. It reads the tables in `web/public/petrinja/` directly, so it follows them when they change.
+- `web/greece.html` is the Greece 2021 example, built from the figures and tables of the Thessaly screening report in `web/public/thessaly/`.
+- `web/new-zealand.html` is the New Zealand 2016 case study, written from the Kaikōura research report.
 
-The overview borrows the Türkiye data for its opening picture and its step demonstrations. The Türkiye example data is in `web/public/data/sekeroba/` and the field damage catalog in `web/public/data/catalog/`. Map tiles come from Esri's Dark Gray Canvas and the EOX Sentinel-2 cloudless mosaic, which need no API key. The examples map also reads the list of monitored railways from the live monitor at `tey-33.github.io/railwatch` and falls back to a built-in list. The Pages workflow in `.github/workflows/pages.yml` publishes builds from `main` when the repository uses GitHub Actions as its Pages source. See [the app handoff](docs/inspector-app-handoff.md) for the dataset contract.
+The overview borrows the Türkiye data for its opening picture, its walkthrough and its step demonstrations. The Türkiye example data is in `web/public/data/sekeroba/` and the field damage catalog in `web/public/data/catalog/`. `web/public/gallery/` holds web-sized crops of the report figures, used for the example cards and the Greece page. `web/public/data/monitor/` holds a saved copy of the pass-by-pass readings shown under "Between earthquakes", which the page refreshes from the live monitor at `tey-33.github.io/railwatch` when it can. Map tiles come from Esri's Dark Gray Canvas and the EOX Sentinel-2 cloudless mosaic, which need no API key. The Pages workflow in `.github/workflows/pages.yml` publishes builds from `main` when the repository uses GitHub Actions as its Pages source. See [the app handoff](docs/inspector-app-handoff.md) for the dataset contract.
 
 See [Reproduce the inspector report](docs/reproduce-inspector-report.md) for the analysis commands and asset export. The [research reports](docs/research/README.md) document the measurements, validation cases, and wider coverage audits.
