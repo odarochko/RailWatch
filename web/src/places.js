@@ -6,7 +6,7 @@ const MONITOR = 'https://tey-33.github.io/railwatch/';
 
 /**
  * Earthquakes RailWatch has been run on. Each has a page on this site and a
- * pin on the map, except New Zealand, which lies off it.
+ * pin on the map.
  */
 const EXAMPLES = [
   {
@@ -47,18 +47,6 @@ const EXAMPLES = [
     href: './greece.html',
     thumb: 'thumb-gr',
     alt: 'Satellite view of Larissa with the railway in white and reach A in orange',
-  },
-  {
-    id: 'nz-kaikoura',
-    country: 'New Zealand',
-    when: '14 November 2016 · Case study',
-    event: 'Main North Line. Kaikōura Mw 7.8 earthquake.',
-    facts: ['112.5 km of line', '5 reaches, 7.18 km'],
-    verdict: ['is-hit', 'Field check · found'],
-    outcome: 'All three documented damage sites lie inside the reaches, chosen from the mapped fault rupture.',
-    href: './new-zealand.html',
-    thumb: 'thumb-nz',
-    alt: 'Satellite view of the Kaikōura coast between the mountains and the sea',
   },
 ];
 
@@ -168,8 +156,7 @@ export async function initPlaces(section = document.querySelector('#examples')) 
       card?.addEventListener('mouseleave', () => marker.getElement()?.classList.remove('is-active'));
     };
     sites.forEach((site) => pin([site.center[1], site.center[0]], site.id, 'is-monitor', site.name, null));
-    EXAMPLES.filter((place) => place.latLng)
-      .forEach((place) => pin(place.latLng, place.id, 'is-briefing', `${place.country} · example`, place.href));
+    EXAMPLES.forEach((place) => pin(place.latLng, place.id, 'is-briefing', `${place.country} · example`, place.href));
     map.fitBounds(L.latLngBounds(points).pad(0.22));
   });
 }
