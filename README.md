@@ -29,4 +29,4 @@ nvm use
 npm ci
 ```
 
-Once an `index.html` is added, `npm run dev` starts the local server and `npm run build` writes the static site to `web/dist/` for GitHub Pages. The Vite build uses relative asset paths so the site can be served under the repository URL. Add the Pages deployment workflow when the first page is ready.
+Run `npm run dev` to preview the static inspector report and `npm run build` to build it into `web/dist/`. The example data is in `web/public/data/sekeroba/`. The Pages workflow in `.github/workflows/pages.yml` publishes builds from `main` when the repository uses GitHub Actions as its Pages source. See [the app handoff](docs/inspector-app-handoff.md) for the dataset contract.

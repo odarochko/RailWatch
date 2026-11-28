@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RailWatch satellite inspection briefing for the 6 February 2023 Türkiye–Syria earthquakes.">
+  <title>RailWatch | Railway inspection briefing</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to report</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main">Rail<span>Watch</span></a>
+      <nav aria-label="Report sections">
+        <a href="#region">Region</a><a href="#route">Route</a><a href="#inspection">Inspection</a><a href="#evidence">Evidence</a><a href="#field">Field comparison</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <p class="date">6 February 2023 · Türkiye and Syria</p>
+        <h1>Railway inspection<br>after the earthquakes</h1>
+        <p class="lede">A satellite assessment of a 4.4 km railway corridor after the Pazarcık and Elbistan earthquakes.</p>
+        <dl class="hero-stats">
+          <div><dt>Railway assessed</dt><dd>4.4 km</dd></div>
+          <div><dt>Sampled positions</dt><dd>45</dd></div>
+          <div><dt>Proposed inspections</dt><dd>3</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="shell report">
+      <section id="region" class="block">
+        <div class="section-heading"><h2>Earthquake shaking and railways</h2>
+          <p>Southern Türkiye and northern Syria · Pazarcık M7.8 and Elbistan M7.5</p></div>
+        <div class="split">
+          <figure class="map">
+            <a href="./data/sekeroba/regional-preview.png"><img src="./data/sekeroba/regional-preview.png" width="1845" height="1445" alt="Regional map showing estimated shaking, railway lines, and the satellite assessment footprint near Kahramanmaraş."></a>
+            <figcaption>USGS ShakeMap estimates · © OpenStreetMap contributors · Natural Earth boundaries</figcaption>
+          </figure>
+          <aside class="map-copy">
+            <h3>Regional footprint</h3>
+            <p>The shading shows the higher estimated shaking intensity from either earthquake. The mapped affected area starts at MMI VI, or strong shaking.</p>
+            <ul class="map-key">
+              <li><span class="swatch mmi6"></span>MMI VI</li>
+              <li><span class="swatch mmi7"></span>MMI VII</li>
+              <li><span class="swatch mmi8"></span>MMI VIII and above</li>
+              <li><span class="swatch footprint"></span>Satellite assessment footprint</li>
+            </ul>
+            <p>The blue footprint includes margins for the 500 m comparisons. The rail network outside it provides regional context.</p>
+          </aside>
+        </div>
+      </section>
+      <section id="route" class="block">
+        <div class="section-heading"><h2>Proposed inspection segments</h2>
+          <p>Distance along the railway increases from the south end.</p></div>
+        <div class="split">
+          <figure class="map satellite">
+            <a href="./figures/satellite.png"><img src="./figures/satellite.png" width="1763" height="1640" loading="lazy" alt="True-colour satellite map with the assessed railway in white and proposed inspection segments A, B and C in orange."></a>
+            <figcaption>Pre-earthquake Sentinel-2 true colour · 25 January 2023 · 10 m pixels</figcaption>
+          </figure>
+          <aside class="map-copy">
+            <h3>Read the route map</h3>
+            <ul class="map-key">
+              <li><span class="swatch priority"></span>Proposed inspections A–C</li>
+              <li><span class="swatch assessed"></span>Assessed railway</li>
+              <li><span class="swatch context"></span>Railway beyond the assessment</li>
+            </ul>
+            <p>The orange portions show where the satellite evidence supports a field check. The next section gives the limits and evidence for each segment.</p>
+            <p class="small">Contains modified Copernicus Sentinel data 2023. Railway geometry © OpenStreetMap contributors.</p>
+          </aside>
+        </div>
+      </section>
+      <section id="inspection" class="block">
+        <div class="section-heading"><h2>Why these segments</h2>
+          <p>Track 21 measurements identify groups of adjacent positions that warrant a field check.</p></div>
+        <div class="callout">
+          <h3>Selection rule</h3>
+          <p>At least two of three measurements exceed their local historical bands at three consecutive 100 m positions or more. The three measurements are Track 21 range, azimuth and VH brightness. They can share sources of error. Mapped boundaries extend 50 m past the first and last selected positions.</p>
+        </div>
+        <div class="segments" id="segment-list">
+          <article><span class="segment-id">A</span><h3>km 1.75–2.05</h3><p>300 m · 3 consecutive positions</p><small>Range 3/3 · Azimuth 3/3 · VH 0/3</small></article>
+          <article><span class="segment-id">B</span><h3>km 2.15–2.55</h3><p>400 m · 4 consecutive positions</p><small>Range 4/4 · Azimuth 1/4 · VH 4/4</small></article>
+          <article><span class="segment-id">C</span><h3>km 2.95–3.65</h3><p>700 m · 7 consecutive positions</p><small>Range 6/7 · Azimuth 3/7 · VH 7/7</small></article>
+        </div>
+        <p class="field-note"><strong>Field checks.</strong> Check track alignment, levels, sleepers, ballast and supporting ground through these reaches and their approaches. Nearby 500 m comparisons overlap. Use field findings and railway operating procedures for clearance.</p>
+      </section>
+      <section id="evidence" class="block">
+        <div class="section-heading"><h2>Satellite evidence</h2>
+          <p>Pre-earthquake pairs define local 1.5 × IQR screening bands. The bands have no fixed confidence level.</p></div>
+        <ul class="chart-key map-key">
+          <li><span class="swatch event"></span>Earthquake pair</li>
+          <li><span class="swatch band"></span>Historical screening band</li>
+          <li><span class="swatch proposed"></span>Proposed inspection segment</li>
+        </ul>
+        <article class="evidence-card"><div class="card-heading"><h3>Sentinel-2 optical tracking</h3>
+          <p class="small">25 January–9 February 2023</p></div>
+          <p>Horizontal motion difference between points 500 m apart. The two matching window sizes both exceed their bands at km 0.2. The optical result did not drive the inspection rule. Each band uses 8–10 usable controls.</p>
+          <a href="./figures/optical.png"><img src="./figures/optical.png" width="1927" height="543" loading="lazy" alt="Two optical tracking plots comparing the earthquake line and historical bands for 320 m and 480 m matching windows."></a>
+        </article>
+        <article class="evidence-card"><div class="card-heading"><h3>Sentinel-1 radar offset tracking</h3>
+          <p class="small">Track 14 · 28 January–9 February<br>Track 21 · 29 January–10 February 2023</p></div>
+          <p>Range measures shifts along the radar viewing direction. Azimuth measures shifts along the satellite’s flight direction. Each reading is a signed difference between two image matches 500 m apart. Range incorporates local ERA5 and solid Earth tide corrections. Track 14 has ten control pairs and Track 21 has nine.</p>
+          <a href="./figures/offsets.png"><img src="./figures/offsets.png" width="1927" height="1096" loading="lazy" alt="Four panels showing range and azimuth displacement differences on Tracks 14 and 21, with historical bands and gaps in coverage."></a>
+        </article>
+        <article class="evidence-card"><div class="card-heading"><h3>Sentinel-1 radar brightness change</h3>
+          <p class="small">Same Sentinel-1 event dates · Ten controls</p></div>
+          <p>Median absolute change in radar return over a 500 m railway section. Track 21 VH exceeded its band at 20 of 45 positions, and Track 21 VV at four. Track 14 stayed within its upper bands. Brightness can respond to vegetation, moisture and surface disturbance.</p>
+          <a href="./figures/brightness.png"><img src="./figures/brightness.png" width="1927" height="1096" loading="lazy" alt="Four panels comparing earthquake brightness with historical bands for VV and VH on Tracks 14 and 21."></a>
+        </article>
+        <article class="evidence-card"><div class="card-heading"><h3>Sentinel-1 phase consistency</h3>
+          <p class="small">Same Sentinel-1 event dates · Ten controls per track</p></div>
+          <p>Coherence fell below its historical band at 26 of 45 positions on Track 14 and 44 of 45 on Track 21. This broad decline shows where phase-based displacement is likely unreliable.</p>
+          <a href="./figures/phase.png"><img src="./figures/phase.png" width="1927" height="543" loading="lazy" alt="Coherence on the earthquake pair falls below the historical band on many sampled positions on both tracks."></a>
+        </article>
+      </section>
+      <section id="field" class="block">
+        <div class="section-heading"><h2>The documented Şekeroba crossing</h2>
+          <p>Field comparison · km 2.20 · 37.27050° N, 36.78334° E</p></div>
+        <div class="callout"><h3>Would we inspect it? Yes, within segment B.</h3>
+          <p>Track 21 range, azimuth and VH all exceeded their bands at this position. The same route-wide rule selected it as part of a longer inspection segment.</p>
+        </div>
+        <table><caption>Track 21 at km 2.20</caption><thead><tr><th scope="col">Evidence</th><th scope="col">Event pair</th><th scope="col">Historical band</th></tr></thead>
+          <tbody><tr><th scope="row">Range difference</th><td>−29 cm</td><td>±9.1 cm</td></tr>
+          <tr><th scope="row">Azimuth difference</th><td>+132 cm</td><td>±99 cm</td></tr>
+          <tr><th scope="row">VH brightness change</th><td>2.14 dB</td><td>1.45–1.96 dB</td></tr></tbody>
+        </table>
+        <p>The İTÜ field photograph shows displaced track at the site. Track 14 and both optical window sizes stayed within their bands here, and low coherence reduced the usefulness of phase measurements. Field outcomes for the other proposed reaches remain unknown.</p>
+        <a class="button" href="https://haberler.itu.edu.tr/docs/default-source/default-document-library/2023_itu_subat_2023_deprem_son_raporu.pdf#page=20">View the original field photograph · Figure 1.13</a>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell footer-inner">
+    <div><strong>RailWatch</strong><p>Retrospective inspection example</p></div>
+    <ul><li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz/shakemap">USGS Pazarcık</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us6000jlqa/shakemap">USGS Elbistan</a></li>
+      <li><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></li>
+      <li><a href="https://www.nature.com/articles/s43247-023-01030-x">Radar offset method</a></li></ul>
+  </div></footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
