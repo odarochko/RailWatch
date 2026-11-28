@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailWatch | Thessaly railway screening</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="../report-tabs.css"></head>
+<body><a href="#main" class="skip">Skip to report</a><header class="site-header">
+<div class="shell header-inner"><a class="brand" href="./index.html">Rail<span>Watch</span></a>
+<nav aria-label="Report sections"><a href="./index.html#region">Region</a><a href="./index.html#route">Route</a><a href="./index.html#inspection">Review</a><a href="./index.html#evidence">Evidence</a><a href="./field/index.html">Field comparison</a></nav></div>
+<div class="report-switcher"><nav class="shell" aria-label="Earthquake reports"><a href="../turkiye.html">Türkiye</a><a href="../petrinja/index.html">Croatia</a><a href="./index.html" aria-current="page">Greece</a></nav></div>
+</header><main id="main"><section class="hero"><div class="shell hero-inner"><p class="date">3 March 2021 · Greece</p>
+<h1>Railway screening<br>after the Thessaly earthquake</h1>
+<p class="lede">Satellite screening of the railway exposed to modeled shaking of MMI 6.5 or higher near Larissa.</p>
+<dl class="hero-stats"><div><dt>Railway screened</dt><dd>5.6 km</dd></div><div><dt>Imagery review</dt><dd>1 reach</dd></div><div><dt>Field inspection priorities</dt><dd>0</dd></div></dl></div></section>
+<div class="shell report">
+<section id="region" class="block"><div class="section-heading"><h2>Earthquake shaking and railways</h2><p>March 2021 Thessaly earthquake sequence</p></div>
+<div class="split"><figure class="map"><a href="regional.png"><img src="regional.png" alt="Grey railway lines against modeled shaking and radar displacement contours"></a><figcaption>USGS ShakeMap · Sentinel‑1 LiCSAR · © OpenStreetMap contributors, January 2021 railway snapshot</figcaption></figure>
+<aside class="map-copy"><h3>Screening boundary</h3><p>About 73.5 km of mapped railway lay in MMI 6 or higher. Roughly 5.6 km reached MMI 6.5. No mapped track reached MMI 7 in the modeled footprint. The strongest mapped deformation was west of the railway.</p>
+<p><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000df40/shakemap">USGS mainshock ShakeMap</a></p></aside></div></section>
+<section id="route" class="block"><div class="section-heading"><h2>Where to review imagery</h2><p>Larissa · Reach 1</p></div>
+<div class="split"><figure class="map satellite"><a href="satellite.png"><img src="satellite.png" loading="lazy" alt="Larissa satellite location map with screened railway in white and review reach A in orange"></a><figcaption>Esri World Imagery, acquisition date unspecified · © OpenStreetMap contributors</figcaption></figure>
+<aside class="map-copy"><h3>Read the route map</h3><ul class="map-key"><li><span class="swatch priority"></span>Imagery review A</li><li><span class="swatch assessed"></span>Screened railway</li></ul><p>Orange connects the two flagged sample centers, 100 m apart. Each measurement compares points 500 m apart.</p></aside></div></section>
+<section id="inspection" class="block"><div class="section-heading"><h2>Why this reach</h2><p>Review imagery for uncertain surface change. The satellite measurements do not support an on-site inspection priority.</p></div>
+<div class="callout"><h3>Measurements that warrant a closer look</h3><ul>
+<li><strong>Coherence:</strong> both samples fell to 0.26, below historical lower bands of 0.41 and 0.38.</li>
+<li><strong>320 m VV tracking at 0.60 correlation:</strong> both samples exceeded their bands, with apparent differences of 3.51 m and 2.84 m. The 480 m window did not flag either sample.</li>
+<li><strong>VH brightness:</strong> one sample reached 2.37 dB against an upper historical band of 2.32 dB. VV brightness stayed within its band.</li></ul>
+<p>Phase was unavailable at both samples. The dependence on tracking window and the overlapping measurements limit confidence in the apparent motion.</p></div>
+<div class="segments"><article><span class="segment-id">A</span><h3>Reach 1 · km 0.70–0.80</h3><p>Compare before-and-after imagery and operator records for changes in the track and nearby ground.</p><small><a href="https://www.openstreetmap.org/?mlat=39.621599&amp;mlon=22.410792#map=17/39.621599/22.410792">Open location on OpenStreetMap</a></small></article></div></section>
+<section id="evidence" class="block"><div class="section-heading"><h2>Satellite evidence</h2><p>Sentinel‑1 Track 102 · 25 February to 3 March 2021 · ten six-day pre-earthquake control pairs</p></div>
+<article class="evidence-card"><h3>Phase displacement and coherence</h3><p>38 of 58 positions had usable phase and a historical band. The largest 500 m phase difference was 0.85 mm. Coherence fell below its historical band at 12 positions.</p><a href="phase-coherence.png"><img src="phase-coherence.png" loading="lazy" alt="Phase displacement and coherence profiles compared with historical bands"></a></article>
+<article class="evidence-card"><h3>Radar image tracking</h3><p>Both correlation cutoffs returned 50 of 58 event measurements at each window size. The 0.60 cutoff gave historical bands at more positions. The plot shows how anomalies change with window size and cutoff.</p><a href="tracking.png"><img src="tracking.png" loading="lazy" alt="Radar tracking results for 320 and 480 metre windows at 0.60 and 0.70 correlation"></a></article>
+<article class="evidence-card"><h3>Radar brightness</h3><p>All 58 positions had brightness estimates. VH exceeded its historical band at two positions. VV exceeded it at none.</p><a href="brightness.png"><img src="brightness.png" loading="lazy" alt="VV and VH brightness change compared with historical bands"></a></article>
+<p class="small"><a href="screened-rail.geojson">Screened railway</a> · <a href="summary.csv">Phase and coherence</a> · <a href="radar-summary.csv">Radar summary</a> · <a href="radar-per-pair.csv">Radar event and control pairs</a></p></section>
+<section class="block"><a href="field/index.html">Continue to field comparison →</a></section></div></main></body></html>
