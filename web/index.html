@@ -17,11 +17,13 @@
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="RailWatch, back to top">Rail<span>Watch</span></a>
       <nav aria-label="Sections">
+        <a href="#about">About</a>
         <a href="#footprint">Footprint</a>
         <a href="#inspection">Inspection</a>
         <a href="#field">Field check</a>
         <a href="#method">Method</a>
-        <a href="#experiments">Experiments</a>
+        <a href="#experiments">Evidence</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="#data">Data</a>
         <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -33,9 +35,9 @@
       <div class="shell">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">12th CASSINI Hackathon · Space-enabled crisis response and civil resilience</p>
+            <p class="eyebrow">12th CASSINI Hackathon · Challenge #2 · Space-enabled crisis response and civil resilience</p>
             <h1>After an earthquake, which track gets <em>inspected first?</em></h1>
-            <p class="lede">RailWatch screens railway lines with Copernicus Sentinel-1 radar and Sentinel-2 imagery. It compares every 100 m of track with that position’s own history and proposes where to send inspectors first. Each proposal comes with its evidence and its blind spots.</p>
+            <p class="lede">RailWatch uses Copernicus Sentinel-1 radar and Sentinel-2 imagery to find railway sections where the ground moved in an earthquake. It compares every 100 m of track with that position’s own history and proposes where to send inspectors first, with the evidence and the blind spots shown.</p>
             <p class="hero-actions">
               <a class="button" href="#inspection">Open the inspection briefing <span aria-hidden="true">→</span></a>
               <a class="button is-quiet" href="#about">About the project</a>
@@ -67,19 +69,28 @@
 
     <section class="brief" id="about" aria-labelledby="about-title">
       <div class="shell">
-        <h2 class="visually-hidden" id="about-title">About the project</h2>
+        <div class="about-lead">
+          <div>
+            <p class="eyebrow">The problem</p>
+            <h2 id="about-title">A whole network to inspect, and no way to see it all at once</h2>
+          </div>
+          <div class="about-text">
+            <p>Earthquakes damage railways through ground displacement, embankment instability, landslides, liquefaction and surface fault rupture. Before trains run again, the operator has to inspect long stretches of line to find the sections that need urgent attention. Inspection on foot is slow, costly and sometimes dangerous, and access is hardest where the shaking was strongest.</p>
+            <p class="question">Can satellite measurements of ground movement tell inspectors where to look first?</p>
+          </div>
+        </div>
         <div class="brief-grid">
           <section>
             <h3>What we built</h3>
-            <p>An inspection briefing for railway operators. It maps the shaken network, screens a line position by position, and returns a short list of segments to check on foot, each with the satellite measurements behind it.</p>
+            <p>A decision-support briefing for railway engineers. It maps the shaken network, screens a line position by position, and returns a short list of segments to inspect first, each with the satellite measurements behind it.</p>
           </section>
           <section>
             <h3>How it works</h3>
-            <p>We follow the track geometry from OpenStreetMap and compare ground 500 m apart in Sentinel image pairs that span the earthquake. A reading counts when it leaves the range seen in earlier pairs at that same position.</p>
+            <p>We follow the track geometry from OpenStreetMap and compare ground 500 m apart in Sentinel image pairs that span the earthquake. Large uniform movement is harmless to a track. A difference between neighbouring sections is what we look for.</p>
           </section>
           <section>
-            <h3>Why it matters</h3>
-            <p>In February 2023, fault rupture, rockfall and liquefaction damaged track, bridges and a tunnel across southern Türkiye. Crews cannot walk hundreds of kilometres at once. The Sentinel passes used here came three and four days after the earthquakes, and a single pass covers hundreds of kilometres of line.</p>
+            <h3>Where it stops</h3>
+            <p>RailWatch does not certify track as safe and does not diagnose damage. It supports inspection planning in the days after a disaster, once the satellites have passed, and leaves clearance to field findings and operating procedures.</p>
           </section>
         </div>
       </div>
@@ -252,16 +263,66 @@
         <header class="section-head">
           <p class="eyebrow">04 · Method</p>
           <h2 id="method-title">From satellite passes to an inspection list</h2>
-          <p>Six steps, each reproducible from public Copernicus, USGS and OpenStreetMap data.</p>
+          <p>Public Copernicus, USGS and OpenStreetMap data go in. A short list of segments comes out, with the measurements behind each one.</p>
         </header>
-        <ol class="line">
-          <li><span class="stop">1</span><h3>Shaking footprint</h3><p>USGS ShakeMap outlines where intensity reached MMI VI. Railways inside it are the screening area.</p></li>
-          <li><span class="stop">2</span><h3>Track sampling</h3><p>The OpenStreetMap centreline is sampled every 100 m. Each position compares two points 500 m apart, so a regional shift cancels and a local break remains.</p></li>
-          <li><span class="stop">3</span><h3>Satellite measurements</h3><p>Sentinel-1 offset tracking in range and azimuth, radar brightness, phase coherence, and Sentinel-2 optical tracking.</p></li>
-          <li><span class="stop">4</span><h3>Historical bands</h3><p>Eight to ten pre-earthquake pairs at the same position set a 1.5 × IQR screening band for each measurement.</p></li>
-          <li><span class="stop">5</span><h3>Screening rule</h3><p>Two of three Track 21 measurements outside their bands at three consecutive positions or more.</p></li>
-          <li><span class="stop">6</span><h3>Inspection briefing</h3><p>Segments with limits in kilometres, the evidence for each, and the stretches where the satellites could not measure.</p></li>
-        </ol>
+
+        <div class="inputs">
+          <article>
+            <p class="eyebrow">Radar</p>
+            <h3>Copernicus Sentinel-1</h3>
+            <p>Ground shift from pixel offsets in range and azimuth, change in radar brightness, and phase coherence as a quality check.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Optical</p>
+            <h3>Copernicus Sentinel-2</h3>
+            <p>Horizontal motion from image tracking in the near-infrared band, and the pre-earthquake image the inspector sees.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Seismic</p>
+            <h3>USGS ShakeMap</h3>
+            <p>Estimated shaking intensity for both earthquakes, which sets the footprint to screen.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Track and terrain</p>
+            <h3>OpenStreetMap, Copernicus DEM</h3>
+            <p>Historical railway geometry to sample along, and 30 m elevation for radar processing.</p>
+          </article>
+          <article class="is-output">
+            <p class="eyebrow">Output</p>
+            <h3>Inspection briefing</h3>
+            <p>Segments with limits in kilometres, the evidence for each, and the stretches the satellites could not measure.</p>
+          </article>
+        </div>
+
+        <figure class="timeline">
+          <figcaption>
+            <h3>When the evidence arrives</h3>
+            <p>The Track 21 pass on 10 February completes the three measurements the rule needs, four days after the earthquakes. Processing time comes on top. RailWatch is inspection support after a disaster and gives no warning before one.</p>
+          </figcaption>
+          <ol>
+            <li><time>25 January</time><span>Sentinel-2 image before</span></li>
+            <li><time>28–29 January</time><span>Sentinel-1 passes before, Tracks 14 and 21</span></li>
+            <li class="is-event"><time>6 February 2023</time><span>Pazarcık M7.8 at 01:17 UTC, Elbistan M7.5 at 10:24 UTC</span></li>
+            <li><time>9 February · day 3</time><span>Sentinel-1 Track 14 and Sentinel-2 after</span></li>
+            <li class="is-ready"><time>10 February · day 4</time><span>Sentinel-1 Track 21 after. The rule can run.</span></li>
+          </ol>
+        </figure>
+
+        <div class="steps-head">
+          <h3>Six processing steps</h3>
+          <p>Select a step to try it on the Şekeroba corridor. Every control works on the published measurements.</p>
+        </div>
+        <div class="line" id="pipeline" role="tablist" aria-label="Processing steps">
+          <button type="button" role="tab" class="station" id="step-sampling" aria-controls="step-panel" aria-selected="true"><span class="stop">1</span><span class="station-name">Track sampling</span><span class="station-text">Sample the line every 100 m and compare the ground 500 m apart.</span></button>
+          <button type="button" role="tab" class="station" id="step-tracking" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="stop">2</span><span class="station-name">Offset tracking</span><span class="station-text">Match image patches between passes to measure ground shift.</span></button>
+          <button type="button" role="tab" class="station" id="step-brightness" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="stop">3</span><span class="station-name">Brightness change</span><span class="station-text">Measure how the radar return changed along the track.</span></button>
+          <button type="button" role="tab" class="station" id="step-coherence" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="stop">4</span><span class="station-name">Coherence check</span><span class="station-text">Find where radar phase can still be trusted.</span></button>
+          <button type="button" role="tab" class="station" id="step-bands" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="stop">5</span><span class="station-name">Historical bands</span><span class="station-text">Give every position its own normal range from earlier pairs.</span></button>
+          <button type="button" role="tab" class="station" id="step-rule" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="stop">6</span><span class="station-name">Screening rule</span><span class="station-text">Combine the measurements into inspection segments.</span></button>
+        </div>
+        <div class="impl-panel" id="step-panel" role="tabpanel" tabindex="0" aria-labelledby="step-sampling">
+          <noscript><p>Enable JavaScript to try each step on the corridor data.</p></noscript>
+        </div>
 
         <div class="measures">
           <h3>What each measurement can and cannot say</h3>
@@ -284,10 +345,45 @@
     <section class="block" id="experiments" aria-labelledby="experiments-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">05 · Experiments</p>
+          <p class="eyebrow">05 · Evidence</p>
           <h2 id="experiments-title">What we tested before trusting it</h2>
           <p>The screen is the result of several experiments, including the ones that failed. Each links to its full report.</p>
         </header>
+
+        <div class="hypothesis">
+          <div class="hypothesis-copy">
+            <p class="eyebrow">The hypothesis</p>
+            <h3>Does satellite ground motion rank damaged track better than a shaking map alone?</h3>
+            <p>A railway operator already has seismic information after an earthquake. RailWatch is worth building only if Sentinel measurements add to it.</p>
+            <div class="table-scroll">
+              <table class="versus">
+                <thead><tr><th scope="col">Seismic baseline</th><th scope="col">RailWatch adds</th></tr></thead>
+                <tbody>
+                  <tr><td>Shaking intensity</td><td>Ground shift differences from pixel offsets</td></tr>
+                  <tr><td>Distance to mapped fault rupture</td><td>Radar brightness change along the track</td></tr>
+                  <tr><td>Terrain and slope</td><td>Coherence as a measure of what can be trusted</td></tr>
+                  <tr><td>Railway geometry</td><td>A local history for every position</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figure class="hypothesis-figure">
+            <figcaption>What each one says about the Şekeroba corridor</figcaption>
+            <div id="baseline-strip" class="strip-host"></div>
+            <ul class="key">
+              <li><span class="swatch mmi7"></span>MMI VII</li>
+              <li><span class="swatch mmi8"></span>MMI VIII and above</li>
+              <li><span class="swatch is-outside"></span>Selected by the screen</li>
+              <li><span class="swatch is-plain"></span>Not selected</li>
+            </ul>
+            <p>Mapped shaking is <strong data-baseline="class">MMI VII</strong> at <strong data-baseline="same">41 of 45</strong> positions, the documented crossing and all three proposed segments among them. It says the corridor needs inspecting. It cannot say where on it to start. The screen selects <strong data-baseline="selected">14 of 45</strong>.</p>
+            <ul class="status">
+              <li class="is-done"><strong>Measurable where it matters.</strong> Radar offsets or optical tracking reach documented damage sites where phase does not.</li>
+              <li class="is-done"><strong>Selects the documented site.</strong> The crossing at km 2.20 falls inside segment B.</li>
+              <li><strong>Ranking test still to run.</strong> Precision and recall within an inspection budget need confirmed damage and confirmed clear track. Sites that were visited without a recorded condition cannot count as clear.</li>
+            </ul>
+          </figure>
+        </div>
 
         <div class="findings">
           <article class="finding is-wide">
@@ -372,34 +468,88 @@
             <p class="finding-links"><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/sekeroba_reproducibility_pilot_2026-11-27.md" rel="noopener">Şekeroba pilot</a> · <a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/continuous_rail_phase_screen_2026-11-27.md" rel="noopener">Continuous route screen</a></p>
           </article>
         </div>
+
+        <div class="cases">
+          <h3>Cases studied</h3>
+          <div class="case-grid">
+            <article>
+              <p class="eyebrow">Türkiye · 6 February 2023</p>
+              <h4>Kahramanmaraş, Mw 7.8 and 7.5</h4>
+              <p>The worked example. A 4.4 km corridor screened with five kinds of measurement, a 260.7 km trunk line and the 13,160-position footprint audited for coverage.</p>
+              <p class="finding-links"><a href="#inspection">Inspection briefing</a></p>
+            </article>
+            <article>
+              <p class="eyebrow">New Zealand · 14 November 2016</p>
+              <h4>Kaikōura, Mw 7.8</h4>
+              <p>A second retrospective briefing on 112.5 km of the Main North Line. Five reaches within 100 m of mapped surface rupture total 7.18 km and contain all three documented damage positions. Phase was usable at 1 of 1,120 positions.</p>
+              <p class="finding-links"><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/kaikoura-inspector.md" rel="noopener">Kaikōura briefing</a></p>
+            </article>
+            <article>
+              <p class="eyebrow">Greece · March 2021 · EU</p>
+              <h4>Thessaly, Larissa railway</h4>
+              <p>Where the screen learned its limits. Thirteen quiet windows replayed against the earthquake pairs, and radar compared with GNSS stations to a median difference of 1.5 cm.</p>
+              <p class="finding-links"><a href="https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/larissa_replay_and_validation_2026-11-27.md" rel="noopener">Larissa replay</a></p>
+            </article>
+            <article>
+              <p class="eyebrow">Croatia · 29 December 2020 · EU</p>
+              <h4>Petrinja, Mw 6.4</h4>
+              <p>The next candidate. Field records collected for Sisak station and the Zagreb–Sisak line, with Copernicus emergency mapping available for the event.</p>
+              <p class="finding-links"><a href="./data/catalog/railwatch_damage_catalog.csv" download>Field catalog</a></p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="block is-raised" id="limits" aria-labelledby="limits-title">
+    <section class="block is-raised" id="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">06 · Limits and next steps</p>
-          <h2 id="limits-title">What this does not show yet</h2>
+          <p class="eyebrow">06 · Limits and roadmap</p>
+          <h2 id="roadmap-title">What this does not show yet</h2>
+          <p>A concept supported by established remote-sensing methods and documented damage. Its predictive value is still unproven.</p>
         </header>
         <div class="two-up">
           <div>
             <h3>Limits</h3>
             <ul class="plain">
               <li><strong>Retrospective.</strong> The example was assembled after the event, and the Track 21 matching settings were chosen while diagnosing coverage gaps.</li>
-              <li><strong>One documented site.</strong> Field outcomes for the other proposed reaches, and for neighbouring clear track, are unknown.</li>
+              <li><strong>Thin ground truth.</strong> One documented site lies in the worked corridor. Field outcomes for the other proposed reaches, and for neighbouring clear track, are unknown.</li>
               <li><strong>Bands are not confidence levels.</strong> They describe eight to ten earlier pairs. The replay gives one observed frequency from nine pairs, which is not a calibrated false alarm rate.</li>
-              <li><strong>Ground, not rails.</strong> Offsets describe the image pattern in a window around each point. Track geometry needs direct measurement.</li>
-              <li><strong>Overlap.</strong> Neighbouring 500 m comparisons share ground, and the three measurements share images.</li>
+              <li><strong>Ground, not rails.</strong> Offsets describe the image pattern in a window around each point. Small or local track defects are below what the radar resolves.</li>
+              <li><strong>Days, not minutes.</strong> The satellites pass after the earthquake, and not every pass yields a usable measurement.</li>
             </ul>
           </div>
           <div>
             <h3>Next steps</h3>
             <ol class="steps">
               <li><h4>Fix the recipe</h4><p>Freeze the processing settings and the rule before looking at another corridor.</p></li>
-              <li><h4>Test on inspected track</h4><p>Run it where damaged and clear stretches are both documented. The field catalog is the starting point.</p></li>
+              <li><h4>Test against the seismic baseline</h4><p>Rank segments both ways and compare precision and recall within an inspection budget, on track with documented damage and documented clear stretches.</p></li>
+              <li><h4>Add an EU corridor</h4><p>Petrinja 2020, Thessaly 2021 and the Central Apennines 2016 all have Sentinel-1 coverage. Railway ground truth for them still has to be verified.</p></li>
               <li><h4>Run it as passes arrive</h4><p>Start from a ShakeMap, fetch the Sentinel pairs and publish a briefing for each new pass.</p></li>
               <li><h4>Work with an operator</h4><p>Match segments to line chainage and to the operator’s own inspection and clearance procedures.</p></li>
             </ol>
+          </div>
+        </div>
+
+        <div class="fit">
+          <div>
+            <p class="eyebrow">CASSINI Challenge #2</p>
+            <h3>Space-enabled crisis response and civil resilience</h3>
+            <ul class="plain">
+              <li><strong>Critical civil infrastructure.</strong> Railways carry relief in and people out, and their reopening sets the pace of recovery.</li>
+              <li><strong>Post-disaster assessment.</strong> A first view of the whole line before crews can reach it.</li>
+              <li><strong>Scarce inspection crews.</strong> A short list lets them start where the ground moved most.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="eyebrow">European space data in the pipeline</p>
+            <dl class="assets">
+              <div><dt>Sentinel-1</dt><dd>Pixel offsets, radar brightness and coherence. The core measurement.</dd></div>
+              <div><dt>Sentinel-2</dt><dd>Optical tracking and the inspector’s map image.</dd></div>
+              <div><dt>Copernicus DEM</dt><dd>GLO-30 elevation for radar alignment and geocoding.</dd></div>
+              <div><dt>ERA5</dt><dd>Copernicus Climate Change Service reanalysis for the atmospheric range correction.</dd></div>
+              <div><dt>Copernicus EMS</dt><dd>Rapid mapping damage layers, EMSR648 and EMSR491, as a source of field labels.</dd></div>
+            </dl>
           </div>
         </div>
       </div>
@@ -450,6 +600,7 @@
             </ul>
           </div>
         </div>
+        <p class="stack"><strong>Stack.</strong> Python 3.11 with NumPy, Rasterio, GeoPandas, Shapely and SciPy. ISCE2 for Sentinel-1 alignment and dense pixel offsets, pysolid for solid Earth tides. Two reusable modules, <code>railwatch.coverage</code> and <code>railwatch.replay</code>, run the coverage audit and the historical replay on any corridor from a JSON configuration. This page is plain JavaScript with Leaflet, built by Vite.</p>
         <p class="small">Contains modified Copernicus Sentinel data 2023.</p>
       </div>
     </section>

@@ -73,7 +73,7 @@ export function formatBand(panel, point) {
 }
 
 /** Shared x-scale. Half a step of air at both ends keeps end cells whole. */
-function xScale(width, lengthM) {
+export function xScale(width, lengthM) {
   const inner = Math.max(40, width - MARGIN.left - MARGIN.right);
   const span = lengthM + STEP_M;
   const scale = (metres) => MARGIN.left + ((metres + STEP_M / 2) / span) * inner;
@@ -98,7 +98,7 @@ function niceTicks(min, max, count = 3) {
   return ticks;
 }
 
-function domainFor(panel) {
+export function domainFor(panel) {
   const values = panel.points.flatMap((p) => [p.event, p.lower, p.upper]).filter((v) => v !== null);
   const scale = panel.metric === 'offset' ? 100 : 1;
   const low = Math.min(...values) * scale;
@@ -152,7 +152,9 @@ function trackInteraction(target, { scale, lengthM, cursor, pin }) {
  * One evidence panel: the earthquake pair as a line, the historical band as
  * an area, and positions outside the band as dots.
  */
-export function panelChart(host, panel, { segments, lengthM, cursor, pin, selected, height = 128 }) {
+export function panelChart(host, panel, {
+  segments, lengthM, cursor, pin, selected, height = 128, domain: fixedDomain, cutoff = null, summary: fixedSummary,
+}) {
   host.classList.add('chart');
   const head = el('div', 'chart-head');
   const title = el('h4', 'chart-title', panel.title);
@@ -164,9 +166,9 @@ export function panelChart(host, panel, { segments, lengthM, cursor, pin, select
   const points = panel.points;
   const measured = points.filter((p) => p.event !== null);
   const outside = points.filter((p) => p.flagged).length;
-  const summary = `${outside} of ${measured.length} measured positions outside band`
-    + (measured.length < points.length ? ` · ${points.length - measured.length} gaps` : '');
-  const domain = domainFor(panel);
+  const summary = fixedSummary ?? (`${outside} of ${measured.length} measured positions outside band`
+    + (measured.length < points.length ? ` · ${points.length - measured.length} gaps` : ''));
+  const domain = fixedDomain ?? domainFor(panel);
   const top = 8;
   const bottom = 20;
   let width = 0;
@@ -231,6 +233,13 @@ export function panelChart(host, panel, { segments, lengthM, cursor, pin, select
       root.append(svgEl('circle', { class: 'chart-flag', cx: scale(point.chainage_m), cy: y(point.event), r: 3.5 }));
     }
 
+    if (cutoff !== null) {
+      const cy = y(cutoff);
+      root.append(svgEl('line', { class: 'chart-cutoff', x1: MARGIN.left, x2: width - MARGIN.right, y1: cy, y2: cy }));
+      root.append(svgEl('text', { class: 'chart-cutoff-label', x: width - MARGIN.right, y: cy - 5, 'text-anchor': 'end' },
+        `cutoff ${cutoff.toFixed(2)}`));
+    }
+
     for (let kmTick = 0; kmTick * 1000 <= lengthM; kmTick += 1) {
       root.append(svgEl('text', {
         class: 'chart-tick', x: scale(kmTick * 1000), y: height - 5, 'text-anchor': 'middle',
@@ -284,8 +293,11 @@ export function panelChart(host, panel, { segments, lengthM, cursor, pin, select
   return () => { observer.disconnect(); unsubscribe.forEach((off) => off()); };
 }
 
-/** Positions where the screening rule holds, from the three driving panels. */
-export function screenPositions(drivers) {
+/**
+ * Positions where the screening rule holds: at least `votes` of the driving
+ * panels outside their band, at `run` consecutive positions or more.
+ */
+export function screenPositions(drivers, { votes = 2, run = 3 } = {}) {
   const count = drivers[0].points.length;
   const rows = Array.from({ length: count }, (_, i) => {
     const flags = drivers.map((panel) => Boolean(panel.points[i].flagged));
@@ -293,13 +305,37 @@ export function screenPositions(drivers) {
   });
   let start = 0;
   while (start < count) {
-    if (rows[start].hits < 2) { start += 1; continue; }
+    if (rows[start].hits < votes) { start += 1; continue; }
     let end = start;
-    while (end < count && rows[end].hits >= 2) end += 1;
-    if (end - start >= 3) for (let i = start; i < end; i += 1) rows[i].selected = true;
+    while (end < count && rows[end].hits >= votes) end += 1;
+    if (end - start >= run) for (let i = start; i < end; i += 1) rows[i].selected = true;
     start = end;
   }
   return rows;
+}
+
+/** Selected runs as lettered segments, extended half a step past each end. */
+export function segmentsFromRows(rows, lengthM) {
+  const segments = [];
+  let first = null;
+  rows.forEach((row, i) => {
+    if (row.selected && first === null) first = i;
+    const closes = first !== null && (!row.selected || i === rows.length - 1);
+    if (!closes) return;
+    const last = row.selected ? i : i - 1;
+    const positions = last - first + 1;
+    segments.push({
+      properties: {
+        id: String.fromCharCode(65 + segments.length),
+        start_m: Math.max(0, rows[first].chainage_m - STEP_M / 2),
+        end_m: Math.min(lengthM, rows[last].chainage_m + STEP_M / 2),
+        length_m: positions * STEP_M,
+        positions,
+      },
+    });
+    first = null;
+  });
+  return segments;
 }
 
 /**
@@ -307,10 +343,12 @@ export function screenPositions(drivers) {
  * measurement, the rule row, and the rail with proposed segments on it.
  */
 export function ruleStrip(host, {
-  drivers, labels, segments, lengthM, cursor, pin, selected, crossing = null, interactive = true,
+  drivers, labels, segments: givenSegments, lengthM, cursor, pin, selected, crossing = null, interactive = true,
+  rule = { votes: 2, run: 3 },
 }) {
   host.classList.add('strip');
-  const rows = screenPositions(drivers);
+  const rows = screenPositions(drivers, rule);
+  const segments = givenSegments ?? segmentsFromRows(rows, lengthM);
   const cell = 15;
   const gap = 5;
   const top = 6;
@@ -346,9 +384,9 @@ export function ruleStrip(host, {
       }
     });
 
-    root.append(svgEl('text', { class: 'strip-label is-rule', x: MARGIN.left - 10, y: ruleTop + cell - 4, 'text-anchor': 'end' }, '2 of 3'));
+    root.append(svgEl('text', { class: 'strip-label is-rule', x: MARGIN.left - 10, y: ruleTop + cell - 4, 'text-anchor': 'end' }, `${rule.votes} of ${drivers.length}`));
     for (const row of rows) {
-      if (row.hits < 2) {
+      if (row.hits < rule.votes) {
         root.append(svgEl('circle', { class: 'strip-idle', cx: scale(row.chainage_m), cy: ruleTop + cell / 2, r: 1.2 }));
         continue;
       }
@@ -416,5 +454,5 @@ export function ruleStrip(host, {
   observer.observe(host);
   if (interactive) trackInteraction(root, { scale: () => scale, lengthM, cursor, pin });
 
-  return { rows, destroy: () => { observer.disconnect(); unsubscribe.forEach((off) => off()); } };
+  return { rows, segments, destroy: () => { observer.disconnect(); unsubscribe.forEach((off) => off()); } };
 }

@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import {
-  createStore, el, formatBand, formatKm, formatValue, panelChart, ruleStrip, screenPositions,
+  createStore, el, formatBand, formatKm, formatValue, panelChart, ruleStrip,
 } from './charts.js';
 import { baseTiles, calmMap, labelTiles, quietScrollZoom } from './map-kit.js';
 
@@ -316,5 +316,5 @@ export function initInspector(report) {
   });
   evidenceTabs(document.querySelector('#evidence'), panelsByTitle, shared);
   fieldComparison(report, { drivers, panels: panelsByTitle, lengthM, segments: report.segments });
-  return { rows: screenPositions(drivers) };
+  return { panels: panelsByTitle, drivers, labels: DRIVER_LABELS, lengthM };
 }
