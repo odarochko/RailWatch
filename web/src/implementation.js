@@ -357,7 +357,7 @@ const STEPS = [
     title: 'Compare the ground 500 m apart',
     text: 'The railway centreline is sampled every 100 m. At each position we subtract the measurement 250 m behind from the one 250 m ahead. A shift shared by the whole area cancels out, and a break between the two ends remains. Uniform movement rarely harms a track. Differential movement does.',
     note: 'Neighbouring comparisons overlap, so adjacent positions are not independent readings.',
-    link: ['#inspection', 'See the 45 positions in the briefing'],
+    link: ['./turkiye.html#inspection', 'See the 45 positions in the Türkiye briefing'],
     mount: mountSampling,
   },
   {
@@ -402,7 +402,7 @@ const STEPS = [
     title: 'Turn three measurements into inspection segments',
     text: 'No single measurement is trusted alone. A position is selected when enough of the three leave their bands, and a segment is kept when enough neighbouring positions agree. Change both settings to see the proposal grow or shrink.',
     note: 'The briefing uses two of three at three positions. Replayed on nine quiet pairs, that setting produced one segment.',
-    link: ['#field', 'Compare with the documented crossing'],
+    link: ['./turkiye.html#field', 'Compare with the documented crossing'],
     mount: mountRule,
   },
 ];

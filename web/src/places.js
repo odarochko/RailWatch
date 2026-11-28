@@ -4,31 +4,55 @@ import { baseTiles, calmMap, labelTiles, quietScrollZoom, whenNear } from './map
 
 const MONITOR = 'https://tey-33.github.io/railwatch/';
 
-/** Earthquake briefings published on this site. */
-const BRIEFINGS = [
+const REPORTS = 'https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/research/';
+
+/**
+ * Earthquakes RailWatch has been run on. Two are briefings on this site with
+ * a pin of their own. `pin` borrows the monitor's pin for a place it shares.
+ */
+const EXAMPLES = [
   {
     id: 'tr-sekeroba',
     country: 'Türkiye',
-    date: '6 February 2023',
-    title: 'Şekeroba corridor',
-    event: 'Pazarcık Mw 7.8 and Elbistan Mw 7.5',
+    when: '6 February 2023 · Interactive briefing',
+    event: 'Şekeroba corridor. Pazarcık Mw 7.8 and Elbistan Mw 7.5 earthquakes.',
     latLng: [37.2705, 36.7833],
     facts: ['4.4 km screened', '3 stretches proposed'],
+    verdict: ['is-hit', 'Field check · found'],
     outcome: 'The documented track damage lies inside segment B.',
-    hit: true,
-    href: '#footprint',
+    href: './turkiye.html',
   },
   {
     id: 'hr-sisak',
     country: 'Croatia',
-    date: '29 December 2020',
-    title: 'Sisak railway',
-    event: 'Petrinja Mw 6.4',
+    when: '29 December 2020 · Interactive briefing',
+    event: 'Sisak railway. Petrinja Mw 6.4 earthquake.',
     latLng: [45.4835, 16.379],
     facts: ['13.7 km screened', '1 stretch proposed'],
+    verdict: ['is-miss', 'Field check · missed'],
     outcome: 'The documented bridge damage, 1\u00a0km away, was not flagged.',
-    hit: false,
     href: './croatia.html',
+  },
+  {
+    id: 'nz-kaikoura',
+    country: 'New Zealand',
+    when: '14 November 2016 · Research report',
+    event: 'Main North Line. Kaikōura Mw 7.8 earthquake.',
+    facts: ['112.5 km of line', '5 reaches, 7.18 km'],
+    verdict: ['is-study', 'What it showed'],
+    outcome: 'Radar phase was readable at 1 of 1,120 positions. Reaches beside the mapped fault rupture held all three documented damage sites.',
+    href: `${REPORTS}kaikoura-inspector.md`,
+  },
+  {
+    id: 'gr-larissa',
+    country: 'Greece',
+    when: 'March 2021 · Research report',
+    event: 'Larissa railway. Thessaly earthquake sequence.',
+    pin: 'gr-thessaly-larissa',
+    facts: ['13 quiet periods replayed', 'Checked against GNSS'],
+    verdict: ['is-study', 'What it showed'],
+    outcome: 'Ordinary weeks flagged as much track as the earthquakes did. Every position now gets its own history.',
+    href: `${REPORTS}larissa_replay_and_validation_2026-11-27.md`,
   },
 ];
 
@@ -69,19 +93,22 @@ async function loadMonitored() {
   }
 }
 
-function briefingCard(place) {
-  const card = el('a', 'place-card is-briefing');
+function exampleCard(place) {
+  const external = place.href.startsWith('http');
+  const card = el('a', `place-card is-example${place.latLng ? '' : ' is-study'}`);
   card.href = place.href;
+  if (external) card.rel = 'noopener';
   card.dataset.place = place.id;
   card.append(
-    el('span', 'place-when', `${place.country} · ${place.date}`),
-    el('strong', 'place-title', place.title),
+    el('span', 'place-when', place.when),
+    el('strong', 'place-title', place.country),
     el('span', 'place-event', place.event),
   );
   const facts = el('span', 'place-facts');
   place.facts.forEach((fact) => facts.append(el('span', '', fact)));
-  card.append(facts, el('span', `place-outcome ${place.hit ? 'is-hit' : 'is-miss'}`, place.outcome),
-    el('span', 'place-go', 'Open the briefing →'));
+  const outcome = el('span', 'place-outcome');
+  outcome.append(el('b', `place-verdict ${place.verdict[0]}`, place.verdict[1]), place.outcome);
+  card.append(facts, outcome, el('span', 'place-go', external ? 'Read the report ↗' : 'Open the briefing →'));
   return card;
 }
 
@@ -96,11 +123,10 @@ function monitorRow(site) {
   return row;
 }
 
-export async function initPlaces(section = document.querySelector('#places')) {
+export async function initPlaces(section = document.querySelector('#examples')) {
   if (!section) return;
-  const briefingHost = section.querySelector('#place-briefings');
   const monitorHost = section.querySelector('#place-monitor');
-  briefingHost.replaceChildren(...BRIEFINGS.map(briefingCard));
+  section.querySelector('#example-list').replaceChildren(...EXAMPLES.map(exampleCard));
 
   const { sites, live } = await loadMonitored();
   monitorHost.replaceChildren(...sites.map(monitorRow));
@@ -109,7 +135,9 @@ export async function initPlaces(section = document.querySelector('#places')) {
     : 'The monitor’s list could not be read just now. These are the railways it carried on 28 November 2026.';
 
   const cards = new Map([...section.querySelectorAll('[data-place]')].map((card) => [card.dataset.place, card]));
-  const lift = (id, on) => cards.get(id)?.classList.toggle('is-active', on);
+  // A pin lifts its own card and any example that shares the place.
+  const lift = (id, on) => [id, ...EXAMPLES.filter((place) => place.pin === id).map((place) => place.id)]
+    .forEach((key) => cards.get(key)?.classList.toggle('is-active', on));
 
   whenNear(section, () => {
     const map = L.map(section.querySelector('#places-map'), { ...calmMap, zoomSnap: 0.25, minZoom: 3, maxZoom: 9 });
@@ -132,12 +160,16 @@ export async function initPlaces(section = document.querySelector('#places')) {
         if (external) window.open(href, '_blank', 'noopener');
         else window.location.assign(href);
       });
-      const card = cards.get(id);
-      card?.addEventListener('mouseenter', () => marker.getElement()?.classList.add('is-active'));
-      card?.addEventListener('mouseleave', () => marker.getElement()?.classList.remove('is-active'));
+      // A card lights its own pin, and an example without one lights the pin it shares.
+      const lit = [cards.get(id), ...EXAMPLES.filter((place) => place.pin === id).map((place) => cards.get(place.id))];
+      lit.forEach((card) => {
+        card?.addEventListener('mouseenter', () => marker.getElement()?.classList.add('is-active'));
+        card?.addEventListener('mouseleave', () => marker.getElement()?.classList.remove('is-active'));
+      });
     };
     sites.forEach((site) => pin([site.center[1], site.center[0]], site.id, 'is-monitor', site.name, `${MONITOR}#site=${site.id}`, true));
-    BRIEFINGS.forEach((place) => pin(place.latLng, place.id, 'is-briefing', `${place.country} · ${place.title}`, place.href, false));
+    EXAMPLES.filter((place) => place.latLng)
+      .forEach((place) => pin(place.latLng, place.id, 'is-briefing', `${place.country} · example briefing`, place.href, false));
     map.fitBounds(L.latLngBounds(points).pad(0.22));
   });
 }

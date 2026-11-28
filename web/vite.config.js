@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        turkiye: resolve(import.meta.dirname, 'turkiye.html'),
         croatia: resolve(import.meta.dirname, 'croatia.html'),
       },
     },

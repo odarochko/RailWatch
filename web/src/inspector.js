@@ -230,7 +230,7 @@ export function evidenceTabs(host, panelsByTitle, shared, tabs = TABS) {
   show(tabs[0]);
 }
 
-function fieldComparison(report, { drivers, panels, lengthM, segments }) {
+function fieldComparison(report, { drivers, lengthM, segments }) {
   const section = document.querySelector('#field');
   let started = false;
   const start = async () => {
@@ -257,14 +257,6 @@ function fieldComparison(report, { drivers, panels, lengthM, segments }) {
       return tr;
     });
     section.querySelector('#field-table tbody').replaceChildren(...rows);
-
-    // The same position restated in the experiments section.
-    document.querySelectorAll('[data-crossing-panel]').forEach((node) => {
-      const panel = panels.get(node.dataset.crossingPanel);
-      const point = panel?.points[index];
-      if (!point) return;
-      node.replaceChildren(el('strong', '', formatValue(panel, point.event)), `band ${formatBand(panel, point)}`);
-    });
 
     const { manifest, localRoute } = report;
     const map = L.map(section.querySelector('#field-map'), { ...calmMap, zoomSnap: 0.25, minZoom: 12, maxZoom: 16 });
@@ -293,10 +285,32 @@ function fieldComparison(report, { drivers, panels, lengthM, segments }) {
   observer.observe(section);
 }
 
-export function initInspector(report) {
-  const panelsByTitle = new Map(report.evidence.panels.map((panel) => [panel.title, panel]));
-  const drivers = DRIVERS.map((title) => panelsByTitle.get(title));
+/** The corridor's evidence shaped for the charts. Needs no page elements. */
+export function corridorContext(report) {
+  const panels = new Map(report.evidence.panels.map((panel) => [panel.title, panel]));
+  const drivers = DRIVERS.map((title) => panels.get(title));
   const lengthM = Math.max(...drivers[0].points.map((p) => p.chainage_m));
+  return { panels, drivers, labels: DRIVER_LABELS, lengthM };
+}
+
+/** Restate the documented crossing's readings wherever the overview quotes them. */
+export async function initCrossingFacts(report, { panels, drivers }) {
+  const nodes = document.querySelectorAll('[data-crossing-panel]');
+  if (!nodes.length) return;
+  const field = await report.loadFieldComparison();
+  const at = field.features[0].properties.chainage_m;
+  const index = drivers[0].points.findIndex((p) => p.chainage_m === at);
+  nodes.forEach((node) => {
+    const panel = panels.get(node.dataset.crossingPanel);
+    const point = panel?.points[index];
+    if (!point) return;
+    node.replaceChildren(el('strong', '', formatValue(panel, point.event)), `band ${formatBand(panel, point)}`);
+  });
+}
+
+export function initInspector(report) {
+  const context = corridorContext(report);
+  const { panels: panelsByTitle, drivers, lengthM } = context;
   const stores = { cursor: createStore(null), pin: createStore(null), selected: createStore(null) };
   const shared = { segments: report.segments.features, lengthM, ...stores };
 
@@ -315,6 +329,6 @@ export function initInspector(report) {
     drivers, rows: strip.rows, segments: report.segments, cursor: stores.cursor,
   });
   evidenceTabs(document.querySelector('#evidence'), panelsByTitle, shared);
-  fieldComparison(report, { drivers, panels: panelsByTitle, lengthM, segments: report.segments });
-  return { panels: panelsByTitle, drivers, labels: DRIVER_LABELS, lengthM };
+  fieldComparison(report, { drivers, lengthM, segments: report.segments });
+  return context;
 }
