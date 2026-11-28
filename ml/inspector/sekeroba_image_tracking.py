@@ -14,7 +14,7 @@ from shapely.geometry import LineString, Point
 from fetch_sekeroba_pilot import CENTER, CRS, RAW
 from railwatch.raster_stack import grid_issues
 
-from case_paths import OUT, ROOT
+from case_paths import OUT, ROOT, source_manifest
 TR = ROOT / "data/raw/turkiye_2023"
 S2 = (
     ("event", "2023-01-25", "2023-02-09"),
@@ -36,7 +36,7 @@ MAX_CLOSURE_PX = 0.35
 
 
 def railway():
-    source = gpd.read_file(TR / "geometry/prior_corridor.geojson").to_crs(CRS)
+    source = gpd.read_file(source_manifest(TR / "geometry", "prior_corridor.geojson")).to_crs(CRS)
     track = source.loc[source.site.eq("sekeroba") & source.role.eq("rail_centerline"), "geometry"].item()
     if track.coords[0][1] > track.coords[-1][1]:
         track = LineString(list(track.coords)[::-1])

@@ -17,5 +17,10 @@ dependencies = [
     "pysolid>=0.3.4,<0.4",
 ]
 
+[project.optional-dependencies]
+regional = [
+    "osmium>=4.3,<5",
+]
+
 [tool.uv]
 package = false

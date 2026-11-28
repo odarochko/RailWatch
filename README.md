@@ -30,3 +30,5 @@ npm ci
 ```
 
 Run `npm run dev` to preview the static inspector report and `npm run build` to build it into `web/dist/`. The example data is in `web/public/data/sekeroba/`. The Pages workflow in `.github/workflows/pages.yml` publishes builds from `main` when the repository uses GitHub Actions as its Pages source. See [the app handoff](docs/inspector-app-handoff.md) for the dataset contract.
+
+See [Reproduce the inspector report](docs/reproduce-inspector-report.md) for the analysis commands and asset export.

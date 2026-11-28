@@ -32,11 +32,4 @@ attribution and licence link. Use the site’s own deployment workflow when the 
 
 ## Rebuild the pack
 
-Run the exporter with the research checkout’s existing geospatial Python environment.
-It reads the verified report inputs and assets from that checkout. The pack contains
-no tokens, raw satellite scenes or processing caches.
-
-```sh
-../RailWatch/.venv/bin/python ml/export_inspector_report.py \
-  --source ../RailWatch --out ../RailWatch/output/railwatch-sekeroba-pages-data.zip
-```
+Follow the [reproduction guide](reproduce-inspector-report.md) to regenerate measurements, figures and the data ZIP.

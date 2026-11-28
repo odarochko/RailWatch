@@ -2,21 +2,26 @@
 import argparse
 import io
 import json
+import os
 from pathlib import Path
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
 def export(source, out):
-    sys.path.insert(0, str(source / "scripts"))
-    import build_sekeroba_inspector_brief as report
+    os.environ["RAILWATCH_CASE_ROOT"] = str(source)
+    os.environ.setdefault("MPLBACKEND", "Agg")
+    ml = Path(__file__).resolve().parent
+    sys.path[:0] = [str(ml / "inspector"), str(ml / "src")]
+    import report_figures as report
     import numpy as np
     import pandas as pd
     import rasterio
     from rasterio.features import shapes
     from rasterio.transform import from_bounds
     from shapely.geometry import LineString, box, mapping, shape
-    from shapely.ops import substring, transform
+    from shapely import transform
+    from shapely.ops import substring
     from PIL import Image
     from pyproj import Transformer
     from rasterio.warp import Resampling, calculate_default_transform, reproject
@@ -25,7 +30,7 @@ def export(source, out):
     to_geo = report.TO_LL.transform
 
     def feature(geom, **props):
-        geom = transform(to_geo, geom)
+        geom = transform(geom, to_geo, interleaved=False)
         return {"type": "Feature", "geometry": mapping(geom), "properties": props}
 
     def collection(features):
@@ -136,6 +141,7 @@ def export(source, out):
                  "segments":"segments.geojson","samples":"samples.geojson","evidence":"evidence.json",
                  "field_comparison":"field-comparison.geojson","regional_preview":"regional-preview.png"},
     }
+    report.figures()
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", ZIP_DEFLATED) as archive:
         def put(name, obj):
@@ -149,12 +155,15 @@ def export(source, out):
         put("evidence.json", {"panels":panels})
         put("field-comparison.geojson", collection([comparison]))
         archive.writestr("data/sekeroba/satellite.webp",sat_png.getvalue())
-        archive.write(report.WORK/"regional.png","data/sekeroba/regional-preview.png")
+        archive.write(report.FIGURE_DIR / "regional.png", "data/sekeroba/regional-preview.png")
+        for name in ("satellite", "optical", "offsets", "brightness", "phase"):
+            archive.write(report.FIGURE_DIR / f"{name}.png", f"figures/{name}.png")
 
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--source", type=Path, required=True, help="RailWatch research checkout")
+    args.add_argument("--source", type=Path, default=Path(__file__).resolve().parent,
+                      help="case input root (default: ml/)")
     args.add_argument("--out", type=Path, required=True)
     options = args.parse_args()
     export(options.source.resolve(), options.out.resolve())
