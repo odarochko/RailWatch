@@ -1,13 +1,17 @@
 import L from 'leaflet';
 
-// Esri's Dark Gray Canvas needs no API key. The style sheet tints it to the page palette.
+// Esri's Gray Canvas maps need no API key. The style sheet tints them to the page palette.
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
 const ESRI_CREDIT = 'Basemap <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
 
-/** Dark basemap without labels. */
-export function baseTiles() {
-  return L.tileLayer(`${ESRI}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
-    maxNativeZoom: 16, maxZoom: 18, className: 'base-tiles', attribution: ESRI_CREDIT,
+/** A map asked for `paper` is light, unless the whole page is on its dark surface. */
+const shade = (paper) => (paper && document.documentElement.dataset.theme !== 'dark' ? 'Light' : 'Dark');
+
+/** Basemap without labels: dark under white map lines, or light with `paper` for a map that only carries pins. */
+export function baseTiles({ paper = false } = {}) {
+  const tone = shade(paper);
+  return L.tileLayer(`${ESRI}/World_${tone}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+    maxNativeZoom: 16, maxZoom: 18, className: tone === 'Light' ? 'paper-tiles' : 'base-tiles', attribution: ESRI_CREDIT,
   });
 }
 
@@ -20,11 +24,11 @@ export function satelliteTiles() {
 }
 
 /** Place names and boundaries, drawn in `pane` above the data they label. */
-export function labelTiles(map, zIndex) {
+export function labelTiles(map, zIndex, { paper = false } = {}) {
   const pane = map.createPane('labels');
   pane.style.zIndex = zIndex;
   pane.style.pointerEvents = 'none';
-  return L.tileLayer(`${ESRI}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+  return L.tileLayer(`${ESRI}/World_${shade(paper)}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
     maxNativeZoom: 16, maxZoom: 18, pane: 'labels', className: 'label-tiles',
   });
 }

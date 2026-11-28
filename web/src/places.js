@@ -142,8 +142,9 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
   const map = L.map(host, { ...calmMap, zoomSnap: 0.25, minZoom: 3, maxZoom: 17 });
   quietScrollZoom(map);
   map.attributionControl.setPrefix(false);
-  const base = baseTiles().addTo(map);
-  const labels = labelTiles(map, 420).addTo(map);
+  // The overview only carries pins, so it sits on the light basemap. A chosen example switches to the satellite picture.
+  const base = baseTiles({ paper: true }).addTo(map);
+  const labels = labelTiles(map, 420, { paper: true }).addTo(map);
   const satellite = satelliteTiles();
   const pins = new Map();
   const overview = L.latLngBounds(EXAMPLES.map((example) => example.latLng));
