@@ -1,0 +1,255 @@
+{
+  "spacing_m": 100,
+  "events": [
+    "2023-01-25_2023-02-09",
+    "2023-01-28_2023-02-09",
+    "2023-01-29_2023-02-10"
+  ],
+  "inputs": [
+    {
+      "kind": "csv",
+      "position": "center_m",
+      "origin_m": 2200,
+      "file": "optical_iqr_control_measurements.csv",
+      "pair": [
+        "start",
+        "end"
+      ],
+      "value": "difference_m",
+      "series": [
+        {
+          "id": "Optical 320 m",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "chip_m": 320
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Optical 480 m",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "chip_m": 480
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "csv",
+      "position": "center_m",
+      "origin_m": 2200,
+      "file": "radar_14_21_era5_set_measurements.csv",
+      "pair": "dates",
+      "value": "difference_m",
+      "series": [
+        {
+          "id": "Track 14 range",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 14,
+            "direction": "range",
+            "pair": [
+              "event",
+              "control"
+            ]
+          },
+          "min_controls": 8,
+          "absolute": true,
+          "tolerance": 1e-06,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 14 azimuth",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 14,
+            "direction": "azimuth",
+            "pair": [
+              "event",
+              "control"
+            ]
+          },
+          "min_controls": 8,
+          "absolute": true,
+          "tolerance": 1e-06,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 21 range",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 21,
+            "direction": "range",
+            "pair": [
+              "event",
+              "control"
+            ]
+          },
+          "min_controls": 8,
+          "absolute": true,
+          "tolerance": 1e-06,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 21 azimuth",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 21,
+            "direction": "azimuth",
+            "pair": [
+              "event",
+              "control"
+            ]
+          },
+          "min_controls": 8,
+          "absolute": true,
+          "tolerance": 1e-06,
+          "footprint_m": [
+            250,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "csv",
+      "position": "center_m",
+      "origin_m": 2200,
+      "file": "radar_brightness_control_measurements.csv",
+      "pair": "dates",
+      "series": [
+        {
+          "id": "Track 14 VV",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 14,
+            "metric": "VV"
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 14 VH",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 14,
+            "metric": "VH"
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 21 VV",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 21,
+            "metric": "VV"
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        },
+        {
+          "id": "Track 21 VH",
+          "rule": "iqr",
+          "side": "upper",
+          "where": {
+            "track": 21,
+            "metric": "VH"
+          },
+          "min_controls": 8,
+          "footprint_m": [
+            250,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "csv",
+      "position": "center_m",
+      "origin_m": 2200,
+      "file": "radar_coherence_control_measurements.csv",
+      "pair": "dates",
+      "series": [
+        {
+          "id": "Track 14 coherence",
+          "rule": "iqr",
+          "side": "lower",
+          "where": {
+            "track": 14
+          },
+          "min_controls": 8,
+          "limit_min": 0
+        },
+        {
+          "id": "Track 21 coherence",
+          "rule": "iqr",
+          "side": "lower",
+          "where": {
+            "track": 21
+          },
+          "min_controls": 8,
+          "limit_min": 0
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "leave_one_out",
+      "mode": "leave_one_out"
+    }
+  ],
+  "joint_rules": [
+    {
+      "id": "Track 21 inspection rule",
+      "members": [
+        "Track 21 range",
+        "Track 21 azimuth",
+        "Track 21 VH"
+      ],
+      "min_flags": 2,
+      "min_consecutive": 3,
+      "footprint_m": [
+        50,
+        50
+      ]
+    }
+  ]
+}

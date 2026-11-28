@@ -132,6 +132,7 @@ def main():
     curves = summarize(corrected)
     pd.concat(rows).to_csv(OUT / f"radar_14_21_{label}_adjustments.csv", index=False)
     curves.to_csv(OUT / f"radar_14_21_{label}_controls.csv", index=False)
+    corrected.to_csv(OUT / f"radar_14_21_{label}_measurements.csv", index=False)
     subtitle = "Range corrected for ERA5 and solid Earth tides" if args.era5 else "Range corrected for solid Earth tides"
     plot(curves, filename=f"radar_14_21_{label}_controls.png", track21_edge=True, subtitle=subtitle)
     print(curves[curves.center_m.eq(0)].to_string(index=False))
