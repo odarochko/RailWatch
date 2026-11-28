@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="After an earthquake or flood, which track do you check first? RailWatch looks at the whole railway from space and gives inspection crews a short list of where to start.">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071a1f'/%3E%3Cpath d='M4 13h24M4 19h24' stroke='%239fd3bd' stroke-width='2'/%3E%3Cpath d='M8 10v12M16 10v12M24 10v12' stroke='%234a7780' stroke-width='2'/%3E%3Crect x='12' y='11' width='10' height='10' rx='2' fill='%23f0764c'/%3E%3C/svg%3E">
   <meta property="og:title" content="RailWatch | Where to check the railway first after a disaster">
   <meta property="og:description" content="RailWatch looks at the whole railway from space and gives inspection crews a short list of where to start. Tried on five real disasters in Türkiye, Croatia, Greece and Germany.">
   <meta property="og:type" content="website">
   <title>RailWatch | Where to check the railway first after a disaster</title>
-  <script type="module" crossorigin src="./assets/main-BBPeo5ZE.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/map-kit-DiBO7QTp.js">
-  <link rel="modulepreload" crossorigin href="./assets/implementation-D_64ccR3.js">
-  <link rel="modulepreload" crossorigin href="./assets/inspector-DeZuOi8b.js">
-  <link rel="modulepreload" crossorigin href="./assets/viewer-CgbyFrlq.js">
-  <link rel="stylesheet" crossorigin href="./assets/map-kit-Dnh9wYmN.css">
+  <script type="module" crossorigin src="./assets/main-Dnz7ReLN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/map-kit-D-IqKmdB.js">
+  <link rel="modulepreload" crossorigin href="./assets/implementation-DvXtcgcN.js">
+  <link rel="modulepreload" crossorigin href="./assets/inspector-TcjgaLzq.js">
+  <link rel="modulepreload" crossorigin href="./assets/viewer-xwkID_oc.js">
+  <link rel="stylesheet" crossorigin href="./assets/map-kit-c4A9LeHX.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,21 +37,16 @@
         <p class="eyebrow">Copernicus satellite data · 12th CASSINI Hackathon</p>
         <h1>After an earthquake or flood, <em>which track do you check first?</em></h1>
         <p class="top-sub">RailWatch reads the whole line from space and tells inspection crews where to start.</p>
-        <svg class="track" viewBox="0 0 1240 92" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A railway line read from space, with three short stretches, A, B and C, marked to check first.">
-          <defs><linearGradient id="track-beam"><stop class="beam-edge" offset="0"/><stop class="beam-core" offset="0.5"/><stop class="beam-edge" offset="1"/></linearGradient></defs>
-          <path class="ill-sleeper" d="M0 66 H1240"/>
-          <path class="ill-rail" d="M0 60 H1240 M0 72 H1240"/>
-          <rect class="track-beam" x="-140" y="0" width="140" height="92" fill="url(#track-beam)"/>
-          <g class="track-flag" style="--at:0.4"><rect x="452" y="55" width="64" height="22" rx="6"/><text x="484" y="46">A</text></g>
-          <g class="track-flag" style="--at:0.47"><rect x="534" y="55" width="96" height="22" rx="6"/><text x="582" y="46">B</text></g>
-          <g class="track-flag" style="--at:0.58"><rect x="676" y="55" width="110" height="22" rx="6"/><text x="731" y="46">C</text></g>
-          <g class="track-note" style="--at:0.68"><path d="M452 30 V24 H786 V30"/><text x="619" y="15">check first</text></g>
-        </svg>
-        <ul class="top-perks">
-          <li>Free public data</li>
-          <li>Nothing to install on the track</li>
-          <li>Works on any railway</li>
-        </ul>
+        <figure class="linechart">
+          <div class="lc-track" role="img" aria-label="A 4.4 km railway line. Three stretches, A, B and C, are marked to walk first. Damage was later found at km 2.20, inside stretch B.">
+            <span class="lc-seg" style="--a:39.8;--w:6.8">A</span>
+            <span class="lc-seg" style="--a:48.9;--w:9.1">B</span>
+            <span class="lc-seg" style="--a:67;--w:15.9">C</span>
+            <span class="lc-mark" style="--a:50"><span>damage found here</span></span>
+          </div>
+          <div class="lc-axis" aria-hidden="true"><span style="--a:0">km 0</span><span style="--a:22.7">1</span><span style="--a:45.5">2</span><span style="--a:68.2">3</span><span style="--a:100">4.4</span></div>
+          <figcaption><strong>A real result.</strong> Türkoğlu, Türkiye, February 2023: 1.4 km of this 4.4 km line was marked to walk first.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -107,6 +102,7 @@
               <p>Stretches that clearly stand out go on a short list for the inspectors.</p>
             </li>
           </ol>
+          <p class="top-line">Free public data. Nothing to install on the track. Works on any railway.</p>
         </div>
       </div>
     </section>
