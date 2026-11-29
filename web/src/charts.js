@@ -466,7 +466,7 @@ export function ruleStrip(host, {
       const cx = scale(crossing);
       root.append(svgEl('path', { class: 'strip-crossing', d: `M${cx} ${railY - 9} l7 9 -7 9 -7 -9z` }));
       root.append(svgEl('text', { class: 'strip-crossing-label', x: cx, y: railY + 45, 'text-anchor': 'middle' },
-        `${crossingLabel} · km ${formatKm(crossing)}`));
+        `${crossingLabel}, km ${formatKm(crossing)}`));
     }
 
     cursorBox = svgEl('rect', {

@@ -56,7 +56,7 @@ const EXAMPLES = [
     load: () => loadCaseView('petrinja', { route: 'screened-track.geojson', marks: [{ track: '1', atM: 6690, latLng: [45.473697, 16.380594], label: 'Damaged bridge' }] }),
   },
   {
-    id: 'gr', kind: 'quake', chip: 'Greece · earthquake', title: 'Greece', when: '3 March 2021', where: 'Larissa, Thessaly',
+    id: 'gr', kind: 'quake', chip: 'Greece, earthquake', title: 'Greece', when: '3 March 2021', where: 'Larissa, Thessaly',
     story: 'The ground moved most to the west of the railway. The line itself stayed quiet.',
     facts: [['5.6 km', 'of line checked'], ['1 stretch', 'to look at, 500 m'], ['No record', 'nothing was documented on the ground to compare with', 'is-open']],
     latLng: [39.6216, 22.4108], side: 'right', shift: -15, href: './greece.html', thumb: 'thumb-gr',
@@ -64,7 +64,7 @@ const EXAMPLES = [
     load: () => loadCaseView('thessaly', { route: 'screened-rail.geojson' }),
   },
   {
-    id: 'daniel', kind: 'flood', chip: 'Greece · flood', title: 'Greece', when: 'September 2023', where: 'Thessaly plain, Storm Daniel',
+    id: 'daniel', kind: 'flood', chip: 'Greece, flood', title: 'Greece', when: 'September 2023', where: 'Thessaly plain, Storm Daniel',
     story: 'Storm Daniel put the Thessaly plain under water.',
     facts: [['66.5 km', 'of track checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Not confirmed', 'washed-out track is reported near Domokos, without exact places', 'is-open']],
     latLng: [39.2815, 22.2539], side: 'left', shift: 15, href: './storm-daniel.html', thumb: 'thumb-daniel',
@@ -176,7 +176,7 @@ export function initExamples({ screen }, section = document.querySelector('#exam
   for (const example of EXAMPLES) {
     const label = el('span', 'pin-label');
     if (example.shift) label.style.setProperty('--dy', `${example.shift}px`);
-    label.append(el('strong', '', example.chip), el('small', '', `${KIND[example.kind]} · ${example.when.split(' ').at(-1)}`));
+    label.append(el('strong', '', example.chip), el('small', '', `${KIND[example.kind]}, ${example.when.split(' ').at(-1)}`));
     const html = el('span', 'pin-body');
     html.append(el('span', 'pin-dot'), label);
     const marker = L.marker(example.latLng, {
@@ -191,7 +191,7 @@ export function initExamples({ screen }, section = document.querySelector('#exam
   // The panel beside the map sets its height, so the overview is fitted again whenever that changes.
   new ResizeObserver(() => { map.invalidateSize(); if (!section.classList.contains('is-detail')) fitOverview(); }).observe(host);
 
-  const back = el('button', 'map-back', '← All four countries');
+  const back = el('button', 'map-back', 'All four countries');
   back.type = 'button';
   back.hidden = true;
   host.parentElement.append(back);
@@ -254,13 +254,11 @@ export function initExamples({ screen }, section = document.querySelector('#exam
     Object.assign(link, { href: photo.page, rel: 'noopener' });
     credit.append(link);
     shot.append(image, credit);
-    const eyebrow = el('p', 'eyebrow');
-    eyebrow.append(el('span', `kind is-${example.kind}`, KIND[example.kind]), ` ${example.when} · ${example.where}`);
-    const facts = el('dl', 'example-facts');
-    example.facts.forEach(([value, text, tone]) => {
-      const item = el('div', tone ?? '');
-      item.append(el('dd', '', value), el('dt', '', text));
-      facts.append(item);
+    const eyebrow = el('p', 'eyebrow', `${KIND[example.kind]}, ${example.when}, ${example.where}`);
+    // The three facts read as one line of text: how much line, how many stretches, and what is known on the ground.
+    const facts = el('p', 'example-facts');
+    example.facts.forEach(([value, text], index) => {
+      facts.append(el('strong', '', index === 2 ? `${value}:` : value), ` ${text}. `);
     });
     const evidence = el('section', 'example-evidence');
     const chartHost = el('div', 'example-chart');
@@ -268,7 +266,7 @@ export function initExamples({ screen }, section = document.querySelector('#exam
     const ruleHost = el('div');
     evidence.append(el('h4', '', 'What the satellites saw along the line'), chartHost, readout);
     const actions = el('p', 'example-actions');
-    const go = el('a', 'button', 'Open the full example →');
+    const go = el('a', 'button', 'Open the full example');
     go.href = example.href;
     actions.append(go);
     const text = el('div', 'example-text');

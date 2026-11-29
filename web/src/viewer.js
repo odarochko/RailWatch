@@ -415,7 +415,7 @@ export function ruleControl(view, selection) {
     const total = now.stretches.reduce((sum, stretch) => sum + stretch.lengthM, 0);
     const count = now.stretches.length;
     // Whole hundreds of metres read as 7.5 km, anything finer as 1.95 km.
-    result.replaceChildren(el('strong', '', `${count} ${count === 1 ? 'stretch' : 'stretches'}`), count ? ` · ${(total / 1000).toFixed(Math.round(total) % 100 ? 2 : 1)} km to look at first` : ' · nothing stands out this much');
+    result.replaceChildren(el('strong', '', `${count} ${count === 1 ? 'stretch' : 'stretches'}`), count ? `, ${(total / 1000).toFixed(Math.round(total) % 100 ? 2 : 1)} km to look at first` : ', nothing stands out this much');
     slider.setAttribute('aria-valuetext', strong);
     reset.hidden = Math.abs(now.value - view.rule.value) < 1e-6;
   };
@@ -451,7 +451,7 @@ export function drawView(map, view, { selection, hover, pin = createStore(null) 
   const light = () => {
     const key = hover.get()?.key ?? pin.get();
     const stretch = key ? stretchOf(selection.get(), key) : null;
-    layers.forEach((layer, id) => layer.setStyle(id === stretch?.key ? { weight: 13, color: '#ffb295' } : { weight: 8, color: '#f0764c' }));
+    layers.forEach((layer, id) => layer.setStyle(id === stretch?.key ? { weight: 13, color: '#ff6b66' } : { weight: 8, color: '#e5383b' }));
     const piece = key ? view.pieces.get(key) : null;
     if (piece?.latLngs) halo.setLatLngs(piece.latLngs).addTo(group).bringToBack(); else halo.remove();
   };
@@ -460,7 +460,7 @@ export function drawView(map, view, { selection, hover, pin = createStore(null) 
     layers = new Map();
     const { stretches } = selection.get();
     stretches.forEach((stretch) => {
-      const layer = L.polyline(stretch.latLngs, { color: '#f0764c', weight: 8, opacity: 0.96, lineCap: 'butt' }).addTo(listed);
+      const layer = L.polyline(stretch.latLngs, { color: '#e5383b', weight: 8, opacity: 0.96, lineCap: 'butt' }).addTo(listed);
       layer.bindTooltip(stretch.tip, { sticky: true, direction: 'top' });
       layer.on('mouseover', () => hover.set({ key: stretch.key, tip: stretch.tip }));
       layer.on('mouseout', () => hover.set(null));

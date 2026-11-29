@@ -133,7 +133,7 @@ export async function initRegionalMap(report, catalogUrl) {
 
   const footprintFeature = report.localRoute.features.find((f) => f.properties.role === 'satellite_assessment_footprint');
   const footprint = L.geoJSON(footprintFeature, {
-    interactive: false, style: { color: '#f0764c', weight: 2, fillColor: '#f0764c', fillOpacity: 0.18 },
+    interactive: false, style: { color: '#e5383b', weight: 2, fillColor: '#e5383b', fillOpacity: 0.18 },
   }).addTo(map);
   const flag = el('a', '', 'Şekeroba corridor');
   flag.href = '#inspection';
