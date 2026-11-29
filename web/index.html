@@ -13,13 +13,6 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <!-- Gives the three drawings the slightly uneven line of a pen. -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="by-hand" filterUnits="userSpaceOnUse" x="-10" y="-10" width="300" height="170">
-      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="11" result="wobble"/>
-      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4.4" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="RailWatch, back to top">Rail<span>Watch</span></a>
@@ -35,35 +28,19 @@
   <main id="main">
     <section class="top" id="top">
       <div class="shell">
-        <h1>After an earthquake or flood, which track do you check <em>first</em>?</h1>
-        <div class="top-grid">
-          <div class="top-copy">
-            <p class="top-sub">After a disaster, inspection crews cannot be everywhere at once. RailWatch reads the whole line from space and marks the stretches to look at first.</p>
-            <p class="top-by">We built it at the 12th CASSINI Hackathon on free Copernicus satellite data, and tried it on <a href="#examples">five real disasters</a>.</p>
-          </div>
-          <figure class="top-photo">
-            <img src="./gallery/photos/de.jpg" width="1280" height="960" alt="A railway track half buried in mud, stones and tree trunks, running along a river towards a village.">
-            <figcaption>The railway at Dernau in the Ahr valley, a month after the flood of July 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Dernau_nach_der_Hochwasserkatastrophe,_Blick_flussaufw%C3%A4rts_am_14._August_2021.jpg" rel="noopener">GerritR</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></figcaption>
-          </figure>
-        </div>
+        <p class="eyebrow">Copernicus satellite data · 12th CASSINI Hackathon</p>
+        <h1>After an earthquake or flood, <em>which track do you check first?</em></h1>
+        <p class="top-sub">RailWatch reads the whole line from space and marks the stretches to look at first.</p>
         <figure class="linechart">
-          <div class="lc-track" role="img" aria-label="A 4.4 km railway line with four stretches marked to look at first. Field teams photographed bent track at km 2.20, inside one of them, stretch C. Stretch A is the top of the list.">
+          <div class="lc-track" role="img" aria-label="A 4.4 km railway line with four stretches marked to look at first. Documented track damage at km 2.20 lies inside one of them, stretch C.">
             <span class="lc-seg" style="--a:0;--w:11.24">B</span>
             <span class="lc-seg" style="--a:44.94;--w:11.24">C</span>
             <span class="lc-seg" style="--a:67.42;--w:11.24">D</span>
             <span class="lc-seg" style="--a:89.89;--w:10.11">A</span>
-            <span class="lc-mark" style="--a:49.44"></span>
-            <span class="lc-note" style="--a:49.44">
-              <svg class="pen-arrow" viewBox="0 0 60 46" aria-hidden="true"><path d="M57 5 C39 2 15 11 6 40"/><path d="M3 27 L6 41 L18 33"/></svg>
-              <span>field teams photographed bent track here</span>
-            </span>
-            <span class="lc-note is-end" style="--a:94.9">
-              <span>look here first</span>
-              <svg class="pen-arrow" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 6 C22 5 37 16 40 40"/><path d="M29 31 L40 41 L44 27"/></svg>
-            </span>
+            <span class="lc-mark" style="--a:49.44"><span>documented damage</span></span>
           </div>
           <div class="lc-axis" aria-hidden="true"><span style="--a:0">km 0</span><span style="--a:22.47">1</span><span style="--a:44.94">2</span><span style="--a:67.42">3</span><span style="--a:100">4.45</span></div>
-          <figcaption>This is what you get. A 4.4 km line near Türkoğlu in Türkiye after the earthquakes of February 2023, with four stretches to look at first, lettered from the top of the list.</figcaption>
+          <figcaption><strong>Türkiye, February 2023.</strong> Four stretches of a 4.4 km line to look at first. Field teams photographed bent track inside stretch C.</figcaption>
         </figure>
       </div>
     </section>
@@ -75,58 +52,52 @@
           <ol class="how-grid">
             <li>
               <svg class="ill" viewBox="0 0 280 150" role="img" aria-label="A satellite passes over a railway before and after a disaster.">
-                <g class="ill-ink">
-                  <path class="ill-dim" d="M8 44 Q140 -6 272 44"/>
-                  <path class="ill-fill-mint" d="M72 30 L36 112 L108 112z"/>
-                  <path class="ill-fill-signal" d="M208 30 L172 112 L244 112z"/>
-                  <g class="ill-sat"><rect x="64" y="20" width="16" height="10" rx="2"/><rect x="46" y="22" width="15" height="6"/><rect x="83" y="22" width="15" height="6"/></g>
-                  <g class="ill-sat"><rect x="200" y="20" width="16" height="10" rx="2"/><rect x="182" y="22" width="15" height="6"/><rect x="219" y="22" width="15" height="6"/></g>
-                  <path class="ill-sleeper" d="M20 118 H260"/>
-                  <path class="ill-rail" d="M20 113 H260 M20 123 H260"/>
-                  <path class="ill-quake" d="M140 84 l-7 12 l13 9 l-11 11 l9 12 l-6 12"/>
-                </g>
+                <path class="ill-dim" d="M8 44 Q140 -6 272 44"/>
+                <path class="ill-fill-mint" d="M72 30 L36 112 L108 112z"/>
+                <path class="ill-fill-signal" d="M208 30 L172 112 L244 112z"/>
+                <g class="ill-sat"><rect x="64" y="20" width="16" height="10" rx="2"/><rect x="46" y="22" width="15" height="6"/><rect x="83" y="22" width="15" height="6"/></g>
+                <g class="ill-sat"><rect x="200" y="20" width="16" height="10" rx="2"/><rect x="182" y="22" width="15" height="6"/><rect x="219" y="22" width="15" height="6"/></g>
                 <text class="ill-text" x="72" y="143" text-anchor="middle">before</text>
                 <text class="ill-text" x="208" y="143" text-anchor="middle">after</text>
+                <path class="ill-sleeper" d="M20 118 H260"/>
+                <path class="ill-rail" d="M20 113 H260 M20 123 H260"/>
+                <path class="ill-quake" d="M140 84 l-7 12 l13 9 l-11 11 l9 12 l-6 12"/>
               </svg>
               <h3><span>1</span> Before and after</h3>
-              <p>A radar satellite pictures the line before the disaster and again a few days after.</p>
+              <p>A radar satellite pictures the line before the disaster and a few days after.</p>
             </li>
             <li>
               <svg class="ill" viewBox="0 0 280 150" role="img" aria-label="The track on one side of a break has shifted relative to the other side. Two points 500 m apart moved in different directions.">
-                <g class="ill-ink">
-                  <path class="ill-dim" d="M90 34 V26 H190 V34"/>
-                  <path class="ill-sleeper" d="M20 78 H136"/>
-                  <path class="ill-rail" d="M20 73 H136 M20 83 H136"/>
-                  <path class="ill-sleeper" d="M144 92 H260"/>
-                  <path class="ill-rail" d="M144 87 H260 M144 97 H260"/>
-                  <path class="ill-quake" d="M140 56 V116"/>
-                  <path class="ill-mint" d="M90 62 V44 M84 51 L90 43 L96 51"/>
-                  <path class="ill-signal" d="M190 108 V130 M184 123 L190 131 L196 123"/>
-                  <circle class="ill-dot-mint" cx="90" cy="78" r="5"/>
-                  <circle class="ill-dot-signal" cx="190" cy="92" r="5"/>
-                </g>
+                <path class="ill-dim" d="M90 34 V26 H190 V34"/>
                 <text class="ill-text" x="140" y="20" text-anchor="middle">500 m</text>
+                <path class="ill-sleeper" d="M20 78 H136"/>
+                <path class="ill-rail" d="M20 73 H136 M20 83 H136"/>
+                <path class="ill-sleeper" d="M144 92 H260"/>
+                <path class="ill-rail" d="M144 87 H260 M144 97 H260"/>
+                <path class="ill-quake" d="M140 56 V116"/>
+                <path class="ill-mint" d="M90 62 V44 M84 51 L90 43 L96 51"/>
+                <path class="ill-signal" d="M190 108 V130 M184 123 L190 131 L196 123"/>
+                <circle class="ill-dot-mint" cx="90" cy="78" r="5"/>
+                <circle class="ill-dot-signal" cx="190" cy="92" r="5"/>
               </svg>
               <h3><span>2</span> Spot the change</h3>
-              <p>We look for places where neighbouring ground moved differently, because that is what bends rails.</p>
+              <p>Software finds where neighbouring ground moved differently. That is what bends rails.</p>
             </li>
             <li>
               <svg class="ill" viewBox="0 0 280 150" role="img" aria-label="A measurement leaves its normal range over one stretch, which is marked for inspection.">
-                <g class="ill-ink">
-                  <path class="ill-fill-mint" d="M20 44 C60 36 100 50 140 42 S220 36 260 46 V84 C220 76 180 90 140 82 S60 76 20 86z"/>
-                  <path class="ill-line" d="M20 66 L44 62 L68 70 L92 60 L116 68 L140 58 L158 30 L176 22 L194 28 L212 62 L236 68 L260 64"/>
-                  <circle class="ill-dot-signal" cx="158" cy="30" r="4"/><circle class="ill-dot-signal" cx="176" cy="22" r="4"/><circle class="ill-dot-signal" cx="194" cy="28" r="4"/>
-                  <path class="ill-sleeper" d="M20 126 H260"/>
-                  <path class="ill-rail" d="M20 121 H260 M20 131 H260"/>
-                  <rect class="ill-segment" x="150" y="119" width="52" height="14" rx="4"/>
-                </g>
+                <path class="ill-fill-mint" d="M20 44 C60 36 100 50 140 42 S220 36 260 46 V84 C220 76 180 90 140 82 S60 76 20 86z"/>
+                <path class="ill-line" d="M20 66 L44 62 L68 70 L92 60 L116 68 L140 58 L158 30 L176 22 L194 28 L212 62 L236 68 L260 64"/>
+                <circle class="ill-dot-signal" cx="158" cy="30" r="4"/><circle class="ill-dot-signal" cx="176" cy="22" r="4"/><circle class="ill-dot-signal" cx="194" cy="28" r="4"/>
                 <text class="ill-text" x="24" y="100">normal range</text>
+                <path class="ill-sleeper" d="M20 126 H260"/>
+                <path class="ill-rail" d="M20 121 H260 M20 131 H260"/>
+                <rect class="ill-segment" x="150" y="119" width="52" height="14" rx="4"/>
               </svg>
               <h3><span>3</span> A short list</h3>
-              <p>The stretches that clearly stand out go on a short list for the inspectors.</p>
+              <p>Stretches that clearly stand out go on a short list for the inspectors.</p>
             </li>
           </ol>
-          <p class="top-line">It all runs on free public data, so there is nothing to install on the track, and it works on any line that is on the map.</p>
+          <p class="top-line">Free public data. Nothing to install on the track. Works on any railway.</p>
         </div>
       </div>
     </section>
@@ -134,7 +105,7 @@
     <section class="block is-places" id="examples" aria-labelledby="examples-title">
       <div class="shell">
         <header class="section-head is-compact">
-          <h2 id="examples-title">We tried it on five real disasters in four countries</h2>
+          <h2 id="examples-title">Tried on five real disasters in four countries</h2>
           <p>Pick one on the map to see what the satellites found.</p>
         </header>
         <div class="picker" id="example-tabs">
@@ -168,7 +139,7 @@
       <div class="shell">
         <header class="section-head is-compact">
           <h2 id="method-title">Methodology</h2>
-          <p>The longer version, for anyone who wants to check our work.</p>
+          <p>For the curious.</p>
         </header>
         <div class="tabs is-section" id="method-tabs" role="tablist" aria-label="Methodology">
           <button type="button" role="tab" id="tab-walkthrough" aria-controls="walkthrough" aria-selected="true">Walkthrough</button>
@@ -247,7 +218,7 @@
         <div class="tab-panel" id="steps" role="tabpanel" aria-labelledby="tab-steps" tabindex="0">
           <header class="section-head is-panel">
             <h3>From satellite pictures to an inspection list</h3>
-            <p>What goes in, what we do with it, and what comes out.</p>
+            <p>Free public data in, a short list out.</p>
           </header>
           <figure class="flow" id="output" aria-label="What goes in, what comes out">
             <div class="flow-grid">
@@ -315,7 +286,7 @@
         <div class="tab-panel" id="experiments" role="tabpanel" aria-labelledby="tab-experiments" tabindex="0" data-stepper="Tests" data-stepper-no-arrows>
           <header class="section-head is-panel">
             <h3>What we tested before trusting it</h3>
-            <p>The tests that failed are here too.</p>
+            <p>Including the tests that failed.</p>
           </header>
           <div class="hypothesis" data-step-label="The hypothesis">
             <div class="hypothesis-copy">
@@ -345,9 +316,9 @@
               </ul>
               <p>In a comparison with the original Türkiye pilot, the shaking map gives the same level at <strong data-baseline="same">41 of 45</strong> spots. The original pilot rule listed <strong data-baseline="selected">14 of 45</strong>.</p>
               <ul class="status">
-                <li class="is-done">Some products recovered readings at documented damage sites.</li>
-                <li class="is-done">In the original pilot, the documented track damage at km 2.20 fell inside stretch B.</li>
-                <li>The full test is still to run, on track known to be damaged and track known to be fine.</li>
+                <li class="is-done"><strong>Some products recovered readings</strong> at documented damage sites.</li>
+                <li class="is-done"><strong>Original pilot overlap.</strong> Documented track damage at km 2.20 fell inside pilot stretch B.</li>
+                <li><strong>The full test is still to run,</strong> on track known to be damaged and track known to be fine.</li>
               </ul>
             </figure>
           </div>
@@ -470,16 +441,16 @@
           </header>
           <div class="two-up">
             <div data-step-label="Limits">
-              <p class="stops">RailWatch does not declare track safe and does not diagnose damage. Clearing a line stays with the inspectors.</p>
+              <p class="stops"><strong>Where it stops.</strong> RailWatch does not declare track safe and does not diagnose damage. Clearing a line stays with the inspectors.</p>
               <h4>Limits</h4>
               <ul class="plain">
-                <li>Every example was put together after the event, never live, and some of the Türkiye settings were chosen along the way.</li>
-                <li>Only two listed stretches can be checked against a precise damage record: the bent track in Türkiye and the Kupa bridge in Croatia. Both hold, though an earlier version missed the bridge. What crews found elsewhere, we do not know.</li>
-                <li>Where the satellites get no reading, RailWatch says nothing. That is not the same as no damage.</li>
-                <li>Eight to ten earlier pairs of pictures are too few to say how likely a flag is to be real, so we give no probabilities yet.</li>
-                <li>It sees the ground, not the rails. A small defect in the rail itself is too fine to see.</li>
-                <li>The satellites pass some days after the disaster, so the list takes days, not minutes.</li>
-                <li>Floods are harder. Nearly everything the radar sees has changed, so the list gets longer.</li>
+                <li><strong>Looking back.</strong> Every example was put together after the event, never live, and some Türkiye settings were chosen along the way.</li>
+                <li><strong>Few confirmed cases.</strong> Two listed stretches can be checked against a precise damage record: the bent track in Türkiye and the Kupa bridge in Croatia. Both hold, though an earlier version missed the bridge. What crews found elsewhere is unknown.</li>
+                <li><strong>No reading is not no damage.</strong> Where the satellites get no reading, RailWatch says nothing.</li>
+                <li><strong>No probabilities yet.</strong> Eight to ten earlier pairs of pictures are too few to say how likely a flag is to be real.</li>
+                <li><strong>Ground, not rails.</strong> A small defect in the rail itself is too fine to see.</li>
+                <li><strong>Days, not minutes.</strong> The satellites pass some days after the disaster.</li>
+                <li><strong>Floods are harder.</strong> Nearly everything the radar sees has changed, so the list gets longer.</li>
               </ul>
             </div>
             <div data-step-label="Next steps">
@@ -500,9 +471,9 @@
               <p class="eyebrow">CASSINI Challenge #2</p>
               <h4>Space-enabled crisis response and civil resilience</h4>
               <ul class="plain">
-                <li>Railways are critical infrastructure: they carry relief in and people out.</li>
-                <li>It gives a first view of the whole line before crews can reach it.</li>
-                <li>Inspection crews are scarce, and a short list tells them where to start.</li>
+                <li><strong>Critical infrastructure.</strong> Railways carry relief in and people out.</li>
+                <li><strong>Post-disaster assessment.</strong> A first view of the whole line before crews can reach it.</li>
+                <li><strong>Scarce inspection crews.</strong> A short list tells them where to start.</li>
               </ul>
               <p class="small">Three examples are earthquakes and two are floods. Strikes on a line are untested.</p>
             </div>
@@ -521,20 +492,14 @@
       </div>
     </section>
 
-    <section class="block is-close" id="ask" aria-labelledby="ask-title">
+    <section class="block is-slim" id="ask" aria-labelledby="ask-title">
       <div class="shell">
-        <div class="close-grid">
-        <div class="close-note">
-          <h2 id="ask-title">Want to try it on your case?</h2>
-          <p>Tell us which line and when the disaster struck. The track map and the satellite pictures are public, so nothing has to be installed on the track.</p>
-          <p>One thing first. RailWatch does not tell you that a line is safe, so please read <a href="#roadmap">what it cannot do yet</a>.</p>
-          <p><a href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">Write to us on GitHub</a></p>
-          <p class="close-sign">the RailWatch team</p>
-        </div>
-        <figure class="close-photo">
-          <img src="./gallery/photos/daniel.jpg" width="1280" height="719" loading="lazy" alt="Fields under water as far as the hills on the horizon, seen from the air.">
-          <figcaption>The Thessaly plain near Palamas under water after Storm Daniel, September 2023. Photo: <a href="https://commons.wikimedia.org/wiki/File:Greece_Storm_Daniel_DJI_0188.jpg" rel="noopener">Makis Theodorou</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener">CC BY-SA 3.0</a></figcaption>
-        </figure>
+        <div class="ask-inner">
+          <div>
+            <h2 id="ask-title">Want to try it on your case?</h2>
+            <p>Tell us which line and when the disaster struck. The track map and the satellite pictures are public.</p>
+          </div>
+          <p class="ask-actions"><a class="button" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">Write to the team on GitHub <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </section>
@@ -542,7 +507,7 @@
     <section class="block is-slim" id="data" aria-labelledby="data-title">
       <div class="shell">
         <details class="fold">
-        <summary><h2 id="data-title">Data and code</h2><span>Sources, downloads and the stack</span><i class="fold-word" aria-hidden="true"></i></summary>
+        <summary><h2 id="data-title">Data and code</h2><span>Sources, downloads and the stack</span></summary>
         <div class="sources">
           <div>
             <h3>Satellite</h3>
@@ -598,7 +563,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><strong>Rail<span>Watch</span></strong> Made at the 12th CASSINI Hackathon.</p>
+      <p><strong>Rail<span>Watch</span></strong> · Where to check the railway first after an earthquake or flood · 12th CASSINI Hackathon</p>
       <p><a href="./turkiye.html">Türkiye</a> · <a href="./croatia.html">Croatia</a> · <a href="./greece.html">Greece</a> · <a href="./storm-daniel.html">Greece flood</a> · <a href="./ahr-valley.html">Germany</a> · <a href="#data">Data</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>

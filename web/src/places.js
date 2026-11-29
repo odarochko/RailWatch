@@ -42,7 +42,7 @@ const EXAMPLES = [
   {
     id: 'tr', kind: 'quake', chip: 'Türkiye', title: 'Türkiye', when: '6 February 2023', where: 'near Türkoğlu',
     story: 'Two earthquakes in one day, magnitude 7.8 and 7.5.',
-    found: ['4.4 km of line checked, and 4 stretches to look at first, 1.95 km in all.', 'Field teams photographed bent track inside stretch C.'],
+    facts: [['4.4 km', 'of line checked'], ['4 stretches', 'to look at first, 1.95 km'], ['Damage on the list', 'photographed bent track lies inside stretch C', 'is-hit']],
     latLng: [37.2705, 36.7833], side: 'left', href: './turkiye.html', thumb: 'thumb-tr',
     alt: 'Satellite view of the line in Türkiye with the listed stretches marked',
     load: ({ screen }) => screen,
@@ -50,7 +50,7 @@ const EXAMPLES = [
   {
     id: 'hr', kind: 'quake', chip: 'Croatia', title: 'Croatia', when: '29 December 2020', where: 'Sisak',
     story: 'A magnitude 6.4 earthquake damaged the railway bridge over the Kupa.',
-    found: ['13.7 km of line checked, and 4 stretches to look at first, 2.0 km in all.', 'The damaged bridge lies inside stretch A.'],
+    facts: [['13.7 km', 'of line checked'], ['4 stretches', 'to look at first, 2.0 km'], ['Damage on the list', 'the damaged bridge lies inside stretch A', 'is-hit']],
     latLng: [45.4835, 16.379], side: 'right', href: './croatia.html', thumb: 'thumb-hr',
     alt: 'Satellite view of the railway crossing the river Kupa at Sisak, with stretch A in orange',
     load: () => loadCaseView('petrinja', { route: 'screened-track.geojson', marks: [{ track: '1', atM: 6690, latLng: [45.473697, 16.380594], label: 'Damaged bridge' }] }),
@@ -58,7 +58,7 @@ const EXAMPLES = [
   {
     id: 'gr', kind: 'quake', chip: 'Greece · earthquake', title: 'Greece', when: '3 March 2021', where: 'Larissa, Thessaly',
     story: 'The ground moved most to the west of the railway. The line itself stayed quiet.',
-    found: ['5.6 km of line checked, and 1 stretch of 500 m to look at.', 'Nothing was documented on the ground to compare it with.'],
+    facts: [['5.6 km', 'of line checked'], ['1 stretch', 'to look at, 500 m'], ['No record', 'nothing was documented on the ground to compare with', 'is-open']],
     latLng: [39.6216, 22.4108], side: 'right', shift: -15, href: './greece.html', thumb: 'thumb-gr',
     alt: 'Satellite view of the railway through Larissa with stretch A in orange',
     load: () => loadCaseView('thessaly', { route: 'screened-rail.geojson' }),
@@ -66,7 +66,7 @@ const EXAMPLES = [
   {
     id: 'daniel', kind: 'flood', chip: 'Greece · flood', title: 'Greece', when: 'September 2023', where: 'Thessaly plain, Storm Daniel',
     story: 'Storm Daniel put the Thessaly plain under water.',
-    found: ['66.5 km of track checked, and 15 stretches to look at first, 7.5 km in all.', 'Not confirmed yet: washed-out track is reported near Domokos, but without exact places.'],
+    facts: [['66.5 km', 'of track checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Not confirmed', 'washed-out track is reported near Domokos, without exact places', 'is-open']],
     latLng: [39.2815, 22.2539], side: 'left', shift: 15, href: './storm-daniel.html', thumb: 'thumb-daniel',
     alt: 'Satellite view of the railway across the fields of the Thessaly plain, with stretch A in orange',
     load: () => loadCaseView('daniel', { anchors: 'evidence/anchors.csv' }),
@@ -74,7 +74,7 @@ const EXAMPLES = [
   {
     id: 'de', kind: 'flood', chip: 'Germany', title: 'Germany', when: '14–15 July 2021', where: 'Ahr valley',
     story: 'A flash flood destroyed long parts of the railway along the river Ahr.',
-    found: ['18.6 km of line checked, and 15 stretches to look at first, 7.5 km in all.', 'Partly confirmed: one stretch lies in the area mapped as flooded from the air.'],
+    facts: [['18.6 km', 'of line checked'], ['15 stretches', 'to look at first, 7.5 km'], ['Partly confirmed', 'one stretch lies in the area mapped as flooded from the air', 'is-part']],
     latLng: [50.534, 7.08], side: 'right', href: './ahr-valley.html', thumb: 'thumb-de',
     alt: 'Satellite view of the railway in the Ahr valley with stretch A in orange',
     load: () => loadCaseView('ahr', { route: 'corridor.geojson' }),
@@ -254,23 +254,32 @@ export function initExamples({ screen }, section = document.querySelector('#exam
     Object.assign(link, { href: photo.page, rel: 'noopener' });
     credit.append(link);
     shot.append(image, credit);
-    const eyebrow = el('p', 'example-when');
-    eyebrow.append(el('span', `kind is-${example.kind}`, KIND[example.kind]), `, ${example.when}, ${example.where}`);
-    const facts = el('p', 'example-found', example.found.join(' '));
+    const eyebrow = el('p', 'eyebrow');
+    eyebrow.append(el('span', `kind is-${example.kind}`, KIND[example.kind]), ` ${example.when} · ${example.where}`);
+    const facts = el('dl', 'example-facts');
+    example.facts.forEach(([value, text, tone]) => {
+      const item = el('div', tone ?? '');
+      item.append(el('dd', '', value), el('dt', '', text));
+      facts.append(item);
+    });
     const evidence = el('section', 'example-evidence');
     const chartHost = el('div', 'example-chart');
     const readout = el('div', 'example-readout');
     const ruleHost = el('div');
-    evidence.append(el('h4', '', 'What the satellites saw along the line'), chartHost, readout, ruleHost);
+    evidence.append(el('h4', '', 'What the satellites saw along the line'), chartHost, readout);
     const actions = el('p', 'example-actions');
-    const go = el('a', 'more', `Read the full ${example.chip.replace(' · ', ' ')} example →`);
+    const go = el('a', 'button', 'Open the full example →');
     go.href = example.href;
     actions.append(go);
     const text = el('div', 'example-text');
     text.append(eyebrow, el('h3', '', example.title), el('p', 'example-story', example.story));
     const head = el('div', 'example-head');
     head.append(text, shot);
-    panel.replaceChildren(head, facts, evidence, actions);
+    // The way to the full example sits beside the result of the rule, not on a row of its own.
+    const foot = el('div', 'example-foot');
+    foot.append(ruleHost, actions);
+    evidence.append(foot);
+    panel.replaceChildren(head, facts, evidence);
 
     open(example).then(({ view, selection, hover, pin }) => {
       if (chosen.get() !== example.id) return;

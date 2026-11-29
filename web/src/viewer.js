@@ -202,7 +202,7 @@ export const createSelection = (view) => createStore(view.select(view.rule.value
 const stretchOf = (selection, key) => selection.stretches.find((stretch) => stretch.key === key || stretch.pieces?.has(key));
 
 /** How to read the strip, in one line. */
-export const STRIP_HOW = 'Each column is 500 m of line, each block in it a 100 m spot. Lettered bars are the stretches to look at first, A at the top of the list. Click a column to read it.';
+export const STRIP_HOW = 'Each column is 500 m of line, each block a 100 m spot. Click a column to read it.';
 
 const percent = (part, all) => (all ? Math.round((100 * part) / all) : 0);
 const spotsOf = (count, all) => `${count} of ${all} ${all === 1 ? 'spot' : 'spots'}`;
@@ -211,19 +211,19 @@ const spotsOf = (count, all) => `${count} of ${all} ${all === 1 ? 'spot' : 'spot
 export function explain(piece, now) {
   const letter = now.letters.get(piece.key) ?? '';
   if (piece.open) return { letter, where: piece.where, verdict: 'Cannot say', tone: 'open', text: 'Too few satellite readings here or on the track next to it to decide.' };
-  const here = `${spotsOf(piece.unusual, piece.read)} here ${piece.unusual === 1 ? 'looks' : 'look'} unusual (${percent(piece.unusual, piece.read)}%)`;
-  const near = `${piece.nearUnusual} of ${piece.nearRead} on the track next to it (${percent(piece.nearUnusual, piece.nearRead)}%)`;
+  const here = `${spotsOf(piece.unusual, piece.read)} unusual here (${percent(piece.unusual, piece.read)}%)`;
+  const near = `${piece.nearUnusual} of ${piece.nearRead} next to it (${percent(piece.nearUnusual, piece.nearRead)}%)`;
   const points = Math.round(piece.value * 100);
   const cutoff = Math.round(now.value * 100);
-  const blind = piece.read && piece.spots > piece.read ? ` ${piece.spots - piece.read} more ${piece.spots - piece.read === 1 ? 'spot has' : 'spots have'} no usable reading.` : '';
+  const blind = piece.read && piece.spots > piece.read ? ` ${piece.spots - piece.read} more with no usable reading.` : '';
   const water = piece.water ? ' Next to mapped flood water.' : '';
   let text;
   if (piece.read === 0) text = 'No usable satellite reading here.';
-  else if (letter) text = `${here}, against ${near}. It stands out by ${points} points.`;
-  else if (piece.unusual === 0) text = `No spot here looks unusual. On the track next to it, ${piece.nearUnusual} of ${piece.nearRead} do.`;
-  else if (piece.unusual === 1) text = `${here}. One spot alone is too few to list a stretch.`;
-  else if (points === 0) text = `${here}, but so do ${near}. It does not stand out.`;
-  else text = `${here}, against ${near}. It stands out by ${points} points, and the list takes more than ${cutoff}.`;
+  else if (letter) text = `${here}, ${near}. Stands out by ${points} points.`;
+  else if (piece.unusual === 0) text = `No unusual spots here, ${piece.nearUnusual} of ${piece.nearRead} next to it.`;
+  else if (piece.unusual === 1) text = `${here}. One spot is too few to list a stretch.`;
+  else if (points <= 0) text = `${here}, but so are ${near}. It does not stand out.`;
+  else text = `${here}, ${near}. Stands out by ${points} points; the list takes more than ${cutoff}.`;
   return { letter, where: piece.where, verdict: letter ? 'On the list' : 'Not on the list', tone: letter ? 'listed' : 'below', what: piece.unusual ? piece.what : '', text: `${text}${blind}${water}` };
 }
 
@@ -359,7 +359,7 @@ export function trackStrip(host, chart, { view, selection, hover, pin = createSt
 export function stripKey(view) {
   const list = el('ul', 'key strip-key');
   const item = (className, text) => { const li = el('li'); li.append(el('span', `swatch ${className}`), text); return li; };
-  list.append(item('is-outside', 'Unusual spot'), item('is-unlisted', 'Unusual, but the stretch does not stand out'), item('is-within', 'Normal spot'));
+  list.append(item('is-outside', 'Unusual'), item('is-unlisted', 'Unusual, stretch not listed'), item('is-within', 'Normal'));
   const pieces = [...view.pieces.values()];
   if (pieces.some((piece) => piece.spots > piece.read)) list.append(item('is-gap', 'No usable reading'));
   if (pieces.some((piece) => piece.water)) list.append(item('is-water', 'Next to mapped flood water'));
@@ -400,7 +400,7 @@ export function stripReadout(view, { selection, hover, pin = createStore(null) }
 export function ruleControl(view, selection) {
   const box = el('div', 'rule-control');
   const id = `rule-${Math.random().toString(36).slice(2, 8)}`;
-  const label = el('label', 'rule-label', 'The rule');
+  const label = el('label', 'rule-label', 'Selection rule');
   label.htmlFor = id;
   const sentence = el('p', 'rule-say');
   const slider = el('input', 'rule-slider');
