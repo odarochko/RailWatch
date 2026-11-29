@@ -400,7 +400,7 @@ export function stripReadout(view, { selection, hover, pin = createStore(null) }
 export function ruleControl(view, selection) {
   const box = el('div', 'rule-control');
   const id = `rule-${Math.random().toString(36).slice(2, 8)}`;
-  const label = el('label', 'rule-label', 'Selection rule');
+  const label = el('label', 'rule-label', 'The rule');
   label.htmlFor = id;
   const sentence = el('p', 'rule-say');
   const slider = el('input', 'rule-slider');

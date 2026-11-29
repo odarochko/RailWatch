@@ -2,6 +2,10 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/archivo-narrow/600.css';
 import '@fontsource/archivo-narrow/700.css';
+// Running text and headings are set in a book face, notes written on the figures in a hand.
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/caveat/wght.css';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 
