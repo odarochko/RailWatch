@@ -16,21 +16,27 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./index.html" aria-label="RailWatch, overview">Rail<span>Watch</span></a>
+      <details class="nav-switch">
+        <summary><span class="nav-switch-hint">Example</span><strong>Croatia</strong><span class="nav-switch-kind">Earthquake · 2020</span></summary>
+        <div class="nav-switch-menu">
+          <ul aria-label="Examples">
+            <li><a href="./turkiye.html"><strong>Türkiye</strong><span>Earthquake · 2023</span></a></li>
+            <li><a href="./croatia.html" aria-current="page"><strong>Croatia</strong><span>Earthquake · 2020</span></a></li>
+            <li><a href="./greece.html"><strong>Greece</strong><span>Earthquake · 2021</span></a></li>
+            <li><a href="./storm-daniel.html"><strong>Greece</strong><span>Flood · 2023</span></a></li>
+            <li><a href="./ahr-valley.html"><strong>Germany</strong><span>Flood · 2021</span></a></li>
+          </ul>
+          <a class="nav-switch-all" href="./index.html#examples">All examples on the map</a>
+        </div>
+      </details>
       <nav aria-label="Sections">
         <a href="./index.html">Overview</a>
-        <span class="nav-places" role="group" aria-label="Examples">
-          <a href="./turkiye.html">Türkiye</a>
-          <a href="./croatia.html" aria-current="page">Croatia</a>
-          <a href="./greece.html">Greece</a>
-          <a href="./storm-daniel.html">Greece flood</a>
-          <a href="./ahr-valley.html">Germany</a>
-        </span>
         <a href="#region">The event</a>
         <a href="#screen">The list</a>
         <a href="#inspection">First version</a>
+        <a href="#measured">Measurements</a>
         <a href="#field">On the ground</a>
         <a href="#data">Data</a>
-        <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -58,6 +64,21 @@
           <div><dt>On the list, 2.0 km in all</dt><dd>4 stretches</dd></div>
           <div><dt>Where the damaged Kupa bridge lies: inside the top stretch</dt><dd>Stretch A</dd></div>
         </dl>
+        <details class="glossary">
+          <summary>New to satellite radar? The terms on this page in plain words</summary>
+          <dl>
+            <div><dt>Sentinel-1</dt><dd>A European radar satellite. It sees through cloud and at night and returns to the same ground on a fixed schedule.</dd></div>
+            <div><dt>Phase displacement</dt><dd>Ground motion toward or away from the satellite, estimated from radar phase. The charts compare the motion of two points 500 m apart.</dd></div>
+            <div><dt>Coherence</dt><dd>How similar the radar signals were between two passes. Low coherence can flag surface change and leave too little signal for phase displacement.</dd></div>
+            <div><dt>Historical band</dt><dd>A screening range based on earlier satellite pairs at the same location. A reading outside it is unusual for those dates.</dd></div>
+            <div><dt>Track 146, Track 124</dt><dd>Two Sentinel-1 orbits that give two separate radar views of Sisak.</dd></div>
+            <div><dt>Image tracking</dt><dd>Finding how far a patch of the radar image moved between two passes. Coarser than phase, but it works without coherence.</dd></div>
+            <div><dt>MMI</dt><dd>Modified Mercalli Intensity, a scale of how hard the ground shook. VII is very strong, VIII is severe.</dd></div>
+            <div><dt>km on this page</dt><dd>Distance along the screened railway from its south-east end.</dd></div>
+            <div><dt>Radar brightness change</dt><dd>How much the strength of the radar return changed. VV and VH are two ways of measuring it. Water, wet soil and vegetation can all affect it.</dd></div>
+            <div><dt>Nearby-track cutoff</dt><dd>A section stands out when the share of flagged 100 m cells is enough higher than on nearby track. The cutoff is measured in percentage points.</dd></div>
+          </dl>
+        </details>
       </div>
     </section>
 
@@ -138,28 +159,15 @@
     <section class="block" id="inspection" aria-labelledby="inspection-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">03 · The first version</p>
+          <p class="eyebrow">03 · First version</p>
           <h2 id="inspection-title">Ground movement alone missed the bridge</h2>
-          <p>The first version of RailWatch looked only at how the ground moved. It proposed one 300 m stretch and had no reading at the bridge. It stays here because the charts show why. Move across any of them to follow one spot on the map.</p>
+          <p>The first version of RailWatch looked only at how the ground moved. It proposed one 300 m stretch and had no reading at the bridge. The measurements below show where each radar view had usable readings.</p>
         </header>
         <ol class="result">
           <li><strong>13.7 km</strong><span>of railway checked, one spot every 100 m</span></li>
           <li><strong>300 m</strong><span>proposed by the first version, in one stretch</span></li>
           <li><strong>km 6.71</strong><span>the damaged bridge, outside that stretch and without a reading</span></li>
         </ol>
-        <details class="glossary">
-          <summary>New to satellite radar? The terms on this page in plain words</summary>
-          <dl>
-            <div><dt>Sentinel-1</dt><dd>A European radar satellite. It sees through cloud and at night and returns to the same ground on a fixed schedule.</dd></div>
-            <div><dt>Phase displacement</dt><dd>Ground motion towards or away from the satellite, read from the radar wave itself. Precise to millimetres.</dd></div>
-            <div><dt>Coherence</dt><dd>How alike the radar signal is between two passes, from 0 to 1. Below 0.30 the phase cannot be read. Water and dense vegetation score low.</dd></div>
-            <div><dt>Band</dt><dd>The normal range for one position, from eight to ten satellite pairs before the earthquake.</dd></div>
-            <div><dt>Track 146, Track 124</dt><dd>Two Sentinel-1 orbits that give two separate radar views of Sisak.</dd></div>
-            <div><dt>Image tracking</dt><dd>Finding how far a patch of the radar image moved between two passes. Coarser than phase, but it works without coherence.</dd></div>
-            <div><dt>MMI</dt><dd>Modified Mercalli Intensity, a scale of how hard the ground shook. VII is very strong, VIII is severe.</dd></div>
-            <div><dt>km on this page</dt><dd>Distance along the screened railway from its south-east end.</dd></div>
-          </dl>
-        </details>
         <div class="inspector">
           <div class="inspector-map">
             <div class="map-frame">
@@ -176,13 +184,13 @@
             </div>
           </div>
 
-          <div class="inspector-evidence">
+          <div class="inspector-evidence" data-stepper="First version">
             <h3>The stretch the first version proposed</h3>
             <div class="segments is-single" id="segment-list">
               <div class="segment-card"><span class="segment-id">A</span><span class="segment-range">km 7.71–8.01</span><span class="segment-extent">300 m between the first and last of 4 consecutive positions</span><span class="segment-evidence">Track 146 0.60–0.76 cm · Track 124 0.66–0.93 cm · 9–10 controls</span></div>
             </div>
 
-            <div class="rule">
+            <div class="rule" data-step-label="Selection rule">
               <div class="rule-text">
                 <h3>Its selection rule</h3>
                 <p>A stretch was proposed when both radar paths showed unusual ground movement of at least 0.5 cm at three spots in a row or more. Where the radar signal was too unsteady, there was no reading to test.</p>
@@ -198,34 +206,42 @@
               <div id="rule-strip" class="strip-host"></div>
             </div>
 
-            <div class="evidence" id="evidence">
-              <div class="evidence-top">
-                <h3>Satellite evidence</h3>
-                <ul class="key">
-                  <li><span class="swatch is-event"></span>Earthquake pair</li>
-                  <li><span class="swatch is-band"></span>Normal range from earlier pairs, the band</li>
-                  <li><span class="swatch is-flag"></span>Unusual: outside the band</li>
-                </ul>
-              </div>
-              <p class="small">Pre-earthquake pairs define local Tukey bands where at least eight controls were usable. The bands have no fixed confidence level.</p>
-              <div class="tabs" role="tablist" aria-label="Evidence type"></div>
-              <div class="evidence-body" id="evidence-body" role="tabpanel" tabindex="0">
-                <noscript>
-                  <img src="./petrinja/phase.png" alt="Two radar views of phase displacement and coherence compared with historical bands">
-                  <img src="./petrinja/tracking.png" alt="Two radar tracks and two window sizes using the 0.60 correlation cutoff">
-                  <img src="./petrinja/brightness.png" alt="VV and VH radar brightness changes in both views">
-                  <img src="./petrinja/terrain.png" alt="Modelled shaking and median terrain slope along the screened railway">
-                </noscript>
-              </div>
-              <details class="numbers">
-                <summary>Show the numbers for this view</summary>
-                <div class="evidence-table" tabindex="0"></div>
-              </details>
-              <p class="small">Sentinel-2 optical tracking was also run. The event pair gave no usable comparisons after the clear-pixel and matching checks.</p>
-            </div>
-
             <p class="field-note"><strong>Suggested check.</strong> Review track alignment, level and supporting ground through the stretch. The satellite measurements indicate differential ground motion near the railway. Field inspection determines whether the track was affected.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block is-raised" id="measured" aria-labelledby="measured-title">
+      <div class="shell">
+        <header class="section-head is-compact">
+          <p class="eyebrow">04 · The measurements</p>
+          <h2 id="measured-title">What the satellites measured</h2>
+          <p>Compare the event readings with earlier satellite pairs. Move along a chart to follow the same spot across measurements.</p>
+        </header>
+        <div class="evidence" id="evidence">
+          <div class="evidence-top">
+            <ul class="key">
+              <li><span class="swatch is-event"></span>Earthquake pair</li>
+              <li><span class="swatch is-band"></span>Normal range from earlier pairs, the band</li>
+              <li><span class="swatch is-flag"></span>Unusual: outside the band</li>
+            </ul>
+          </div>
+          <p class="small">Pre-earthquake pairs define local Tukey bands where at least eight controls were usable. The bands have no fixed confidence level.</p>
+          <div class="tabs" role="tablist" aria-label="Evidence type"></div>
+          <div class="evidence-body" id="evidence-body" role="tabpanel" tabindex="0">
+            <noscript>
+              <img src="./petrinja/phase.png" alt="Two radar views of phase displacement and coherence compared with historical bands">
+              <img src="./petrinja/tracking.png" alt="Two radar tracks and two window sizes using the 0.60 correlation cutoff">
+              <img src="./petrinja/brightness.png" alt="VV and VH radar brightness changes in both views">
+              <img src="./petrinja/terrain.png" alt="Modelled shaking and median terrain slope along the screened railway">
+            </noscript>
+          </div>
+          <details class="numbers">
+            <summary>Show the numbers for this view</summary>
+            <div class="evidence-table" tabindex="0"></div>
+          </details>
+          <p class="small">Sentinel-2 optical tracking was also run. The event pair gave no usable comparisons after the clear-pixel and matching checks.</p>
         </div>
       </div>
     </section>
@@ -233,7 +249,7 @@
     <section class="block" id="field" aria-labelledby="field-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">04 · On the ground</p>
+          <p class="eyebrow">05 · On the ground</p>
           <h2 id="field-title">The Kupa railway bridge</h2>
           <p>Damage was documented where the bridge meets the bank on the Sisak side, about km 6.7 on the checked railway.</p>
         </header>
@@ -271,7 +287,7 @@
     <section class="block is-raised" id="data" aria-labelledby="data-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">05 · Data</p>
+          <p class="eyebrow">06 · Data</p>
           <h2 id="data-title">Tables and sources</h2>
         </header>
         <div class="sources is-two">
@@ -305,7 +321,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><strong>Rail<span>Watch</span></strong> · Example briefing · Croatia 2020 · 12th CASSINI Hackathon</p>
+      <p><strong>Rail<span>Watch</span></strong> · Example briefing · Croatia 2020 · 12th CASSINI Hackathon · <a href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
       <p><a href="./index.html">Overview</a> · <a href="./index.html#examples">All examples</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>

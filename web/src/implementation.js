@@ -3,8 +3,9 @@
  * step, each drawn from the published Şekeroba data pack.
  */
 import {
-  createStore, domainFor, el, formatKm, formatValue, panelChart, ruleStrip, screenPositions, svgEl, xScale,
+  createStore, domainFor, el, formatKm, formatValue, panelChart, screenPositions, svgEl, xScale,
 } from './charts.js';
+import { createSelection, ruleControl, scoreChart, scoreKey } from './viewer.js';
 
 const REPORTS = 'https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/';
 const PUBLISHED_FENCE = 1.5;
@@ -110,37 +111,6 @@ function corridorFrame(report, lengthM) {
 
 const path = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
 
-/**
- * The hero picture: the corridor on its Sentinel-2 image with the proposed
- * segments drawn on the track, which is what an operator would receive.
- */
-export function initHeroMap(report, { lengthM }) {
-  const host = document.querySelector('#hero-map');
-  if (!host) return;
-  const frame = corridorFrame(report, lengthM);
-  const width = lengthM + 700;
-  const height = width / 1.32;
-  const root = svgEl('svg', {
-    viewBox: `${-width / 2} ${-height / 2} ${width} ${height}`, role: 'img',
-    'aria-label': 'Satellite image of the railway corridor with three stretches marked for inspection.',
-  });
-  root.append(svgEl('image', { ...frame.image, x: 0, y: 0, preserveAspectRatio: 'none' }));
-  root.append(svgEl('path', { class: 'corridor-casing', d: path(frame.line) }));
-  root.append(svgEl('path', { class: 'corridor-line', d: path(frame.line) }));
-  const chips = report.segments.features.map(({ properties: segment }, index) => {
-    const steps = [];
-    for (let at = segment.start_m; at <= segment.end_m; at += 25) steps.push(frame.at(at));
-    root.append(svgEl('path', { class: 'corridor-segment', d: path(steps) }));
-    const [x, y] = frame.at((segment.start_m + segment.end_m) / 2);
-    const chip = el('span', `corridor-chip${index % 2 ? ' is-below' : ''}`);
-    chip.append(el('b', '', segment.id), el('span', '', `km ${formatKm(segment.start_m)}–${formatKm(segment.end_m)}`));
-    chip.style.left = `${((x + width / 2) / width) * 100}%`;
-    chip.style.top = `${((y + height / 2) / height) * 100}%`;
-    return chip;
-  });
-  host.replaceChildren(root, ...chips);
-}
-
 function mountSampling({ controls, stats, graphic }, { report, lengthM }) {
   const frame = corridorFrame(report, lengthM);
   const width = lengthM + 900;
@@ -203,7 +173,7 @@ function mountSampling({ controls, stats, graphic }, { report, lengthM }) {
 }
 
 /** A select of panels with one chart that follows it. */
-function mountPanels(options, extras = () => []) {
+function mountPanels(options) {
   return ({ controls, stats, graphic, scene }, { panels, shared }) => {
     const select = choice(options.map(({ panel, label }) => [panel, label]));
     const host = el('div', 'impl-chart');
@@ -219,10 +189,10 @@ function mountPanels(options, extras = () => []) {
         ['Largest reading', `${formatValue(panel, largest.event)} at km ${formatKm(largest.chainage_m)}`],
       ]);
       dispose();
-      dispose = panelChart(host, panel, { ...shared, ...quiet(), height: 220 });
+      dispose = panelChart(host, { ...panel, title: option.label }, { ...shared, ...quiet(), height: 220 });
     };
     select.addEventListener('change', update);
-    controls.append(field('Measurement', select), ...extras());
+    controls.append(field('Measurement', select));
     graphic.append(host);
     update();
     return () => dispose();
@@ -234,23 +204,23 @@ const TRACK_14 = 'Sentinel-1 SLC · Track 14, ascending · 28 January–9 Februa
 const OPTICAL = 'Sentinel-2 L2A, band 8 · 25 January–9 February 2023';
 
 const mountTracking = mountPanels([
-  { panel: 'Track 21 range', label: 'Radar range, Track 21', scene: TRACK_21 },
-  { panel: 'Track 21 azimuth', label: 'Radar azimuth, Track 21', scene: TRACK_21 },
-  { panel: 'Track 14 range', label: 'Radar range, Track 14', scene: TRACK_14 },
-  { panel: 'Track 14 azimuth', label: 'Radar azimuth, Track 14', scene: TRACK_14 },
-  { panel: 'Optical 320 m', label: 'Optical, 320 m window', scene: OPTICAL },
-  { panel: 'Optical 480 m', label: 'Optical, 480 m window', scene: OPTICAL },
+  { panel: 'Track 21 range', label: 'Radar range difference · Track 21', scene: TRACK_21 },
+  { panel: 'Track 21 azimuth', label: 'Radar azimuth difference · Track 21', scene: TRACK_21 },
+  { panel: 'Track 14 range', label: 'Radar range difference · Track 14', scene: TRACK_14 },
+  { panel: 'Track 14 azimuth', label: 'Radar azimuth difference · Track 14', scene: TRACK_14 },
+  { panel: 'Optical 320 m', label: 'Optical displacement difference · 320 m window', scene: OPTICAL },
+  { panel: 'Optical 480 m', label: 'Optical displacement difference · 480 m window', scene: OPTICAL },
 ]);
 
 const RTC_21 = 'Sentinel-1 RTC · Track 21 · 29 January–10 February 2023';
 const RTC_14 = 'Sentinel-1 RTC · Track 14 · 28 January–9 February 2023';
 
 const mountBrightness = mountPanels([
-  { panel: 'Track 21 VH', label: 'VH, Track 21', scene: RTC_21 },
-  { panel: 'Track 21 VV', label: 'VV, Track 21', scene: RTC_21 },
-  { panel: 'Track 14 VH', label: 'VH, Track 14', scene: RTC_14 },
-  { panel: 'Track 14 VV', label: 'VV, Track 14', scene: RTC_14 },
-], () => [el('p', 'impl-equation', 'median | 10 × log₁₀ (after ÷ before) |')]);
+  { panel: 'Track 21 VH', label: 'Radar brightness change (VH) · Track 21', scene: RTC_21 },
+  { panel: 'Track 21 VV', label: 'Radar brightness change (VV) · Track 21', scene: RTC_21 },
+  { panel: 'Track 14 VH', label: 'Radar brightness change (VH) · Track 14', scene: RTC_14 },
+  { panel: 'Track 14 VV', label: 'Radar brightness change (VV) · Track 14', scene: RTC_14 },
+]);
 
 function mountCoherence({ controls, stats, graphic, scene }, { panels, shared }) {
   const select = choice([['Track 21 coherence', 'Track 21, descending'], ['Track 14 coherence', 'Track 14, ascending']]);
@@ -318,36 +288,22 @@ function mountBands({ controls, stats, graphic }, { panels, shared }) {
   return () => dispose();
 }
 
-function mountRule({ controls, stats, graphic }, { drivers, labels, left, lengthM, crossing }) {
-  const votes = slider({ min: 1, max: drivers.length, step: 1, value: PUBLISHED_RULE.votes });
-  const run = slider({ min: 1, max: 6, step: 1, value: PUBLISHED_RULE.run });
-  const host = el('div', 'strip-host');
-  let strip = null;
-  const update = (at) => {
-    const rule = { votes: Number(votes.value), run: Number(run.value) };
-    strip?.destroy();
-    strip = ruleStrip(host, { drivers, labels, left, lengthM, rule, crossing: at, interactive: false, ...quiet() });
-    const length = strip.segments.reduce((sum, s) => sum + s.properties.length_m, 0);
-    const caught = at === null ? null : strip.rows.find((row) => row.chainage_m === at)?.selected;
-    setStats(stats, [
-      ['Rule', `${rule.votes} of ${drivers.length}, ${rule.run} in a row`],
-      ['Segments', String(strip.segments.length)],
-      ['Track proposed', `${(length / 1000).toFixed(1)} of ${(lengthM / 1000).toFixed(1)} km`],
-      ...(caught === null ? [] : [['Documented crossing', caught ? 'Selected' : 'Missed']]),
-    ]);
-  };
-  let at = null;
-  const refresh = () => update(at);
-  votes.addEventListener('input', refresh);
-  run.addEventListener('input', refresh);
-  controls.append(
-    field('Measurements outside their band', votes, ['1 of 3', '3 of 3']),
-    field('Consecutive positions', run, ['1', '6']),
-  );
-  graphic.append(host);
-  refresh();
-  crossing().then((chainage) => { at = chainage; refresh(); }).catch(() => {});
-  return () => strip?.destroy();
+function mountRule({ controls, graphic }, { screen }) {
+  let active = true;
+  let dispose = () => {};
+  graphic.append(el('p', 'small', 'Loading the shared Türkiye replay…'));
+  screen.then((view) => {
+    if (!active) return;
+    const selection = createSelection(view);
+    const control = ruleControl(view, selection);
+    controls.replaceChildren(control);
+    graphic.replaceChildren(scoreKey(view));
+    const stop = scoreChart(graphic, view.charts[0], { view, selection, hover: createStore(null) });
+    dispose = () => { control.stop(); stop(); };
+  }).catch(() => {
+    if (active) graphic.replaceChildren(el('p', 'small', 'The shared Türkiye replay could not load.'));
+  });
+  return () => { active = false; dispose(); };
 }
 
 const STEPS = [
@@ -363,15 +319,15 @@ const STEPS = [
     id: 'tracking',
     scene: TRACK_21,
     title: 'Match image patches before and after',
-    text: 'Software follows small patches of the picture from one pass to the next and measures how far each one moved. It still works after strong shaking, when the finest radar method fails.',
+    text: 'Each reading compares the motion of two image patches centred 500 m apart. Radar range is along the viewing direction. Radar azimuth is along the flight path. For optical tracking, 320 m and 480 m are the sizes of the patches being matched.',
     link: [`${REPORTS}research/sekeroba_reproducibility_pilot_2026-11-27.md`, 'Read the Şekeroba pilot'],
     mount: mountTracking,
   },
   {
     id: 'brightness',
     scene: RTC_21,
-    title: 'Measure how the radar return changed',
-    text: 'We compare how bright the radar picture is before and after the earthquake, over each 500 m of line.',
+    title: 'Measure radar brightness change',
+    text: 'Each reading is the median absolute change in radar brightness, in decibels, across a 500 m railway section and its 120 m buffer. VV and VH are two radar polarizations.',
     link: [`${REPORTS}reproduce-inspector-report.md`, 'Reproduce the measurement tables'],
     mount: mountBrightness,
   },
@@ -393,24 +349,21 @@ const STEPS = [
   },
   {
     id: 'rule',
-    scene: 'Sentinel-1 Track 21 · range, azimuth and VH brightness',
-    title: 'Turn three measurements into inspection segments',
-    text: 'A spot is selected when enough of the three measurements leave their normal range, and a stretch is kept when enough neighbouring spots agree. Change both settings to see the list grow or shrink.',
+    scene: 'Shared Türkiye replay',
+    title: 'Compare each section with nearby track',
+    text: 'For each event pair and evidence family, subtract the flagged share nearby from the flagged share in the 500 m section. Sections with too little usable evidence remain undecided. Move the cutoff to see how the shortlist changes.',
     link: ['./turkiye.html#field', 'Compare with the documented crossing'],
     mount: mountRule,
   },
 ];
 
-export function initImplementation(report, { panels, drivers, labels, left, lengthM }) {
+export function initImplementation(report, { panels, lengthM }, screen) {
   const tablist = document.querySelector('#pipeline');
   const panel = document.querySelector('#step-panel');
   if (!tablist || !panel) return;
-  let crossing = null;
   const context = {
-    report, panels, drivers, labels, left, lengthM,
-    shared: { segments: report.segments.features, lengthM },
-    // The field layer is fetched only when a step asks for it.
-    crossing: () => (crossing ??= report.loadFieldComparison().then((f) => f.features[0].properties.chainage_m)),
+    report, panels, lengthM, screen,
+    shared: { segments: [], lengthM },
   };
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   let cleanup = () => {};

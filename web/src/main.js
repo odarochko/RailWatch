@@ -4,8 +4,9 @@ import { initBaseline, initImplementation } from './implementation.js';
 import { corridorContext, initCrossingFacts } from './inspector.js';
 import { initMonitorChart } from './monitor-chart.js';
 import { initExamples, initMonitorList } from './places.js';
-import { initSectionTabs } from './tabs.js';
-import { initTour, PLAIN_ROWS } from './tour.js';
+import { initSectionTabs, initSteppers } from './tabs.js';
+import { initTour } from './tour.js';
+import { loadTurkiyeScreen } from './viewer.js';
 
 // Sections that have moved keep their old links.
 const MOVED = { '#footprint': './turkiye.html#footprint', '#inspection': './turkiye.html#inspection', '#field': './turkiye.html#field', '#places': '#examples' };
@@ -14,16 +15,19 @@ if (moved) window.location.replace(moved);
 
 async function start() {
   document.documentElement.classList.add('has-js');
+  initSteppers();
   initSectionTabs();
   // The Türkiye example feeds the viewer, the walkthrough and the step demonstrations.
-  const corridor = loadInspectorReport().then((report) => ({ report, context: { ...corridorContext(report), ...PLAIN_ROWS } }));
-  initExamples({ corridor });
+  const corridor = loadInspectorReport().then((report) => ({ report, context: corridorContext(report) }));
+  const screen = corridor.then(({ report }) => loadTurkiyeScreen(report));
+  initExamples({ screen });
   initMonitorList().catch((error) => console.warn(error.message));
   initMonitorChart().catch((error) => console.warn(error.message));
   const { report, context } = await corridor;
-  initTour(report, context).catch((error) => console.warn(error.message));
-  initImplementation(report, context);
-  initBaseline(report, context);
+  initImplementation(report, context, screen);
+  initTour(context, await screen);
+  // Room for the written-out row names beside the comparison strip.
+  initBaseline(report, { ...context, left: 80 });
   await initCrossingFacts(report, context);
 }
 

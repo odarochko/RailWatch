@@ -1,9 +1,37 @@
 import L from 'leaflet';
 import { createStore, el } from './charts.js';
 import { baseTiles, calmMap, labelTiles, quietScrollZoom, satelliteTiles } from './map-kit.js';
-import { createSelection, drawView, loadCaseView, mainCharts, ruleControl, scoreChart, scoreKey, turkiyeView } from './viewer.js';
+import { createSelection, drawView, loadCaseView, mainCharts, ruleControl, scoreChart, scoreKey } from './viewer.js';
 
 const MONITOR = 'https://tey-33.github.io/railwatch/';
+/** Photos from each event, all from Wikimedia Commons under free licences. */
+const PHOTOS = {
+  tr: {
+    alt: "İslahiye seen from the air after the 6 February 2023 earthquake, with collapsed buildings along the streets.",
+    credit: "İslahiye after the earthquake, February 2023. Photo: Orhan Erkılıç (VOA), public domain",
+    page: "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Islahiye_after_the_7.8_magnitude_earthquake_in_Turkey.jpg"
+  },
+  hr: {
+    alt: "A damaged building in Petrinja after the 29 December 2020 earthquake, with its roof collapsed.",
+    credit: "Petrinja after the earthquake, December 2020. Photo: Slavica Gostić, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2020_Petrinja_earthquake_03.jpg"
+  },
+  gr: {
+    alt: "Larissa railway station, on the line RailWatch checked.",
+    credit: "Larissa railway station, on the checked line (2010). Photo: KARDO.FAMILY, CC BY 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:%CE%A3%CE%99%CE%94%CE%97%CE%A1._%CE%A3%CE%A4%CE%91%CE%98%CE%9C%CE%9F%CE%A3_%CE%9B%CE%91%CE%A1%CE%99%CE%A3%CE%91%CE%A3_16-12-2010_-_panoramio.jpg"
+  },
+  daniel: {
+    alt: "Drone view of the Thessaly plain under flood water after Storm Daniel, near Palamas.",
+    credit: "Flooded plain near Palamas, Thessaly, September 2023. Photo: Makis Theodorou, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Greece_Storm_Daniel_DJI_0188.jpg"
+  },
+  de: {
+    alt: "The destroyed railway along the Ahr at Dernau, a month after the flood, with debris over the track.",
+    credit: "The railway at Dernau, 14 August 2021. Photo: GerritR, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Dernau_nach_der_Hochwasserkatastrophe,_Blick_flussaufw%C3%A4rts_am_14._August_2021.jpg"
+  }
+};
 const KIND = { quake: 'Earthquake', flood: 'Flood' };
 
 /**
@@ -14,14 +42,10 @@ const EXAMPLES = [
   {
     id: 'tr', kind: 'quake', chip: 'Türkiye', title: 'Türkiye', when: '6 February 2023', where: 'near Türkoğlu',
     story: 'Two earthquakes in one day, magnitude 7.8 and 7.5.',
-    facts: [['4.4 km', 'of line checked'], ['3 stretches', 'to inspect first, 1.4 km'], ['Found', 'bent track was photographed inside stretch B', 'is-hit']],
+    facts: [['4.4 km', 'of line checked'], ['4 sections', 'for imagery review, 1.95 km'], ['Documented overlap', 'photographed track damage falls in section C', 'is-hit']],
     latLng: [37.2705, 36.7833], side: 'left', href: './turkiye.html', thumb: 'thumb-tr',
-    alt: 'Satellite view of the line in Türkiye with stretches A, B and C marked',
-    load: async ({ corridor }) => {
-      const { report, context } = await corridor;
-      const crossing = await report.loadFieldComparison().then((field) => field.features[0]).catch(() => null);
-      return turkiyeView(report, context, crossing);
-    },
+    alt: 'Satellite view of the line in Türkiye with shortlisted sections marked',
+    load: ({ screen }) => screen,
   },
   {
     id: 'hr', kind: 'quake', chip: 'Croatia', title: 'Croatia', when: '29 December 2020', where: 'Sisak',
@@ -121,7 +145,7 @@ export async function initMonitorList(host = document.querySelector('#place-moni
  * to its railway, and the panel shows the same facts, chart and selection
  * rule for every one of them.
  */
-export function initExamples({ corridor }, section = document.querySelector('#examples')) {
+export function initExamples({ screen }, section = document.querySelector('#examples')) {
   if (!section) return;
   const chips = section.querySelector('#example-tabs');
   const panel = section.querySelector('#example-panel');
@@ -133,7 +157,7 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
   /** One loaded example: its view and the stores its chart, map and slider share. */
   const open = (example) => {
     if (!loaded.has(example.id)) {
-      loaded.set(example.id, example.load({ corridor }).then((view) => ({ view, selection: createSelection(view), hover: createStore(null) })));
+      loaded.set(example.id, example.load({ screen }).then((view) => ({ view, selection: createSelection(view), hover: createStore(null) })));
     }
     return loaded.get(example.id);
   };
@@ -174,16 +198,13 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
 
   let drawn = null;
   let drawing = 0;
-  // The example whose line the map shows, or null on the overview. The panel's map button follows it.
+  // The example whose line the map shows, or null on the overview.
   let shown = null;
-  let toggle = null;
-  const labelToggle = () => { if (toggle) toggle.textContent = shown === chosen.get() ? '← All four countries' : 'Show the line on the map'; };
   const showOverview = () => {
     drawing += 1;
     drawn?.remove();
     drawn = null;
     shown = null;
-    labelToggle();
     section.classList.remove('is-detail');
     if (map.hasLayer(satellite)) map.removeLayer(satellite);
     base.addTo(map);
@@ -191,7 +212,7 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
     back.hidden = true;
     fitOverview(true);
   };
-  const showDetail = async (example) => {
+  const showDetail = async (example, { instant = false } = {}) => {
     const turn = (drawing += 1);
     const { view, selection, hover } = await open(example);
     if (turn !== drawing) return;
@@ -202,9 +223,9 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
     satellite.addTo(map);
     drawn = drawView(map, view, { selection, hover });
     shown = example.id;
-    labelToggle();
     back.hidden = false;
-    map.flyToBounds(drawn.bounds.pad(0.12), { animate: !calm, duration: 1.3 });
+    if (instant) map.fitBounds(drawn.bounds.pad(0.12), { animate: false });
+    else map.flyToBounds(drawn.bounds.pad(0.12), { animate: !calm, duration: 1.3 });
   };
   back.addEventListener('click', showOverview);
 
@@ -224,8 +245,15 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
   const render = (example) => {
     cleanup.forEach((stop) => stop());
     cleanup = [];
-    const shot = el('img', 'example-shot');
-    Object.assign(shot, { src: new URL(`${import.meta.env.BASE_URL}gallery/${example.thumb}.webp`, document.baseURI).href, alt: example.alt, width: 640, height: 360 });
+    const photo = PHOTOS[example.id];
+    const shot = el('figure', 'example-photo');
+    const image = el('img', 'example-shot');
+    Object.assign(image, { src: new URL(`${import.meta.env.BASE_URL}gallery/photos/${example.id}.jpg`, document.baseURI).href, alt: photo.alt, width: 640, height: 480, loading: 'lazy' });
+    const credit = el('figcaption', '');
+    const link = el('a', '', photo.credit);
+    Object.assign(link, { href: photo.page, rel: 'noopener' });
+    credit.append(link);
+    shot.append(image, credit);
     const eyebrow = el('p', 'eyebrow');
     eyebrow.append(el('span', `kind is-${example.kind}`, KIND[example.kind]), ` ${example.when} · ${example.where}`);
     const facts = el('dl', 'example-facts');
@@ -242,16 +270,7 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
     const actions = el('p', 'example-actions');
     const go = el('a', 'button', 'Open the full example →');
     go.href = example.href;
-    // One button, both ways: to this example's line on the satellite picture, and back to the map of all of them.
-    const zoom = el('button', 'button is-quiet');
-    zoom.type = 'button';
-    zoom.addEventListener('click', () => {
-      if (shown === example.id) showOverview(); else showDetail(example);
-      host.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-    });
-    toggle = zoom;
-    labelToggle();
-    actions.append(go, zoom);
+    actions.append(go);
     const text = el('div', 'example-text');
     text.append(eyebrow, el('h3', '', example.title), el('p', 'example-story', example.story));
     const head = el('div', 'example-head');
@@ -264,8 +283,8 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
       const first = selection.get().stretches[0];
       const chart = charts.find((item) => item.pieces.some((piece) => piece.key === first?.key || first?.pieces?.has(piece.key))) ?? charts[0];
       chartHost.replaceChildren(el('p', 'small', `${view.scale}.`), scoreKey(view));
-      cleanup.push(scoreChart(chartHost, chart, { view, selection, hover }));
-      if (view.charts.length > 1) chartHost.append(el('p', 'small', `${chart.name} of ${view.charts.length} is drawn here. The full example shows them all.`));
+      cleanup.push(scoreChart(chartHost, chart, { view, selection, hover, height: 96 }));
+      if (view.charts.length > 1) chartHost.append(el('p', 'small', `${chart.name} shown here. All tracks in the full example.`));
       const idle = readout.textContent;
       cleanup.push(hover.subscribe((item) => { readout.textContent = item?.tip ?? idle; }));
       const control = ruleControl(view, selection);
@@ -288,4 +307,6 @@ export function initExamples({ corridor }, section = document.querySelector('#ex
   };
   chosen.subscribe(reflect);
   reflect(chosen.get());
+  // Every example opens on its own railway, the first one included. "All four countries" goes back to the overview.
+  showDetail(EXAMPLES.find((example) => example.id === chosen.get()), { instant: true });
 }

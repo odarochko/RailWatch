@@ -16,20 +16,26 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./index.html" aria-label="RailWatch, overview">Rail<span>Watch</span></a>
+      <details class="nav-switch">
+        <summary><span class="nav-switch-hint">Example</span><strong>Greece</strong><span class="nav-switch-kind">Earthquake · 2021</span></summary>
+        <div class="nav-switch-menu">
+          <ul aria-label="Examples">
+            <li><a href="./turkiye.html"><strong>Türkiye</strong><span>Earthquake · 2023</span></a></li>
+            <li><a href="./croatia.html"><strong>Croatia</strong><span>Earthquake · 2020</span></a></li>
+            <li><a href="./greece.html" aria-current="page"><strong>Greece</strong><span>Earthquake · 2021</span></a></li>
+            <li><a href="./storm-daniel.html"><strong>Greece</strong><span>Flood · 2023</span></a></li>
+            <li><a href="./ahr-valley.html"><strong>Germany</strong><span>Flood · 2021</span></a></li>
+          </ul>
+          <a class="nav-switch-all" href="./index.html#examples">All examples on the map</a>
+        </div>
+      </details>
       <nav aria-label="Sections">
         <a href="./index.html">Overview</a>
-        <span class="nav-places" role="group" aria-label="Examples">
-          <a href="./turkiye.html">Türkiye</a>
-          <a href="./croatia.html">Croatia</a>
-          <a href="./greece.html" aria-current="page">Greece</a>
-          <a href="./storm-daniel.html">Greece flood</a>
-          <a href="./ahr-valley.html">Germany</a>
-        </span>
         <a href="#region">The event</a>
         <a href="#screen">The list</a>
+        <a href="#measured">Measurements</a>
         <a href="#field">On the ground</a>
         <a href="#data">Data</a>
-        <a class="nav-out" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -57,6 +63,19 @@
           <div><dt>On the list: 500 m between km 0.50 and 1.00</dt><dd>1 stretch</dd></div>
           <div><dt>Largest ground movement measured between two points 500 m apart</dt><dd>0.85 mm</dd></div>
         </dl>
+        <details class="glossary">
+          <summary>New to satellite radar? The terms on this page in plain words</summary>
+          <dl>
+            <div><dt>Sentinel-1</dt><dd>Radar satellites that can observe the surface at night and through clouds.</dd></div>
+            <div><dt>Coherence</dt><dd>How similar the radar signals were between two passes. Low coherence can flag surface change and leave too little signal for phase displacement.</dd></div>
+            <div><dt>Phase displacement</dt><dd>Ground motion toward or away from the satellite, estimated from radar phase. The charts compare the motion of two points 500 m apart.</dd></div>
+            <div><dt>Radar brightness change</dt><dd>How much the strength of the radar return changed. VV and VH are two ways of measuring it. Water, wet soil and vegetation can all affect it.</dd></div>
+            <div><dt>Historical band</dt><dd>A screening range based on earlier satellite pairs at the same location. A reading outside it is unusual for those dates.</dd></div>
+            <div><dt>Nearby-track cutoff</dt><dd>A section stands out when the share of flagged 100 m cells is enough higher than on nearby track. The cutoff is measured in percentage points.</dd></div>
+            <div><dt>Radar image tracking</dt><dd>Matching image patches between passes to estimate how far they shifted. The matching window is the size of each patch.</dd></div>
+            <div><dt>MMI</dt><dd>Modified Mercalli Intensity, a scale of how strongly the ground shook.</dd></div>
+          </dl>
+        </details>
       </div>
     </section>
 
@@ -129,42 +148,41 @@
             <p class="small">Run on ordinary weeks, the same rule lists 0.73 stretches per 10 km of this line. After the earthquakes it listed 1.8.</p>
           </div>
         </div>
-        <h3 class="plots-title">What the satellites measured</h3>
-        <div class="plot-list">
-          <figure class="plot-row">
-            <div class="paper"><a href="./thessaly/phase-coherence.png"><img src="./gallery/gr-plot.webp" width="1362" height="741" loading="lazy" alt="Ground movement difference and radar signal steadiness along the railway, each against its normal range."></a></div>
-            <figcaption>
-              <p class="eyebrow">Ground movement and signal quality</p>
-              <h3>The ground moved by less than a millimetre</h3>
-              <p>Top: the difference in ground movement between points 500 m apart. The largest was 0.85 mm, inside the normal range.</p>
-              <p>Bottom: how steady the radar signal stayed. It dropped below normal at 12 spots, which lowers confidence there and says nothing about damage.</p>
-            </figcaption>
-          </figure>
-          <figure class="plot-row">
-            <div class="paper"><a href="./thessaly/brightness.png"><img src="./thessaly/brightness.png" width="1395" height="775" loading="lazy" alt="Change in radar brightness along the railway against its normal range, for two channels."></a></div>
-            <figcaption>
-              <p class="eyebrow">Radar brightness</p>
-              <h3>The surface looked the same</h3>
-              <p>How much the radar picture of the ground changed. One of the two channels left its normal range at two spots. The other at none.</p>
-            </figcaption>
-          </figure>
-          <figure class="plot-row">
-            <div class="paper is-tall"><a href="./thessaly/tracking.png"><img src="./thessaly/tracking.png" width="1395" height="1550" loading="lazy" alt="Radar image tracking results for two window sizes and two matching settings."></a></div>
-            <figcaption>
-              <p class="eyebrow">Image tracking</p>
-              <h3>One result depends on the setting</h3>
-              <p>Tracking follows how patches of the picture moved. With one setting two neighbouring spots stood out. With the other, neither did. A result that depends on the setting earns a closer look, not an alarm.</p>
-            </figcaption>
-          </figure>
-        </div>
         <p class="field-note"><strong>Suggested check.</strong> Compare before-and-after pictures and the railway company’s records at the listed stretches. Being off the list does not clear a stretch, and sending a crew needs more evidence than this.</p>
       </div>
     </section>
 
+    <section class="block is-raised" id="measured" aria-labelledby="measured-title">
+      <div class="shell">
+        <header class="section-head is-compact">
+          <p class="eyebrow">03 · The measurements</p>
+          <h2 id="measured-title">What the satellites measured</h2>
+          <p>Every 100 m along the line, each measurement from the earthquake pair against its own normal range from earlier pairs. Move along a chart to read a spot; all charts follow the same cursor.</p>
+        </header>
+        <div class="evidence" id="evidence" data-evidence="thessaly">
+          <div class="evidence-top">
+            <ul class="key">
+              <li><span class="swatch is-event"></span>Earthquake pair</li>
+              <li><span class="swatch is-band"></span>Normal range from earlier pairs, the band</li>
+              <li><span class="swatch is-flag"></span>Unusual: outside the band</li>
+            </ul>
+          </div>
+          <p class="small" data-axis-note>Positions run every 100 m along the checked railway.</p>
+          <div class="tabs" role="tablist" aria-label="Evidence type"></div>
+          <div class="evidence-body" id="evidence-body" role="tabpanel" tabindex="0">
+            <noscript><img src="./thessaly/phase-coherence.png" alt="Ground movement difference and radar signal steadiness along the railway, each against its normal range."><img src="./thessaly/brightness.png" alt="Change in radar brightness along the railway against its normal range."><img src="./thessaly/tracking.png" alt="Radar image tracking results for two window sizes and two matching settings."></noscript>
+          </div>
+          <details class="numbers">
+            <summary>Show the numbers for this view</summary>
+            <div class="evidence-table" tabindex="0"></div>
+          </details>
+        </div>
+      </div>
+    </section>
     <section class="block" id="field" aria-labelledby="field-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">03 · On the ground</p>
+          <p class="eyebrow">04 · On the ground</p>
           <h2 id="field-title">No record to compare against</h2>
         </header>
         <div class="field-layout">
@@ -177,7 +195,7 @@
             <p class="field-links"><a href="https://edcm.edu.gr/images/docs/newsletters/Newsletter_22_2021-Thessaly-EQs.pdf" rel="noopener">Thessaly earthquake field report <span aria-hidden="true">↗</span></a></p>
             <p class="stops"><strong>What we take from it.</strong> Larissa is also where RailWatch learned its limits. Tried on thirteen quiet periods, a simpler rule flagged as much track in ordinary weeks as during the earthquakes. That is why every spot is now compared with its own history. <a href="./index.html#experiments">See what we tested</a></p>
           </div>
-          <figure class="shot"><img src="./gallery/thumb-gr.webp" width="640" height="360" loading="lazy" alt="Close view of stretch A on the railway in Larissa."><figcaption>Stretch A, close up.</figcaption></figure>
+          <figure class="shot is-photo"><img src="./gallery/photos/gr.jpg" width="1280" height="853" loading="lazy" alt="Larissa railway station, on the line RailWatch checked."><figcaption><a href="https://commons.wikimedia.org/wiki/File:%CE%A3%CE%99%CE%94%CE%97%CE%A1._%CE%A3%CE%A4%CE%91%CE%98%CE%9C%CE%9F%CE%A3_%CE%9B%CE%91%CE%A1%CE%99%CE%A3%CE%91%CE%A3_16-12-2010_-_panoramio.jpg" rel="noopener">Larissa railway station, on the checked line (2010). Photo: KARDO.FAMILY, CC BY 3.0</a>, via Wikimedia Commons.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -185,7 +203,7 @@
     <section class="block is-raised" id="data" aria-labelledby="data-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">04 · Data</p>
+          <p class="eyebrow">05 · Data</p>
           <h2 id="data-title">Tables and sources</h2>
         </header>
         <div class="sources is-two">
@@ -217,7 +235,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><strong>Rail<span>Watch</span></strong> · Example · Greece 2021 · 12th CASSINI Hackathon</p>
+      <p><strong>Rail<span>Watch</span></strong> · Example · Greece 2021 · 12th CASSINI Hackathon · <a href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
       <p><a href="./index.html">Overview</a> · <a href="./index.html#examples">All examples</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>

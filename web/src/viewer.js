@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { createStore, el, screenPositions, segmentsFromRows, svgEl } from './charts.js';
+import { createStore, el, svgEl } from './charts.js';
 
 /**
  * One way of showing every example. An example is reduced to a `view`: the
@@ -120,7 +120,7 @@ export async function loadCaseView(dir, { route, anchors, marks = [] } = {}) {
     scale: 'How much more of each 500 m stretch changed than the track around it',
     rule: {
       min: 0.05, max: 0.95, step: 0.05, value: published,
-      say: (value) => ['On the list: stretches where ', `${Math.round(value * 100)}%`, ' more spots changed than on the track around them.'],
+      say: (value) => ['On the list: sections with an unusual share more than ', `${Math.round(value * 100)} percentage points`, ' above nearby track.'],
     },
     select(value) {
       const picked = pieces.filter((piece) => !piece.open && piece.value > value + 1e-9).sort((a, b) => b.value - a.value || a.rank - b.rank);
@@ -134,56 +134,15 @@ export async function loadCaseView(dir, { route, anchors, marks = [] } = {}) {
   };
 }
 
-/**
- * A view of the Türkiye example, which runs on the first rule: a spot counts
- * when enough of its three measurements are unusual, and three such spots in
- * a row make a stretch.
- */
-export function turkiyeView(report, { drivers, lengthM }, crossing) {
-  const samples = new Map(report.samples.features.map(({ properties, geometry }) => [properties.chainage_m, [geometry.coordinates[1], geometry.coordinates[0]]]));
-  const base = screenPositions(drivers, { votes: drivers.length + 1 });
-  const pieces = base.map((row) => ({
-    key: `spot:${row.chainage_m}`, chainage: row.chainage_m, hits: row.hits,
-    startM: Math.max(row.chainage_m - 50, 0), endM: Math.min(row.chainage_m + 50, lengthM),
-    value: row.hits / drivers.length, open: false, water: false,
-    tip: `km ${km(row.chainage_m)} · ${row.hits} of ${drivers.length} measurements unusual`,
-  }));
-  const assessed = report.localRoute.features.filter((feature) => feature.properties.role === 'assessed_railway');
-  const mark = crossing ? [{ atM: crossing.properties.chainage_m, label: 'Damage found', latLng: [crossing.geometry.coordinates[1], crossing.geometry.coordinates[0]] }] : [];
-  return {
-    lines: lineStrings({ features: assessed }), leads: [], marks: mark,
-    charts: [{ id: 'tr', name: '', pieces, lengthM, marks: mark }],
-    ticks: [[0, '0'], [1 / 3, '1'], [2 / 3, '2'], [1, '3']],
-    scale: 'How many of three measurements were unusual at each 100 m spot',
-    runs: true,
-    rule: {
-      min: 1 / 3, max: 1, step: 1 / 3, value: 2 / 3,
-      say: (value) => ['On the list: three spots in a row where at least ', `${Math.round(value * drivers.length)} of ${drivers.length}`, ' measurements are unusual.'],
-    },
-    select(value) {
-      const votes = Math.max(1, Math.round(value * drivers.length));
-      const rows = screenPositions(drivers, { votes });
-      const letters = new Map();
-      const stretches = segmentsFromRows(rows, lengthM).map(({ properties: s }) => {
-        const inside = pieces.filter((piece) => piece.chainage > s.start_m && piece.chainage < s.end_m);
-        const points = inside.map((piece) => samples.get(piece.chainage)).filter(Boolean);
-        const first = samples.get(inside[0].chainage - 100);
-        const last = samples.get(inside.at(-1).chainage + 100);
-        const latLngs = [first ? between(first, points[0]) : points[0], ...points, last ? between(points.at(-1), last) : points.at(-1)];
-        const middle = inside[Math.floor((inside.length - 1) / 2)];
-        letters.set(middle.key, s.id);
-        return {
-          key: `run:${s.start_m}`, letter: s.id, latLngs, centre: samples.get(middle.chainage), pieces: new Set(inside.map((piece) => piece.key)),
-          tip: `${s.id} · ${kmRange(s.start_m, s.end_m)} · ${s.positions} spots in a row`, range: kmRange(s.start_m, s.end_m),
-          sub: `${s.length_m} m`, facts: [`${s.positions} spots in a row`, `${votes} of ${drivers.length} measurements or more`], lengthM: s.length_m,
-        };
-      });
-      return {
-        value: votes / drivers.length, letters, stretches,
-        states: new Map(pieces.map((piece, index) => [piece.key, rows[index].selected ? 'listed' : rows[index].hits >= votes ? 'short' : 'below'])),
-      };
-    },
-  };
+/** Load the unified Türkiye replay and its documented field location. */
+export async function loadTurkiyeScreen(report) {
+  const marks = await report.loadFieldComparison().then(({ features }) => features.map(({ geometry, properties }) => ({
+    track: 'Şekeroba',
+    atM: properties.chainage_m,
+    latLng: [...geometry.coordinates].reverse(),
+    label: properties.label,
+  }))).catch(() => []);
+  return loadCaseView('data/sekeroba', { route: 'unified-route.geojson', marks });
 }
 
 /** The current list for a view, starting from the published rule. */
@@ -273,7 +232,6 @@ export function scoreKey(view) {
   const item = (className, text) => { const li = el('li'); li.append(el('span', `swatch ${className}`), text); return li; };
   list.append(item('is-outside', 'On the list'), item('is-within', 'Not on the list'), item('is-cutoff', 'Threshold'));
   const pieces = view.charts.flatMap((chart) => chart.pieces);
-  if (view.runs) list.append(item('is-short', 'Unusual, but fewer than three in a row'));
   if (pieces.some((piece) => piece.open)) list.append(item('is-gap', 'Too few readings to decide'));
   if (pieces.some((piece) => piece.water)) list.append(item('is-water', 'Next to mapped flood water'));
   if (view.charts.some((chart) => chart.marks.length)) list.append(item('is-mark', 'Documented damage'));

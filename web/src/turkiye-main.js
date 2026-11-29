@@ -1,6 +1,7 @@
+import { initSteppers } from './tabs.js';
 import './base.js';
 import { loadInspectorReport } from './inspector-data.js';
-import { initHeroMap } from './implementation.js';
+import { initCase } from './case.js';
 import { initInspector } from './inspector.js';
 import { initRegionalMap } from './regional-map.js';
 
@@ -11,9 +12,8 @@ const catalogUrl = new URL(
 async function start() {
   document.documentElement.classList.add('has-js');
   const report = await loadInspectorReport();
-  const corridor = initInspector(report);
-  initHeroMap(report, corridor);
-  await initRegionalMap(report, catalogUrl);
+  initInspector(report);
+  await Promise.all([initCase(), initRegionalMap(report, catalogUrl)]);
 }
 
 // The page stays readable as a static report if its datasets fail to load.
@@ -21,3 +21,5 @@ start().catch((error) => {
   document.documentElement.classList.add('data-failed');
   console.warn(error.message);
 });
+
+initSteppers();

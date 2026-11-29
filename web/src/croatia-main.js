@@ -1,3 +1,4 @@
+import { initSteppers } from './tabs.js';
 import './base.js';
 import { initCase } from './case.js';
 import { loadCroatiaReport } from './croatia-data.js';
@@ -15,3 +16,5 @@ start().catch((error) => {
   document.documentElement.classList.add('data-failed');
   console.warn(error.message);
 });
+
+initSteppers();
