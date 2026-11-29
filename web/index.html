@@ -30,9 +30,13 @@
       <div class="shell">
         <p class="eyebrow">Copernicus satellite data · 12th CASSINI Hackathon</p>
         <h1>After an earthquake or flood, <em>which track do you check first?</em></h1>
-        <p class="top-sub">RailWatch compares usable satellite readings along the railway and suggests where to review imagery first.</p>
+        <p class="top-sub">RailWatch reads the whole line from space and marks the stretches to look at first.</p>
+        <p class="top-actions">
+          <a class="button" href="#examples">See it on five real disasters <span aria-hidden="true">↓</span></a>
+          <a class="button is-quiet" href="#about">How it works</a>
+        </p>
         <figure class="linechart">
-          <div class="lc-track" role="img" aria-label="Four shortlisted railway sections. Documented track damage at km 2.20 falls inside one of them.">
+          <div class="lc-track" role="img" aria-label="A 4.4 km railway line with four stretches marked to look at first. Documented track damage at km 2.20 lies inside one of them, stretch C.">
             <span class="lc-seg" style="--a:0;--w:11.24">B</span>
             <span class="lc-seg" style="--a:44.94;--w:11.24">C</span>
             <span class="lc-seg" style="--a:67.42;--w:11.24">D</span>
@@ -40,7 +44,7 @@
             <span class="lc-mark" style="--a:49.44"><span>documented damage</span></span>
           </div>
           <div class="lc-axis" aria-hidden="true"><span style="--a:0">km 0</span><span style="--a:22.47">1</span><span style="--a:44.94">2</span><span style="--a:67.42">3</span><span style="--a:100">4.45</span></div>
-          <figcaption><strong>Şekeroba, Türkiye.</strong> The shared rule shortlisted four sections for imagery review. Section C contains the documented damage at km 2.20.</figcaption>
+          <figcaption><strong>A real result.</strong> Türkiye, February 2023: four stretches of a 4.4 km line to look at first, lettered from the top of the list. Field teams photographed bent track inside stretch C.</figcaption>
         </figure>
       </div>
     </section>
@@ -152,7 +156,7 @@
         <div class="tab-panel" id="walkthrough" role="tabpanel" aria-labelledby="tab-walkthrough" tabindex="0">
           <header class="section-head is-panel">
             <h3>One earthquake, from shaking map to inspection list</h3>
-            <p>Türkiye, 6 February 2023. 4.4 km of railway near Türkoğlu. This walkthrough uses the shared rule tested on all five cases.</p>
+            <p>Türkiye, 6 February 2023. 4.4 km of railway near Türkoğlu, real data, with the same rule as every example.</p>
           </header>
           <ol class="tour" data-stepper="Walkthrough steps" data-stepper-no-arrows>
             <li class="tour-step" data-step-label="Shaking map">
@@ -163,7 +167,7 @@
               </figure>
             </li>
             <li class="tour-step" data-step-label="Satellite readings">
-              <div class="tour-copy"><span class="tour-n">2</span><h4>Try to measure every 100 m</h4><p>Usable measurements are compared with historical pairs at the same location. The plots show examples of the radar evidence.</p><p><strong>Metrics used</strong> · Radar range and azimuth tracking, VV and VH brightness change, radar coherence, and optical tracking.</p></div>
+              <div class="tour-copy"><span class="tour-n">2</span><h4>The satellites measure every 100 m</h4><p>Each reading is set against what is normal at that spot, known from earlier passes. Where the line leaves its grey band, something changed.</p><p class="small">Three of the measurements are drawn here. The list also uses the ground shift along the satellite’s path and tracking in satellite photos.</p></div>
               <div class="tour-figure">
                 <ul class="key">
                   <li><span class="swatch is-event"></span>After the earthquake</li>
@@ -174,7 +178,7 @@
               </div>
             </li>
             <li class="tour-step" data-step-label="Stretches">
-              <div class="tour-copy"><span class="tour-n">3</span><h4>Compare with nearby track</h4><p>For each type of evidence and event pair, compare the share of unusual 100 m cells in each 500 m section with nearby track. Four sections exceeded the cutoff of 30 percentage points.</p></div>
+              <div class="tour-copy"><span class="tour-n">3</span><h4>Stretches that stand out go on the list</h4><p>The line is cut into 500 m stretches. A stretch is listed when it has clearly more unusual spots than the track next to it. Four are: 1.95 km to look at first, out of 4.4 km.</p></div>
               <div class="tour-figure">
                 <div id="tour-strip"></div>
                 <ul class="stretches">
@@ -186,14 +190,14 @@
               </div>
             </li>
             <li class="tour-step" data-step-label="On the ground">
-              <div class="tour-copy"><span class="tour-n">4</span><h4>The shortlist includes documented damage</h4><p>The photographed track damage at km 2.20 falls inside section C. Track 14 coherence loss flagged 4 of 5 cells there, compared with 8 of 20 nearby.</p></div>
+              <div class="tour-copy"><span class="tour-n">4</span><h4>The field team found damage inside one</h4><p>Bent track was photographed at km 2.20, inside stretch C. There 4 of 5 spots looked unusual, against 8 of 20 on the track next to it.</p></div>
               <div class="tour-figure">
                 <dl class="pairs is-three">
-                  <div><dt>Flagged in section C</dt><dd><strong>80%</strong>4 of 5 cells</dd></div>
-                  <div><dt>Flagged nearby</dt><dd><strong>40%</strong>8 of 20 cells</dd></div>
-                  <div><dt>Difference</dt><dd><strong>40 points</strong>above the 30-point cutoff</dd></div>
+                  <div><dt>Unusual in stretch C</dt><dd><strong>80%</strong>4 of 5 spots</dd></div>
+                  <div><dt>Unusual on the track next to it</dt><dd><strong>40%</strong>8 of 20 spots</dd></div>
+                  <div><dt>Stands out by</dt><dd><strong>40 points</strong>the list takes more than 30</dd></div>
                 </dl>
-                <p>Coherence measures how similar the radar returns are between passes. The field photograph documents the damaged track separately.</p>
+                <p>What stood out here was the radar signal, which stayed far less steady between the two passes than is normal for these spots. The photograph is a separate record and was not used to make the list.</p>
               </div>
             </li>
           </ol>
@@ -201,7 +205,7 @@
         <div class="tab-panel" id="try" role="tabpanel" aria-labelledby="tab-try" tabindex="0">
           <header class="section-head is-panel">
             <h3>Try it yourself</h3>
-            <p>Explore the real <a href="./turkiye.html">Türkiye</a> measurements. In the final step, change the nearby-track cutoff and watch the shared shortlist update.</p>
+            <p>Explore the real <a href="./turkiye.html">Türkiye</a> measurements. In the last step, move the slider and watch the list change.</p>
           </header>
           <div class="line" id="pipeline" role="tablist" aria-label="Processing steps">
             <button type="button" role="tab" class="station" id="step-sampling" aria-controls="step-panel" aria-selected="true"><span class="stop">1</span><span class="station-name">Sample the line</span></button>
@@ -237,7 +241,7 @@
                   <li>Measure how the ground moved between the passes</li>
                   <li>Compare points 500&nbsp;m apart along the track</li>
                   <li>Check every 100&nbsp;m against its own history</li>
-                  <li>Keep 500 m sections with a higher share of flagged cells than nearby track</li>
+                  <li>Keep the 500&nbsp;m stretches that stand out from the track next to them</li>
                 </ol>
               </section>
               <section class="flow-col is-out">
@@ -488,6 +492,21 @@
               </dl>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ask" id="ask" aria-labelledby="ask-title">
+      <div class="shell">
+        <div class="ask-inner">
+          <div>
+            <h2 id="ask-title">Want to try it on your line?</h2>
+            <p>Tell us which line and when the disaster struck. The track map and the satellite pictures are public, so nothing has to be installed on the track.</p>
+          </div>
+          <p class="ask-actions">
+            <a class="button" href="https://github.com/oleksastepaniuk/RailWatch" rel="noopener">Write to the team on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button is-quiet" href="#roadmap">Read the limits first</a>
+          </p>
         </div>
       </div>
     </section>

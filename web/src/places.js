@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import { createStore, el } from './charts.js';
 import { baseTiles, calmMap, labelTiles, quietScrollZoom, satelliteTiles } from './map-kit.js';
-import { createSelection, drawView, loadCaseView, mainCharts, ruleControl, scoreChart, scoreKey } from './viewer.js';
+import { createSelection, drawView, loadCaseView, mainCharts, ruleControl, STRIP_HOW, stripKey, stripReadout, trackStrip } from './viewer.js';
 
 const MONITOR = 'https://tey-33.github.io/railwatch/';
 /** Photos from each event, all from Wikimedia Commons under free licences. */
@@ -42,15 +42,15 @@ const EXAMPLES = [
   {
     id: 'tr', kind: 'quake', chip: 'Türkiye', title: 'Türkiye', when: '6 February 2023', where: 'near Türkoğlu',
     story: 'Two earthquakes in one day, magnitude 7.8 and 7.5.',
-    facts: [['4.4 km', 'of line checked'], ['4 sections', 'for imagery review, 1.95 km'], ['Documented overlap', 'photographed track damage falls in section C', 'is-hit']],
+    facts: [['4.4 km', 'of line checked'], ['4 stretches', 'to look at first, 1.95 km'], ['Damage on the list', 'photographed bent track lies inside stretch C', 'is-hit']],
     latLng: [37.2705, 36.7833], side: 'left', href: './turkiye.html', thumb: 'thumb-tr',
-    alt: 'Satellite view of the line in Türkiye with shortlisted sections marked',
+    alt: 'Satellite view of the line in Türkiye with the listed stretches marked',
     load: ({ screen }) => screen,
   },
   {
     id: 'hr', kind: 'quake', chip: 'Croatia', title: 'Croatia', when: '29 December 2020', where: 'Sisak',
     story: 'A magnitude 6.4 earthquake damaged the railway bridge over the Kupa.',
-    facts: [['13.7 km', 'of line checked'], ['4 stretches', 'to look at first, 2.0 km'], ['Found', 'the damaged bridge is inside stretch A', 'is-hit']],
+    facts: [['13.7 km', 'of line checked'], ['4 stretches', 'to look at first, 2.0 km'], ['Damage on the list', 'the damaged bridge lies inside stretch A', 'is-hit']],
     latLng: [45.4835, 16.379], side: 'right', href: './croatia.html', thumb: 'thumb-hr',
     alt: 'Satellite view of the railway crossing the river Kupa at Sisak, with stretch A in orange',
     load: () => loadCaseView('petrinja', { route: 'screened-track.geojson', marks: [{ track: '1', atM: 6690, latLng: [45.473697, 16.380594], label: 'Damaged bridge' }] }),
@@ -157,7 +157,7 @@ export function initExamples({ screen }, section = document.querySelector('#exam
   /** One loaded example: its view and the stores its chart, map and slider share. */
   const open = (example) => {
     if (!loaded.has(example.id)) {
-      loaded.set(example.id, example.load({ screen }).then((view) => ({ view, selection: createSelection(view), hover: createStore(null) })));
+      loaded.set(example.id, example.load({ screen }).then((view) => ({ view, selection: createSelection(view), hover: createStore(null), pin: createStore(null) })));
     }
     return loaded.get(example.id);
   };
@@ -214,14 +214,14 @@ export function initExamples({ screen }, section = document.querySelector('#exam
   };
   const showDetail = async (example, { instant = false } = {}) => {
     const turn = (drawing += 1);
-    const { view, selection, hover } = await open(example);
+    const { view, selection, hover, pin } = await open(example);
     if (turn !== drawing) return;
     drawn?.remove();
     section.classList.add('is-detail');
     if (map.hasLayer(base)) map.removeLayer(base);
     if (map.hasLayer(labels)) map.removeLayer(labels);
     satellite.addTo(map);
-    drawn = drawView(map, view, { selection, hover });
+    drawn = drawView(map, view, { selection, hover, pin });
     shown = example.id;
     back.hidden = false;
     if (instant) map.fitBounds(drawn.bounds.pad(0.12), { animate: false });
@@ -264,9 +264,9 @@ export function initExamples({ screen }, section = document.querySelector('#exam
     });
     const evidence = el('section', 'example-evidence');
     const chartHost = el('div', 'example-chart');
-    const readout = el('p', 'example-readout small', 'Point at a bar to read it.');
+    const readout = el('div', 'example-readout');
     const ruleHost = el('div');
-    evidence.append(el('h4', '', 'Satellite evidence'), chartHost, readout, ruleHost);
+    evidence.append(el('h4', '', 'What the satellites saw along the line'), chartHost, readout, ruleHost);
     const actions = el('p', 'example-actions');
     const go = el('a', 'button', 'Open the full example →');
     go.href = example.href;
@@ -277,16 +277,23 @@ export function initExamples({ screen }, section = document.querySelector('#exam
     head.append(text, shot);
     panel.replaceChildren(head, facts, evidence, actions);
 
-    open(example).then(({ view, selection, hover }) => {
+    open(example).then(({ view, selection, hover, pin }) => {
       if (chosen.get() !== example.id) return;
       const charts = mainCharts(view);
       const first = selection.get().stretches[0];
       const chart = charts.find((item) => item.pieces.some((piece) => piece.key === first?.key || first?.pieces?.has(piece.key))) ?? charts[0];
-      chartHost.replaceChildren(el('p', 'small', `${view.scale}.`), scoreKey(view));
-      cleanup.push(scoreChart(chartHost, chart, { view, selection, hover, height: 96 }));
+      chartHost.replaceChildren(el('p', 'strip-how', STRIP_HOW), stripKey(view));
+      cleanup.push(trackStrip(chartHost, chart, { view, selection, hover, pin, compact: true }));
       if (view.charts.length > 1) chartHost.append(el('p', 'small', `${chart.name} shown here. All tracks in the full example.`));
-      const idle = readout.textContent;
-      cleanup.push(hover.subscribe((item) => { readout.textContent = item?.tip ?? idle; }));
+      const said = stripReadout(view, { selection, hover, pin });
+      readout.replaceChildren(said);
+      cleanup.push(said.stop);
+      // A held stretch brings the map to it. Letting go shows the whole line again.
+      cleanup.push(pin.subscribe((key) => {
+        if (shown !== example.id || !drawn) return;
+        const bounds = key ? drawn.boundsOf(key) : null;
+        map.flyToBounds(bounds ? bounds.pad(2.4) : drawn.bounds.pad(0.12), { maxZoom: 15.5, animate: !calm, duration: 0.7 });
+      }));
       const control = ruleControl(view, selection);
       cleanup.push(control.stop);
       ruleHost.replaceChildren(control);

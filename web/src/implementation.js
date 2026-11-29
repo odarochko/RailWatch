@@ -5,7 +5,7 @@
 import {
   createStore, domainFor, el, formatKm, formatValue, panelChart, screenPositions, svgEl, xScale,
 } from './charts.js';
-import { createSelection, ruleControl, scoreChart, scoreKey } from './viewer.js';
+import { createSelection, ruleControl, stripKey, stripReadout, trackStrip } from './viewer.js';
 
 const REPORTS = 'https://github.com/oleksastepaniuk/RailWatch/blob/develop/docs/';
 const PUBLISHED_FENCE = 1.5;
@@ -297,9 +297,12 @@ function mountRule({ controls, graphic }, { screen }) {
     const selection = createSelection(view);
     const control = ruleControl(view, selection);
     controls.replaceChildren(control);
-    graphic.replaceChildren(scoreKey(view));
-    const stop = scoreChart(graphic, view.charts[0], { view, selection, hover: createStore(null) });
-    dispose = () => { control.stop(); stop(); };
+    const linked = { view, selection, hover: createStore(null), pin: createStore(null) };
+    graphic.replaceChildren(stripKey(view));
+    const stop = trackStrip(graphic, view.charts[0], linked);
+    const readout = stripReadout(view, linked);
+    graphic.append(readout);
+    dispose = () => { control.stop(); stop(); readout.stop(); };
   }).catch(() => {
     if (active) graphic.replaceChildren(el('p', 'small', 'The shared Türkiye replay could not load.'));
   });
@@ -349,9 +352,9 @@ const STEPS = [
   },
   {
     id: 'rule',
-    scene: 'Shared Türkiye replay',
-    title: 'Compare each section with nearby track',
-    text: 'For each event pair and evidence family, subtract the flagged share nearby from the flagged share in the 500 m section. Sections with too little usable evidence remain undecided. Move the cutoff to see how the shortlist changes.',
+    scene: 'The same rule as every example, on the Türkiye line',
+    title: 'Keep the stretches that stand out',
+    text: 'For each 500 m stretch, take its share of unusual spots and subtract the share on the track next to it. A stretch with too few readings stays undecided. Move the slider to see the list grow or shrink.',
     link: ['./turkiye.html#field', 'Compare with the documented crossing'],
     mount: mountRule,
   },

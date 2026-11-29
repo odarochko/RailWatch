@@ -39,6 +39,7 @@
   --signal-ink: #c53a0d;
   --signal-hot: #a42d06;
   --signal-rgb: 242 80 31;
+  --signal-pale: #f9c3ae;
   --on-signal: #1a0a04;
   --within: #c8c9c4;
   --within-hot: #8f918b;
@@ -118,6 +119,7 @@
   --signal-ink: #f6a98c;
   --signal-hot: #ffb295;
   --signal-rgb: 240 118 76;
+  --signal-pale: #6e3a28;
   --on-signal: #1c0c06;
   --within: #3a4344;
   --within-hot: #6a7576;
@@ -167,7 +169,8 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--key); outline-offset: 3px; border-radius: 3px; }
 strong { font-weight: 600; }
 
-.shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+/* The page uses the screen it is given: a slim gutter, and a cap only on very wide monitors. */
+.shell { width: min(1720px, calc(100% - clamp(40px, 5vw, 112px))); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; top: -100px; left: 12px; z-index: 2000; padding: 8px 14px; background: var(--key); color: var(--on-key); border-radius: var(--r); }
 .skip:focus { top: 10px; }
@@ -923,19 +926,6 @@ h5 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
 /* The shared score chart, its key and the selection rule */
 .score { margin: 0; min-width: 0; }
 .score-name { margin-bottom: 2px; color: var(--muted); }
-.score-svg { cursor: default; }
-.score-bar.is-below { fill: var(--within); }
-.score-bar.is-listed { fill: var(--signal); }
-.score-bar.is-short { fill: none; stroke: var(--signal); stroke-width: 1.5; }
-.score-bar.is-open { fill: none; stroke: var(--gap); stroke-width: 1; stroke-dasharray: 3 2; }
-.score-bar.is-active { fill: var(--signal-hot); }
-.score-bar.is-below.is-active { fill: var(--within-hot); }
-.score-letter { font: 600 14px var(--data); fill: var(--strong); }
-.score-water { fill: var(--water); }
-.score-target { fill: transparent; }
-.score-mark { stroke: var(--strong); stroke-width: 1.5; stroke-dasharray: 2 3; }
-.score-mark-head { fill: var(--strong); }
-.score-mark-label { font: 600 12.5px var(--body); fill: var(--strong); }
 .swatch.is-cutoff { height: 0; border-top: 2px dashed var(--signal); border-radius: 0; background: none; }
 .swatch.is-water { width: 10px; height: 10px; background: var(--water); }
 .swatch.is-mark { width: 10px; height: 10px; margin-inline: 2px; transform: rotate(45deg); background: var(--strong); border-radius: 0; }
@@ -1417,3 +1407,78 @@ table { font-size: 0.98rem; }
 }
 
 .hero-stats + .glossary { margin-top: clamp(20px, 2.5vw, 32px); margin-bottom: 0; }
+
+
+/* ---------------------------------------------------------------------
+   The line as a strip
+   One column for every 500 m stretch, one block in it for every 100 m
+   spot, and the line itself underneath with the listed stretches lettered.
+   --------------------------------------------------------------------- */
+.track-strip { margin: 0; min-width: 0; }
+.track-strip + .track-strip { margin-top: 12px; }
+.track-svg { cursor: default; }
+.track-svg:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
+.spot.is-unusual { fill: var(--signal); }
+.spot.is-unlisted { fill: var(--signal-pale); }
+.spot.is-normal { fill: var(--within); }
+.spot.is-blank { fill: none; stroke: var(--gap); stroke-width: 1; stroke-dasharray: 2 1.5; }
+.strip-water { fill: var(--water); }
+.strip-target { fill: transparent; cursor: pointer; }
+.strip-cursor.is-pinned { fill: rgb(var(--signal-rgb) / 0.09); stroke-opacity: 1; stroke-width: 1.6; }
+.strip-how { font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+.strip-key { gap: 5px 18px; }
+.swatch.is-unlisted { background: var(--signal-pale); }
+
+/* Example pages: the strip is always shown whole. Only a long set of tracks scrolls. */
+.case-score, .case-side .case-score { display: grid; gap: 8px; max-height: none; overflow: visible; padding-right: 0; }
+.case-tracks { display: grid; gap: 12px; min-width: 0; }
+.case-tracks.is-many { max-height: min(48vh, 420px); overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 10px 10px; border: 1px solid var(--line); }
+.case-side > h3:first-child { margin-top: 0; }
+
+/* What one stretch says, in words. It keeps its height, so the page does not move as the pointer does. */
+.strip-readout { display: grid; align-content: start; gap: 5px; min-height: 5.9em; padding-top: 10px; border-top: 1px solid var(--line); }
+.strip-readout-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--strong); }
+.strip-readout-head strong { font: 600 1.12rem/1.2 var(--data); font-variant-numeric: tabular-nums; }
+.strip-readout-letter { display: grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 5px; border-radius: var(--r); background: var(--signal); color: var(--on-signal); font: 600 1.05rem/1 var(--data); }
+.strip-tag { padding: 2px 8px; border-radius: var(--r); font: 600 0.84rem/1.35 var(--body); white-space: nowrap; }
+.strip-tag.is-listed { background: var(--signal); color: var(--on-signal); }
+.strip-tag.is-below { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--fg-soft); }
+.strip-tag.is-open { box-shadow: inset 0 0 0 1px var(--gap); color: var(--muted); }
+.strip-readout-what { font-size: 0.92rem; color: var(--muted); }
+.strip-readout-text { font-size: 0.97rem; line-height: 1.45; color: var(--fg-soft); font-variant-numeric: tabular-nums; }
+.example-readout, .case-readout { min-height: 0; white-space: normal; overflow: visible; }
+.case-score .strip-how, .example-chart .strip-how { margin: 0; }
+
+/* ---------------------------------------------------------------------
+   Pitch
+   The opening says what it is in one breath and offers two ways on. The
+   close asks for the next step.
+   --------------------------------------------------------------------- */
+@media (min-width: 900px) { .top h1 { font-size: min(3.3rem, calc((100vw - clamp(40px, 5vw, 112px)) / 28.2)); } }
+.top-sub { font-size: clamp(1.1rem, 1.55vw, 1.42rem); max-width: 52rem; color: var(--fg); }
+.top-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: clamp(16px, 2vw, 24px); }
+.linechart figcaption { font-size: 1rem; max-width: 62rem; }
+
+.ask { padding-block: clamp(20px, 3vw, 40px) clamp(34px, 4.6vw, 64px); }
+.ask-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(24px, 3.2vw, 44px); background: var(--strong); color: #fff; }
+.ask-inner h2 { color: #fff; font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.ask-inner p { margin-top: 10px; max-width: 44rem; font-size: clamp(1.02rem, 1.3vw, 1.16rem); color: #e4e4df; }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 0 !important; }
+.ask .button { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.ask .button:hover { background: #ff6a3a; border-color: #ff6a3a; color: var(--on-signal); }
+.ask .button.is-quiet { background: transparent; border-color: #8c8c86; color: #fff; }
+.ask .button.is-quiet:hover { border-color: #fff; color: #fff; }
+@media (max-width: 860px) { .ask-inner { grid-template-columns: 1fr; } }
+
+/* The example panel is read, not skimmed: its small print stays at a size that can be. */
+.example-facts dt { font-size: 0.92rem; line-height: 1.35; }
+.example-evidence h4 { font-size: 1.16rem; }
+.example-evidence .key, .case-score .key { font-size: 0.92rem; gap: 4px 16px; }
+.example-panel .rule-say, .case-side .rule-control .rule-say { font-size: 1rem; }
+.example-photo figcaption { font-size: 0.8rem; }
+
+/* On a phone the example opens with its photo across the top, and the title keeps the full width. */
+@media (max-width: 760px) {
+  .example-head { grid-template-columns: 1fr; gap: 10px; }
+  .example-head .example-photo img { width: 100%; max-height: 150px; aspect-ratio: 16 / 7; object-fit: cover; }
+}

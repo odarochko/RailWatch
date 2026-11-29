@@ -131,14 +131,15 @@
             </div>
           </div>
           <div class="case-side">
-            <div id="case-rule">
-              <div class="rule-control"><p class="rule-label">Selection rule</p><p class="rule-say">On the list: stretches where <strong>35%</strong> more spots changed than on the track around them.</p></div>
-            </div>
-            <p class="small">The line is cut into 500 m stretches and each stretch into 100 m spots. A spot counts as changed when what the satellites measured there is outside its normal range. Move the slider to see how the list grows or shrinks.</p>
+            <h3>What the satellites saw along the line</h3>
             <div class="case-score" id="case-score">
               <noscript><img src="./daniel/unified-contrast.png" alt="Score along the line for each 500 m stretch, with the threshold drawn as a dashed line"></noscript>
             </div>
-            <p class="case-readout" id="case-readout" aria-live="polite">Move across the bars or the map to read one stretch.</p>
+            <div class="case-readout" id="case-readout"></div>
+            <div id="case-rule">
+              <div class="rule-control"><p class="rule-label">Selection rule</p><p class="rule-say">On the list: stretches that stand out from the track next to them by more than <strong>35 points</strong>.</p></div>
+            </div>
+            <p class="small">A spot is unusual when what the satellites measured there is outside its normal range. A stretch goes on the list when it has clearly more unusual spots than the track 1 km either side of it. Move the slider to make the list longer or shorter.</p>
             <h3>Top of the list</h3>
             <div class="case-stretches" id="case-stretches"></div>
             <details class="case-all" id="case-all">
